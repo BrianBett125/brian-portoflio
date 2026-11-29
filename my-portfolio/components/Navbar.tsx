@@ -4,7 +4,7 @@ import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Bars3Icon,
   ChatBubbleLeftRightIcon,
@@ -28,6 +28,8 @@ const navItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   
   const isActive = (path: string) => {
     return pathname === path;
@@ -35,6 +37,27 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
   const openCommandPalette = () => window.dispatchEvent(new Event("open-command-palette"));
+  const openSearchFromMenu = () => {
+    closeMenu();
+    openCommandPalette();
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const menuButton = menuButtonRef.current;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    menuRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      menuButton?.focus();
+    };
+  }, [menuOpen]);
 
   return (
     <motion.header 
@@ -72,7 +95,8 @@ export default function Navbar() {
           </button>
         </nav>
         
-        <button 
+        <button
+          ref={menuButtonRef}
           className="rounded-full p-2 transition-colors hover:bg-foreground/5 md:hidden"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
@@ -100,11 +124,22 @@ export default function Navbar() {
             />
             <motion.nav 
               id="mobile-menu"
+              aria-label="Mobile menu"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+              ref={menuRef}
               className="fixed right-0 top-0 z-50 flex h-full w-80 max-w-[86vw] flex-col gap-3 border-l border-foreground/10 bg-background p-5 shadow-xl md:hidden"
+              onKeyDown={(event) => {
+                if (event.key !== "Tab") return;
+                const focusable = menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+                if (!focusable?.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+              }}
             >
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-sm font-bold text-foreground-secondary">Menu</span>
@@ -134,7 +169,7 @@ export default function Navbar() {
               ))}
               <div className="pt-2 border-t border-foreground/10 mt-2">
                 <ThemeToggle />
-                <button type="button" onClick={openCommandPalette} className="ml-3 inline-flex min-h-11 items-center gap-2 text-foreground-secondary" aria-label="Open command palette">
+                <button type="button" onClick={openSearchFromMenu} className="ml-3 inline-flex min-h-11 items-center gap-2 text-foreground-secondary" aria-label="Open command palette">
                   <CommandLineIcon className="h-4 w-4" aria-hidden="true" /> Search (Ctrl/⌘ K)
                 </button>
               </div>

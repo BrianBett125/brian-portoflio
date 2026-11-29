@@ -9,6 +9,9 @@ import { Providers } from "@/components/Providers";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 import CursorGlow from "@/components/CursorGlow";
 import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
+import { getAllPosts } from "@/lib/posts";
+import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -62,7 +65,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [posts, projects] = await Promise.all([getAllPosts(), getProjects()]);
+  const searchEntries = [
+    ...projects.map((project) => ({
+      label: project.title,
+      href: `/projects/${project.slug}`,
+      keywords: `${project.description} ${project.category} ${project.techStack.join(" ")}`,
+      type: "Project" as const,
+    })),
+    ...posts.map((post) => ({
+      label: post.title,
+      href: `/blog/${post.slug}`,
+      keywords: `${post.description} ${post.tags.join(" ")}`,
+      type: "Article" as const,
+    })),
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -119,7 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Providers>
+        <Providers searchEntries={searchEntries}>
           <ScrollProgress />
           <CursorGlow />
           <Navbar />
@@ -127,6 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <BackToTop />
           <Toaster />
         </Providers>
       </body>

@@ -281,6 +281,53 @@ body::before {
   }
 }
 
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt;
+  }
+
+  body::before,
+  header,
+  footer,
+  .skip-link,
+  .cursor-glow,
+  button,
+  canvas,
+  [role="dialog"] {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+  section, article, aside, details {
+    break-inside: avoid;
+  }
+
+  .shadow-2xl, .shadow-xl, .shadow-lg {
+    box-shadow: none !important;
+  }
+}
+
 html.dark .theme-icon-light {
   display: block;
 }

@@ -1,0 +1,16 @@
+import { getProjects, getProjectBySlug, isPublishedProject } from "../lib/projects";
+
+describe("public project publication", () => {
+  test("only exposes case studies with verified public details", async () => {
+    const published = await getProjects();
+
+    expect(published).toHaveLength(6);
+    expect(published.every(isPublishedProject)).toBe(true);
+    expect(published.flatMap((project) => [project.problem, project.solution, project.impact, ...project.techStack])).not.toContainEqual(expect.stringContaining("[TODO:"));
+  });
+
+  test("retains unverified records in the source without publishing them", () => {
+    expect(isPublishedProject(getProjectBySlug("simple-shell")!)).toBe(false);
+    expect(isPublishedProject(getProjectBySlug("internet-billing-system")!)).toBe(false);
+  });
+});

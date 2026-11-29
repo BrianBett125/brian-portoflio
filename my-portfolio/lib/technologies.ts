@@ -27,8 +27,13 @@ export const skillCategories: TechnologyGroup[] = [
   },
   {
     id: "infrastructure",
-    label: "Infrastructure",
+    label: "DevOps & Infrastructure",
     items: ["Docker", "Git", "Linux", "Networking", "MikroTik", "RADIUS", "SNMP"],
+  },
+  {
+    id: "emerging",
+    label: "Emerging interests",
+    items: ["AI", "Machine learning"],
   },
 ];
 

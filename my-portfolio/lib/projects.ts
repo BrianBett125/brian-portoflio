@@ -260,8 +260,30 @@ export const projects: Project[] = [
   },
 ];
 
+const TODO_MARKER = "[TODO:";
+
+function hasUnverifiedValue(value: string | string[] | undefined): boolean {
+  if (typeof value === "string") return value.includes(TODO_MARKER);
+  return value?.some((item) => item.includes(TODO_MARKER)) ?? false;
+}
+
+/**
+ * Keeps unfinished or confidential case studies out of public discovery until
+ * their descriptions, technology choices, and outcomes are verified.
+ */
+export function isPublishedProject(project: Project): boolean {
+  return ![
+    project.problem,
+    project.solution,
+    project.impact,
+    ...project.techStack,
+    ...project.architecture,
+    ...project.whyThisStack.flatMap((choice) => [choice.tech, choice.reason]),
+  ].some((value) => hasUnverifiedValue(value));
+}
+
 export async function getProjects(): Promise<Project[]> {
-  return projects;
+  return projects.filter(isPublishedProject);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

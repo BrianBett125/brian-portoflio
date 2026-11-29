@@ -22,6 +22,7 @@ const categoryIcons: Record<string, Category["icon"]> = {
   "frontend-mobile": CodeBracketSquareIcon,
   data: CircleStackIcon,
   infrastructure: CommandLineIcon,
+  emerging: CommandLineIcon,
 };
 
 const categories: Category[] = skillCategories.map((category) => ({

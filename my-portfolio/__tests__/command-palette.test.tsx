@@ -44,4 +44,21 @@ describe("command palette", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  test("searches project and article content", () => {
+    render(
+      <ThemeProvider>
+        <CommandPalette searchEntries={[
+          { label: "Learning Log", href: "/projects/learning-log", keywords: "Django study notes", type: "Project" },
+          { label: "Hello World", href: "/blog/hello-world", keywords: "engineering introduction", type: "Article" },
+        ]} />
+      </ThemeProvider>
+    );
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    fireEvent.change(screen.getByRole("textbox", { name: "Search pages and actions" }), { target: { value: "Django" } });
+
+    expect(screen.getByRole("option", { name: /Learning Log.*Project/i })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Search pages and actions" }), { key: "Enter" });
+    expect(mockPush).toHaveBeenCalledWith("/projects/learning-log");
+  });
 });

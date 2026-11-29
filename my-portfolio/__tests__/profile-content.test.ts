@@ -1,4 +1,10 @@
-import { profile } from "../src/content/profile";
+import {
+  isVerifiedCertification,
+  isVerifiedEducation,
+  isVerifiedExperience,
+  isVerifiedProfileText,
+  profile,
+} from "../src/content/profile";
 import { getProjectBySlug } from "../lib/projects";
 
 describe("recruiter profile content", () => {
@@ -14,6 +20,13 @@ describe("recruiter profile content", () => {
 
   test("does not publish invented testimonials", () => {
     expect(profile.testimonials).toEqual([]);
+  });
+
+  test("recognizes draft profile content so it can never be rendered publicly", () => {
+    expect(isVerifiedProfileText(profile.now.currentFocus)).toBe(false);
+    expect(profile.experience.every(isVerifiedExperience)).toBe(false);
+    expect(profile.education.every(isVerifiedEducation)).toBe(false);
+    expect(profile.certifications.every(isVerifiedCertification)).toBe(false);
   });
 
   test.each([

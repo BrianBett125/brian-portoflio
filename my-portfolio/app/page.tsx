@@ -6,6 +6,7 @@ import MetricsBand, { type Metric } from "@/components/MetricsBand";
 import ProjectBento from "@/components/ProjectBento";
 import Reveal from "@/components/Reveal";
 import SkillsMatrix from "@/components/SkillsMatrix";
+import Faq from "@/components/Faq";
 import SystemStatus from "@/components/SystemStatus";
 import Testimonials from "@/components/Testimonials";
 import {
@@ -35,7 +36,12 @@ import Link from "next/link";
 import { getSiteUrl } from "@/lib/site-url";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { profile } from "@/src/content/profile";
+import {
+  isVerifiedCertification,
+  isVerifiedEducation,
+  isVerifiedExperience,
+  profile,
+} from "@/src/content/profile";
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const canonical = getSiteUrl();
@@ -123,6 +129,9 @@ const portfolioThesis = [
 export default async function Home() {
   const projects = await getProjects();
   const hasCv = existsSync(path.join(process.cwd(), "public/cv/Brian-Bett-Kipkoech-CV.pdf"));
+  const experience = profile.experience.filter(isVerifiedExperience);
+  const education = profile.education.filter(isVerifiedEducation);
+  const certifications = profile.certifications.filter(isVerifiedCertification);
 
   // Honest metrics, derived from real data so the numbers can never drift.
   const distinctTech = new Set(projects.flatMap((p) => p.techStack)).size;
@@ -182,7 +191,7 @@ export default async function Home() {
       </section>
       </Reveal>
 
-      <Reveal>
+      {experience.length > 0 && <Reveal>
         <section aria-labelledby="experience-heading" className="w-full px-4 sm:px-6">
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
             <div>
@@ -190,7 +199,7 @@ export default async function Home() {
               <h2 id="experience-heading" className="mt-3 text-3xl font-black text-foreground sm:text-4xl">Experience</h2>
             </div>
             <div className="space-y-4 lg:col-span-2">
-              {profile.experience.map((role) => (
+              {experience.map((role) => (
                 <article key={`${role.company}-${role.role}`} className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 sm:p-6">
                   <div className="flex flex-wrap justify-between gap-2">
                     <h3 className="font-bold text-foreground">{role.role} · {role.company}</h3>
@@ -203,34 +212,34 @@ export default async function Home() {
             </div>
           </div>
         </section>
-      </Reveal>
+      </Reveal>}
 
-      <Reveal>
+      {(education.length > 0 || certifications.length > 0) && <Reveal>
         <section aria-label="Education and certifications" className="w-full px-4 sm:px-6">
           <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 sm:p-7">
+            {education.length > 0 && <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 sm:p-7">
               <h2 className="text-2xl font-black text-foreground">Education</h2>
               <div className="mt-5 space-y-4">
-                {profile.education.map((item) => <article key={`${item.institution}-${item.qualification}`}>
+                {education.map((item) => <article key={`${item.institution}-${item.qualification}`}>
                   <h3 className="font-bold text-foreground">{item.qualification}</h3>
                   <p className="text-sm text-foreground-secondary">{item.institution} · {item.startDate}–{item.endDate}</p>
                   <p className="mt-2 text-sm leading-7 text-foreground-secondary">{item.details}</p>
                 </article>)}
               </div>
-            </div>
-            <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 sm:p-7">
+            </div>}
+            {certifications.length > 0 && <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 sm:p-7">
               <h2 className="text-2xl font-black text-foreground">Certifications</h2>
               <div className="mt-5 space-y-4">
-                {profile.certifications.map((item) => <article key={`${item.issuer}-${item.name}`}>
+                {certifications.map((item) => <article key={`${item.issuer}-${item.name}`}>
                   <h3 className="font-bold text-foreground">{item.name}</h3>
                   <p className="text-sm text-foreground-secondary">{item.issuer} · {item.date}</p>
                   {item.url && <a href={item.url} className="mt-2 inline-block text-sm text-accent-secondary underline">View credential</a>}
                 </article>)}
               </div>
-            </div>
+            </div>}
           </div>
         </section>
-      </Reveal>
+      </Reveal>}
 
       {profile.testimonials.length > 0 && (
         <Reveal>
@@ -257,6 +266,10 @@ export default async function Home() {
           <MetricsBand metrics={metrics} />
         </div>
       </section>
+      </Reveal>
+
+      <Reveal>
+        <Faq />
       </Reveal>
 
       <Reveal>

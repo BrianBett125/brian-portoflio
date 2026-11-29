@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { getProjectBySlug, getProjects, isPublishedProject } from "@/lib/projects";
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "@/lib/site-url";
 
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || !isPublishedProject(project)) {
     return {};
   }
 
@@ -44,9 +44,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || !isPublishedProject(project)) {
     notFound();
   }
+
+  const hasVerifiedValue = (value: string | undefined) => Boolean(value && !value.includes("[TODO:"));
+  const keyDecisions = (project.keyDecisions ?? []).filter((decision) => hasVerifiedValue(decision));
+  const detailSections = [
+    ["Problem", project.problem],
+    ["My role", project.myRole],
+    ["Solution", project.solution],
+    ["Outcome", project.impact],
+  ].filter(([, body]) => hasVerifiedValue(body));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -116,12 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.8fr]">
           <section className="grid gap-5">
-            {[
-              ["Problem", project.problem],
-              ["My role", project.myRole ?? "[TODO: Describe your verified contribution and ownership.]"],
-              ["Solution", project.solution],
-              ["Outcome", project.impact],
-            ].map(([title, body]) => (
+            {detailSections.map(([title, body]) => (
               <div
                 key={title}
                 className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.05] p-6 backdrop-blur-xl sm:p-8"
@@ -141,10 +145,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <h2 className="text-2xl font-bold text-foreground">
                 Architecture Overview
               </h2>
-              <div className="mt-5 rounded-xl border border-dashed border-accent-secondary/40 bg-background/40 p-5" role="img" aria-label={`Architecture diagram placeholder for ${project.title}`}>
-                <p className="text-xs font-bold uppercase tracking-wider text-accent-secondary">Architecture diagram</p>
-                <p className="mt-2 text-sm text-foreground-secondary">[TODO: Add a verified diagram or remove this placeholder.]</p>
-              </div>
               <div className="mt-6 space-y-4">
                 {project.architecture.map((item, index) => (
                   <div key={item} className="flex gap-3">
@@ -159,12 +159,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.05] p-6 backdrop-blur-xl sm:p-8">
+            {keyDecisions.length > 0 && <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.05] p-6 backdrop-blur-xl sm:p-8">
               <h2 className="text-xl font-bold text-foreground">Key decisions</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-foreground-secondary">
-                {(project.keyDecisions ?? ["[TODO: Add verified project decisions.]" ]).map((decision) => <li key={decision}>{decision}</li>)}
+                {keyDecisions.map((decision) => <li key={decision}>{decision}</li>)}
               </ul>
-            </div>
+            </div>}
 
             <div className="rounded-2xl border border-ui-border/10 bg-ui-surface/[0.05] p-6 backdrop-blur-xl sm:p-8">
               <h2 className="text-2xl font-bold text-foreground">Tech Stack</h2>
@@ -228,6 +228,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 }
 
 export async function generateStaticParams() {
+  const projects = await getProjects();
   return projects.map((project) => ({
     slug: project.slug,
   }));

@@ -1,7 +1,8 @@
 import ContactForm from "@/components/ContactForm";
 import CopyEmail from "@/components/CopyEmail";
 import { getCanonicalUrl } from "@/lib/site-url";
-import { CodeBracketIcon } from "@heroicons/react/24/outline";
+import { CodeBracketIcon, LinkIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { profile } from "@/src/content/profile";
 
 const EMAIL = "brianbett756@gmail.com";
 
@@ -60,6 +61,19 @@ export default function ContactPage() {
               <CodeBracketIcon className="h-4 w-4 text-accent-secondary" aria-hidden="true" />
               GitHub
             </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ui-border/10 bg-ui-surface/[0.05] px-4 py-3 text-sm font-semibold text-foreground transition hover:border-accent-primary/50 hover:bg-ui-surface/[0.08]"
+            >
+              <LinkIcon className="h-4 w-4 text-accent-secondary" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <p className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ui-border/10 bg-ui-surface/[0.05] px-4 py-3 text-sm font-semibold text-foreground-secondary">
+              <MapPinIcon className="h-4 w-4 text-accent-secondary" aria-hidden="true" />
+              {profile.location}
+            </p>
           </div>
         </div>
 

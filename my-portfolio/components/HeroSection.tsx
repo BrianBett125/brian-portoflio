@@ -5,6 +5,8 @@ import {
   CpuChipIcon,
   ServerStackIcon,
   WrenchScrewdriverIcon,
+  CodeBracketSquareIcon,
+  LinkIcon,
 } from "@heroicons/react/24/outline";
 import HeroBackground from "./HeroBackground";
 import TypewriterTerminal from "./TypewriterTerminal";
@@ -81,7 +83,7 @@ export default function HeroSection({ hasCv }: { hasCv: boolean }) {
                 href="/contact"
                 className="shine btn-cyber btn-cyber-primary group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
               >
-                Hire me
+                Let&apos;s connect
                 <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
 
@@ -97,7 +99,7 @@ export default function HeroSection({ hasCv }: { hasCv: boolean }) {
                 href="/projects"
                 className="btn-cyber btn-cyber-secondary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
               >
-                See projects
+                View projects
                 <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -133,6 +135,15 @@ export default function HeroSection({ hasCv }: { hasCv: boolean }) {
               </div>
             </div>
           </aside>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-foreground-secondary transition hover:text-accent-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-tertiary">
+            <CodeBracketSquareIcon className="h-4 w-4" aria-hidden="true" /> GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-foreground-secondary transition hover:text-accent-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-tertiary">
+            <LinkIcon className="h-4 w-4" aria-hidden="true" /> LinkedIn
+          </a>
         </div>
 
         <div

@@ -29,6 +29,27 @@ export type Testimonial = {
   photo?: string;
 };
 
+const UNVERIFIED_MARKER = "[TODO:";
+
+/** Keeps draft profile details out of the public site until they are verified. */
+export function isVerifiedProfileText(value: string | undefined): value is string {
+  return Boolean(value && !value.includes(UNVERIFIED_MARKER));
+}
+
+export function isVerifiedExperience(entry: Readonly<Experience>): boolean {
+  return [entry.company, entry.role, entry.location, entry.startDate, entry.endDate, entry.summary]
+    .every(isVerifiedProfileText);
+}
+
+export function isVerifiedEducation(entry: Readonly<Education>): boolean {
+  return [entry.institution, entry.qualification, entry.startDate, entry.endDate, entry.details]
+    .every(isVerifiedProfileText);
+}
+
+export function isVerifiedCertification(entry: Readonly<Certification>): boolean {
+  return [entry.name, entry.issuer, entry.date].every(isVerifiedProfileText);
+}
+
 export const profile = {
   name: "Brian Bett Kipkoech",
   headline: "Backend-Focused Full-Stack Engineer",
@@ -41,7 +62,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/brian-bett-kipkoech",
   x: "https://x.com/Yow_Brah",
   roles: ["Full-Stack Engineer", "Backend Engineer", "Freelance Engineer"],
-  location: "UTC+3",
+  location: "Nairobi, Kenya",
   now: {
     updated: "[TODO: Add the date this page reflects]",
     currentFocus: "[TODO: Describe what you are currently building or working on.]",
