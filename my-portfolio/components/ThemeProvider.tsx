@@ -16,61 +16,23 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-const STORAGE_KEY = "theme";
-
-function getSystemTheme(): Theme {
-  if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-
-  return "light";
-}
-
-function getStoredTheme(): Theme | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  const storedTheme = window.localStorage.getItem(STORAGE_KEY);
-  return storedTheme === "light" || storedTheme === "dark" ? storedTheme : null;
-}
-
-function applyTheme(theme: Theme) {
+function applyTheme() {
   const root = document.documentElement;
-  root.classList.remove("light", "dark");
-  root.classList.add(theme);
-  root.dataset.theme = theme;
-  root.style.colorScheme = theme;
-  window.localStorage.setItem(STORAGE_KEY, theme);
+  root.classList.remove("light");
+  root.classList.add("dark");
+  root.dataset.theme = "dark";
+  root.style.colorScheme = "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") {
-      return "dark";
-    }
-
-    return getStoredTheme() ?? getSystemTheme();
-  });
+  const [theme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const storedTheme = getStoredTheme() ?? getSystemTheme();
-    const timer = setTimeout(() => {
-      setTheme(storedTheme);
-    }, 0);
-    return () => clearTimeout(timer);
+    applyTheme();
   }, []);
 
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
-  };
-
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme: () => undefined }}>
       {children}
     </ThemeContext.Provider>
   );

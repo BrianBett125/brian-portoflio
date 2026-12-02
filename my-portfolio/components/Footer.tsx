@@ -71,12 +71,6 @@ export default function Footer() {
                     LinkedIn
                   </a>
                 </li>
-                <li>
-                  <a href={profile.x} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-2 transition-colors hover:text-accent-primary">
-                    <LinkIcon className="h-4 w-4" aria-hidden="true" />
-                    X
-                  </a>
-                </li>
               </ul>
             </div>
           </div>

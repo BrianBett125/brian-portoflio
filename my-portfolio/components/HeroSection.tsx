@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  CodeBracketIcon,
   CpuChipIcon,
   ServerStackIcon,
   WrenchScrewdriverIcon,
@@ -23,7 +22,7 @@ const focusAreas = [
 // out on ultrawide and from shrinking below a legible floor.
 const headlineSize = "clamp(2.25rem, 1.15rem + 4.6vw, 4.5rem)";
 
-export default function HeroSection({ hasCv }: { hasCv: boolean }) {
+export default function HeroSection() {
   return (
     <section className="relative overflow-hidden py-10 sm:py-16 lg:py-24 w-full">
       {/* Dynamic connected nodes canvas backdrop */}
@@ -87,14 +86,6 @@ export default function HeroSection({ hasCv }: { hasCv: boolean }) {
                 <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
 
-              {hasCv && <a
-                href="/cv/Brian-Bett-Kipkoech-CV.pdf"
-                download
-                className="btn-cyber btn-cyber-secondary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
-              >
-                <CodeBracketIcon className="h-4 w-4 text-accent-secondary" aria-hidden="true" />
-                Download CV
-              </a>}
               <Link
                 href="/projects"
                 className="btn-cyber btn-cyber-secondary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"

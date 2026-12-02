@@ -5,6 +5,7 @@ export type Experience = {
   startDate: string;
   endDate: string;
   summary: string;
+  highlights: string[];
 };
 
 export type Education = {
@@ -18,8 +19,16 @@ export type Education = {
 export type Certification = {
   name: string;
   issuer: string;
-  date: string;
+  date?: string;
   url?: string;
+};
+
+export type ConnectedPlatform = {
+  name: string;
+  detail: string;
+  logo?: string;
+  mark?: string;
+  markColor?: string;
 };
 
 export type Testimonial = {
@@ -47,64 +56,194 @@ export function isVerifiedEducation(entry: Readonly<Education>): boolean {
 }
 
 export function isVerifiedCertification(entry: Readonly<Certification>): boolean {
-  return [entry.name, entry.issuer, entry.date].every(isVerifiedProfileText);
+  return isVerifiedProfileText(entry.name)
+    && isVerifiedProfileText(entry.issuer)
+    && (!entry.date || isVerifiedProfileText(entry.date));
 }
 
 export const profile = {
   name: "Brian Bett Kipkoech",
-  headline: "Backend-Focused Full-Stack Engineer",
+  headline: "Software Engineer · Backend & Full-Stack",
   valueStatement:
-    "With over 3 years of experience, I build dependable backend systems and clear product workflows with Java, Spring Boot, Python, Django, TypeScript, and PostgreSQL.",
+    "I build dependable backend and full-stack applications with Java, Spring Boot, Python, Django, PostgreSQL, and Docker, from production billing systems to enterprise HR and payroll platforms.",
   yearsExperience: "Over 3 years",
-  availability: "Open to work · Remote-ready · UTC+3",
+  availability: "Nairobi, Kenya · Open to opportunities",
   email: "brianbett756@gmail.com",
+  phone: "+254 728 085 834",
   github: "https://github.com/BrianBett125",
   linkedin: "https://linkedin.com/in/brian-bett-kipkoech",
-  x: "https://x.com/Yow_Brah",
   roles: ["Full-Stack Engineer", "Backend Engineer", "Freelance Engineer"],
   location: "Nairobi, Kenya",
   now: {
-    updated: "[TODO: Add the date this page reflects]",
-    currentFocus: "[TODO: Describe what you are currently building or working on.]",
-    learning: "[TODO: Describe a current learning focus.]",
-    note: "[TODO: Add a short current note, or remove this item.]",
+    updated: "2026",
+    currentFocus: "Internet Billing System services with Java, Spring Boot, PostgreSQL, FreeRADIUS, and M-Pesa.",
+    learning: "Backend systems, secure integrations, and production operations.",
+    note: "Building software for dependable day-to-day operations.",
   },
   stack: [
     "Java",
     "Spring Boot",
     "Python",
     "Django",
+    "PostgreSQL",
+    "Docker",
     "TypeScript",
     "React",
     "Next.js",
-    "PostgreSQL",
-    "Docker",
   ],
   experience: [
     {
-      company: "[TODO: Add employer or client]",
-      role: "[TODO: Add role title]",
-      location: "[TODO: Add location or remote]",
-      startDate: "[TODO: YYYY-MM]",
-      endDate: "[TODO: YYYY-MM or Present]",
-      summary: "[TODO: Add verified responsibilities and outcomes.]",
+      company: "Ikonex Systems",
+      role: "Software Engineer",
+      location: "Nairobi, Kenya",
+      startDate: "Feb 2026",
+      endDate: "Present",
+      summary: "Building a production Internet Billing System using Java, Spring Boot, and PostgreSQL.",
+      highlights: [
+        "Design backend services for a billing system built to support thousands of concurrent users.",
+        "Integrate FreeRADIUS, PostgreSQL, MikroTik hotspot infrastructure, and M-Pesa payments.",
+        "Implement secure authentication and VPN-gated device registration over WireGuard.",
+        "Lead Docker and CI/CD deployments, and optimize latency and throughput.",
+        "Built UAT coverage across 15 modules and authored API documentation and a user manual.",
+        "Collaborate with frontend, DevOps, and product teams; mentor fellow engineers.",
+      ],
+    },
+    {
+      company: "Upwork · Self-employed",
+      role: "Software Engineer (Contract & Consulting)",
+      location: "Remote",
+      startDate: "2022",
+      endDate: "Present",
+      summary: "Deliver backend services, REST APIs, and full-stack features for client web and mobile applications.",
+      highlights: [
+        "Build with Python, Django, Java, and Spring Boot; model PostgreSQL and MySQL data for demanding workloads.",
+        "Implement authentication, role-based access, validation, payments, webhooks, and background jobs.",
+        "Containerize and deploy applications to Linux and cloud environments with CI/CD pipelines.",
+        "Write automated tests, debug production issues, and provide API documentation and handover guides.",
+        "Translate business requirements into technical plans and communicate progress across the SDLC.",
+      ],
+    },
+    {
+      company: "Jeenie Data Services",
+      role: "AI Data Quality Engineer · Speech & Language Systems",
+      location: "Remote · Part-time",
+      startDate: "Dec 2025",
+      endDate: "Present",
+      summary: "Evaluate speech and language datasets for AI training pipelines.",
+      highlights: [
+        "Assess transcription accuracy and audio quality against structured metrics.",
+        "Find and resolve labeling inconsistencies across multilingual corpora.",
+        "Transcribe, translate, and label data for speech recognition, machine translation, and NLP.",
+        "Work with data operations teams to improve accuracy standards and evaluation workflows.",
+      ],
+    },
+    {
+      company: "Genuity Communication Technology",
+      role: "Software Developer",
+      location: "Kenya",
+      startDate: "Dec 2022",
+      endDate: "Oct 2025",
+      summary: "Stabilized enterprise HR and payroll software and improved core operational modules.",
+      highlights: [
+        "Diagnosed complex defects in a legacy HR and payroll codebase, improving reliability and performance.",
+        "Optimized salary computation, statutory deductions, and payroll compliance workflows.",
+        "Enhanced employee lifecycle, leave and attendance, performance, recruitment, and self-service modules.",
+        "Refactored legacy components for maintainability, scalability, and alignment with evolving business rules.",
+      ],
+    },
+    {
+      company: "Winners Chapel",
+      role: "ICT Expert",
+      location: "Kenya",
+      startDate: "Jan 2021",
+      endDate: "Nov 2022",
+      summary: "Maintained IT infrastructure and supported web, streaming, and audiovisual services.",
+      highlights: [
+        "Managed computers, networks, and peripherals and resolved hardware and software issues.",
+        "Performed data backups and security checks, and maintained the organization's website.",
+        "Supported live streaming and audiovisual systems.",
+      ],
+    },
+    {
+      company: "Muhoroni Sugar Factory",
+      role: "Information Systems Technician Attaché",
+      location: "Kenya",
+      startDate: "Sep 2019",
+      endDate: "Nov 2019",
+      summary: "Supported business systems for cane purchasing and packaging.",
+      highlights: [
+        "Verified data integrity, performed backups, and supported server and network maintenance.",
+      ],
     },
   ] satisfies Experience[],
   education: [
     {
-      institution: "[TODO: Add institution]",
-      qualification: "[TODO: Add qualification]",
-      startDate: "[TODO: YYYY]",
-      endDate: "[TODO: YYYY]",
-      details: "[TODO: Add relevant details, or remove this entry.]",
+      institution: "Holberton School of Computer Science · ALX",
+      qualification: "Software Engineering · Back-End Specialization",
+      startDate: "Nov 2023",
+      endDate: "Jan 2025",
+      details: "Distinction · 88.41/100",
     },
   ] satisfies Education[],
   certifications: [
     {
-      name: "[TODO: Add certification or remove this entry]",
-      issuer: "[TODO: Add issuing organization]",
-      date: "[TODO: YYYY]",
+      name: "AI for Developers II · 95/100",
+      issuer: "ALX Africa",
+      date: "",
+      url: "https://www.alxafrica.com/programmes/",
+    },
+    {
+      name: "Software Engineering",
+      issuer: "Holberton School of Computer Science · ALX",
+      date: "",
+      url: "/certifications/alx-software-engineering.pdf",
+    },
+    {
+      name: "Data Science in Precision Medicine and Cloud Computing · Distinction",
+      issuer: "Stanford University School of Medicine · Department of Genetics",
+      date: "",
+      url: "https://deepdata.stanford.edu/certificate-programs/",
+    },
+    {
+      name: "Digital Skills for Africa",
+      issuer: "Google",
+      date: "",
+      url: "https://grow.google/intl/ssa-en/",
+    },
+    {
+      name: "Introduction to Artificial Intelligence",
+      issuer: "Google",
+      date: "",
+      url: "https://www.coursera.org/learn/google-introduction-to-ai",
+    },
+    {
+      name: "Maximize Productivity with AI Tools",
+      issuer: "Google",
+      date: "",
+      url: "https://www.coursera.org/learn/google-maximize-productivity-with-ai-tools",
+    },
+    {
+      name: "Computer Applications",
+      issuer: "REH-BAK ICT Centre",
+      date: "",
+      url: "https://www.google.com/maps/search/?api=1&query=REH-BAK+ICT+Centre",
+    },
+    {
+      name: "Basic Certificate Course",
+      issuer: "Word of Faith Bible Institute · Winners Chapel International",
+      date: "",
+      url: "https://online.wofbi.org/#curriculum",
     },
   ] as Certification[],
+  connectedPlatforms: [
+    { name: "Safaricom M-Pesa", detail: "Daraja payments API", logo: "/logos/mpesa.svg" },
+    { name: "Africa's Talking", detail: "SMS notifications", logo: "/logos/africastalking.png" },
+    { name: "KRA iTax", detail: "Tax APIs", mark: "iTax", markColor: "#C8102E" },
+    { name: "PayPal", detail: "Online payments", logo: "/logos/paypal.svg" },
+    { name: "MikroTik", detail: "RouterOS & billing", logo: "/logos/mikrotik.svg" },
+    { name: "WhatsApp", detail: "Business messaging", logo: "/logos/whatsapp.svg" },
+    { name: "Microsoft", detail: "Azure & Power BI", logo: "/logos/microsoft.svg" },
+    { name: "Google", detail: "Google APIs", logo: "/logos/google.svg" },
+  ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

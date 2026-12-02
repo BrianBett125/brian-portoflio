@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PortfolioNav from "@/components/PortfolioNav";
+import PortfolioFooter from "@/components/PortfolioFooter";
 import { Toaster } from "@/components/ui/toaster";
 import { Providers } from "@/components/Providers";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
@@ -13,6 +14,14 @@ import BackToTop from "@/components/BackToTop";
 import { getAllPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 
+// Display font for the connected-platforms heading: matches the reference site's Montserrat 900.
+const displayFont = Montserrat({
+  subsets: ["latin"],
+  weight: ["900"],
+  display: "swap",
+  variable: "--font-display",
+});
+
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Brian Bett",
   },
   description:
-    "Brian Bett's portfolio for software engineering work across Java, Spring Boot, Python, Django, APIs, backend systems, developer platforms, and automation tools.",
+    "Portfolio of Brian Bett Kipkoech, a Nairobi-based software engineer working across Java, Spring Boot, Python, Django, full-stack applications, and production systems.",
   keywords: [
     "Brian Bett",
     "Software Engineer",
@@ -30,17 +39,17 @@ export const metadata: Metadata = {
     "Django",
     "REST APIs",
     "Backend Development",
-    "Flutter",
+    "PostgreSQL",
     "TypeScript",
   ],
   openGraph: {
     title: "Brian Bett – Portfolio",
     description:
-      "Software engineering work across Java, Spring Boot, Python, Django, APIs, backend systems, developer platforms, and automation tools.",
+      "Backend and full-stack software engineering by Brian Bett Kipkoech, based in Nairobi, Kenya.",
     url: getSiteUrl(),
     siteName: "Brian Bett – Portfolio",
     images: ["/opengraph-image"],
-    locale: "en-US",
+    locale: "en-KE",
     type: "website",
   },
   robots: {
@@ -57,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     title: "Brian Bett - Software Engineer",
     description:
-      "Java, Spring Boot, Python, Django, APIs, backend systems, developer platforms, and automation tools.",
+      "Java, Spring Boot, Python, Django, PostgreSQL, and production software systems.",
     card: "summary_large_image",
   },
   icons: {
@@ -89,7 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         "@id": `${getSiteUrl()}/#person`,
         name: "Brian Bett Kipkoech",
         url: getSiteUrl(),
-        jobTitle: "Backend-Focused Full-Stack Engineer",
+        jobTitle: "Software Engineer",
         knowsAbout: [
           "Software Engineering",
           "Java",
@@ -98,7 +107,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           "Django",
           "REST APIs",
           "Backend Development",
-          "Flutter",
           "TypeScript",
           "React",
           "Next.js",
@@ -108,7 +116,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         sameAs: [
           "https://github.com/BrianBett125",
           "https://linkedin.com/in/brian-bett-kipkoech",
-          "https://x.com/Yow_Brah",
         ],
       },
       {
@@ -124,10 +131,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${displayFont.variable}`} suppressHydrationWarning>
       <body className={`${GeistSans.className} antialiased`}>
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.classList.remove('light','dark');d.classList.add(t);d.dataset.theme=t;d.style.colorScheme=t;}catch(e){}})();`}
+          {`(function(){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark');d.dataset.theme='dark';d.style.colorScheme='dark';try{localStorage.setItem('theme','dark')}catch(e){}})();`}
         </Script>
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -140,11 +147,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers searchEntries={searchEntries}>
           <ScrollProgress />
           <CursorGlow />
-          <Navbar />
+          <PortfolioNav />
           <main id="main-content" tabIndex={-1} className="flex flex-col items-center py-8 sm:py-12 lg:py-16">
             {children}
           </main>
-          <Footer />
+          <PortfolioFooter />
           <BackToTop />
           <Toaster />
         </Providers>

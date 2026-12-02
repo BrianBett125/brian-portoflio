@@ -1,0 +1,94 @@
+import { render, screen } from "@testing-library/react";
+import PortfolioHome from "../components/PortfolioHome";
+import { profile } from "../src/content/profile";
+
+describe("resume portfolio home", () => {
+  test("renders the primary sections and resume-derived experience", () => {
+    render(<PortfolioHome />);
+
+    expect(screen.getByRole("heading", { level: 1, name: /dependable software/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Where I've contributed." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tools for the whole software lifecycle." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Things I've built." })).toBeInTheDocument();
+    expect(screen.getByText(/Ikonex Systems/)).toBeInTheDocument();
+    expect(screen.getByText(/Genuity Communication Technology/)).toBeInTheDocument();
+    expect(screen.getByText(/Jeenie Data Services/)).toBeInTheDocument();
+  });
+
+  test("links every listed certification and keeps the resume download feature absent", () => {
+    const { container } = render(<PortfolioHome />);
+    const credentialLinks = screen.getAllByRole("link", { name: /Credential details:/i });
+
+    expect(credentialLinks).toHaveLength(profile.certifications.length);
+    expect(credentialLinks.map((link) => link.getAttribute("href"))).toEqual(
+      profile.certifications.map((item) => item.url)
+    );
+    expect(container.querySelector('a[download]')).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/download (cv|resume)|diploma/i);
+  });
+
+  test("provides real project and section navigation links", () => {
+    const { container } = render(<PortfolioHome />);
+    const requiredSections = ["top", "story", "experience", "skills", "capabilities", "work", "education", "writing", "contact"];
+
+    requiredSections.forEach((sectionId) => {
+      expect(container.querySelector(`#${sectionId}`)).toBeInTheDocument();
+    });
+    expect(screen.getAllByRole("link", { name: "View project on GitHub" })).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Email Brian" })).toHaveAttribute(
+      "href",
+      `mailto:${profile.email}`
+    );
+  });
+
+  test("shows connected platforms and links published writing", () => {
+    const { container } = render(
+      <PortfolioHome
+        posts={[
+          {
+            slug: "the-ai-native-engineer-is-a-systems-thinker",
+            title: "The AI-Native Engineer Is A Systems Thinker",
+            description: "Architecture, constraints, and ownership still matter.",
+            date: "2026-06-12",
+            tags: ["AI", "Systems"],
+            draft: false,
+            readingTime: 5,
+            toc: [],
+          },
+        ]}
+      />
+    );
+
+    expect(screen.getByText("Integrations delivered")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /platforms i've connected/i })
+    ).toBeInTheDocument();
+    expect(
+      Array.from(container.querySelectorAll(".platform-name")).map((el) => el.textContent)
+    ).toEqual(profile.connectedPlatforms.map((platform) => platform.name));
+    expect(
+      Array.from(container.querySelectorAll(".platform-detail")).map((el) => el.textContent)
+    ).toEqual(profile.connectedPlatforms.map((platform) => platform.detail));
+    expect(screen.getByRole("link", { name: "The AI-Native Engineer Is A Systems Thinker" })).toHaveAttribute(
+      "href",
+      "/blog/the-ai-native-engineer-is-a-systems-thinker"
+    );
+    expect(screen.getByRole("link", { name: "Browse all writing" })).toHaveAttribute("href", "/blog");
+  });
+
+  test("opens every certificate and platform through the expected destination", () => {
+    const { container } = render(<PortfolioHome />);
+    const credentialLinks = screen.getAllByRole("link", { name: /Credential details:/i });
+
+    expect(credentialLinks).toHaveLength(profile.certifications.length);
+    credentialLinks.forEach((link, index) => {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.getAttribute("rel")).toMatch(/noopener|noreferrer/);
+      expect(link).toHaveAttribute("href", profile.certifications[index].url);
+    });
+    profile.certifications.forEach((certification) => {
+      expect(container.textContent).toContain(certification.issuer);
+    });
+    expect(container.querySelectorAll(".platform-card")).toHaveLength(profile.connectedPlatforms.length);
+  });
+});
