@@ -2138,7 +2138,7 @@ Every rendered credential anchor carries `target="_blank" rel="noopener noreferr
 
 **Exclusions confirmed** — the rendered homepage contains no `diploma` mention, no `download cv`/`download resume`, and no anchor with a `download` attribute.
 
-**Responsive integrity** — headless Chrome (158) at 1440 / 834 / 390 widths:
+**Responsive integrity (cross-device)** — headless Chrome at 1440 / 834 / 390 widths:
 
 | Viewport | scrollWidth vs innerWidth | Platform card width | Grid gap | Overflow |
 | --- | --- | --- | --- | --- |
@@ -2147,6 +2147,16 @@ Every rendered credential anchor carries `target="_blank" rel="noopener noreferr
 | mobile 390 | 390 / 390 | `calc(50% - 6px)` (~173px) | 12px | none |
 
 Section anchors present and reachable: `top, story, experience, skills, capabilities, work, education, writing, contact`.
+
+**Cross-browser integrity** — three engines, driven programmatically (`/tmp/xbrowser.mjs`: Chromium family over CDP, Gecko over WebDriver/`geckodriver`). Each engine rendered the production build at every viewport and reported `documentElement.scrollWidth` against `window.innerWidth`, plus the content markers. Raw data: `/tmp/parity/xbrowser.json` (Chromium) and `/tmp/parity/gecko.json`; screenshots under `/tmp/parity/`:
+
+| Engine | Viewports | Horizontal overflow | Platform cards | Cert links (`_blank` + rel) | White card / 16px radius |
+| --- | --- | --- | --- | --- | --- |
+| Chrome (Blink) | 1440 / 834 / 390 | none | 8 | 8, all safe | yes / yes |
+| Edge (Blink) | 1440 / 834 / 390 | none | 8 | 8, all safe | yes / yes |
+| Firefox (Gecko) | 1440 / 834 / 500 | none | 8 | 8, all safe | yes / yes |
+
+All three engines agree on card width (152px desktop, 150px tablet), `border-radius: 16px`, white card background on the dark section, the profile image, and all eight section anchors. Firefox headless enforces a ~500px minimum window width, so its narrowest row renders at 500px instead of 390px; the 390px case is covered by Chrome and Edge. A Firefox blank-`null` result on the first pass was a harness bug (WebDriver wraps the injected script as a function body, so it needs an explicit `return`), fixed before the run above.
 
 **Cold critic pass** — an independent sub-agent (no part in the build, read-only) re-derived the reference's platform list from `alexkemboi.dev`, re-checked all 8 credential URLs, grepped the rendered HTML for resume/diploma artifacts, and re-measured the responsive layout. Verdict: **PASS** on all four claims plus navigation routing; no defects found (one cosmetic 0.8px logo-mark deviation was reported and has been fixed above).
 
