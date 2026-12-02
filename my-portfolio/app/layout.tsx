@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
 import { Montserrat } from "next/font/google";
@@ -69,9 +69,19 @@ export const metadata: Metadata = {
       "Java, Spring Boot, Python, Django, PostgreSQL, and production software systems.",
     card: "summary_large_image",
   },
+  manifest: "/site.webmanifest",
   icons: {
-    shortcut: "/favicon.ico",
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+    ],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#07111f",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -10,6 +10,7 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("heading", { name: "Where I've contributed." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tools for the whole software lifecycle." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Things I've built." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Let's make important work run better." })).toBeInTheDocument();
     expect(screen.getByText(/Ikonex Systems/)).toBeInTheDocument();
     expect(screen.getByText(/Genuity Communication Technology/)).toBeInTheDocument();
     expect(screen.getByText(/Jeenie Data Services/)).toBeInTheDocument();
@@ -29,16 +30,42 @@ describe("resume portfolio home", () => {
 
   test("provides real project and section navigation links", () => {
     const { container } = render(<PortfolioHome />);
-    const requiredSections = ["top", "story", "experience", "skills", "capabilities", "work", "education", "writing", "contact"];
+    const requiredSections = [
+      "top",
+      "work-with-me",
+      "story",
+      "experience",
+      "skills",
+      "capabilities",
+      "work",
+      "approach",
+      "beyond-code",
+      "education",
+      "writing",
+      "contact",
+    ];
 
     requiredSections.forEach((sectionId) => {
       expect(container.querySelector(`#${sectionId}`)).toBeInTheDocument();
     });
-    expect(screen.getAllByRole("link", { name: "View project on GitHub" })).toHaveLength(6);
+    expect(screen.getAllByRole("link", { name: "View source on GitHub" })).toHaveLength(6);
+    expect(screen.getAllByRole("link", { name: "Visit live app" })).toHaveLength(5);
     expect(screen.getByRole("link", { name: "Email Brian" })).toHaveAttribute(
       "href",
       `mailto:${profile.email}`
     );
+  });
+
+  test("shows the supplied workspace photo with responsive sizing and an accessible description", () => {
+    render(<PortfolioHome />);
+
+    const photo = screen.getByRole("img", {
+      name: "Brian working at a desk with several laptops and a terminal open.",
+    });
+    expect(photo.getAttribute("src")).toContain(encodeURIComponent("/images/brian-bett-at-work.jpeg"));
+    expect(photo).toHaveAttribute("width", "1448");
+    expect(photo).toHaveAttribute("height", "1086");
+    expect(photo).toHaveAttribute("sizes", "(max-width: 1200px) calc(100vw - 2.5rem), 1160px");
   });
 
   test("shows every application pinned on the GitHub profile with its repository link", () => {
@@ -59,6 +86,16 @@ describe("resume portfolio home", () => {
       const card = heading.closest(".project-card");
       expect(card).not.toBeNull();
       expect(card?.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    });
+
+    [
+      "https://polling-app-green.vercel.app",
+      "https://skillup-zeta.vercel.app",
+      "https://maarifa-virid.vercel.app",
+      "https://nail-it-iota.vercel.app",
+      "https://brian-portoflio.vercel.app",
+    ].forEach((href) => {
+      expect(container.querySelector(`a[href="${href}"]`)).toHaveAttribute("target", "_blank");
     });
   });
 

@@ -1,17 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 const links = [
+  ["Work With Me", "/#work-with-me"],
   ["Story", "/#story"],
   ["Experience", "/#experience"],
   ["Skills", "/#skills"],
   ["What I build", "/#capabilities"],
   ["Work", "/#work"],
-  ["Learning", "/#education"],
+  ["Maarifa", "/#education"],
   ["Writing", "/#writing"],
-  ["Contact", "/#contact"],
 ];
 
 export default function PortfolioNav() {
@@ -21,8 +22,17 @@ export default function PortfolioNav() {
     <header className="portfolio-nav">
       <div className="nav-inner">
         <Link className="nav-brand" href="/#top" onClick={() => setMenuOpen(false)}>
-          <span>Brian Bett</span>
-          <small>Software Engineer</small>
+          <Image
+            className="nav-brand-mark"
+            src="/icon.png"
+            alt=""
+            width={38}
+            height={38}
+          />
+          <span className="nav-brand-copy">
+            <span>Brian Bett</span>
+            <small>Software Engineer</small>
+          </span>
         </Link>
         <button
           type="button"

@@ -51,42 +51,47 @@ const projects = [
   {
     title: "Polling App",
     date: "Aug – Sep 2025",
-    description: "A full-stack polling app where users create polls, share unique links and QR codes, and see results update in real time.",
+    description: "ALX Polly lets signed-in users create and manage polls while anyone with a poll link can vote and follow live results. It supports QR sharing, CSV exports, closing times, optional sign-in requirements, and results visibility settings. Voting is handled by a protected Postgres function with server-issued signed voter cookies, row-level security, and database-backed rate limits.",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/Polling-App",
+    liveHref: "https://polling-app-green.vercel.app",
   },
   {
     title: "SkillUp",
     date: "Sep – Nov 2024",
-    description: "A structured learning platform connecting learners with educational content and tracking their progress.",
-    stack: ["ALX Specialization Project", "Back-end"],
+    description: "A course marketplace for learners and instructors. Course discovery, searchable catalog filters, instructor content management, quizzes, assignments, progress tracking, grading, payments, reviews, and learning analytics are organized in one learning workflow.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/skillup",
+    liveHref: "https://skillup-zeta.vercel.app",
   },
   {
     title: "Nail It",
-    date: "Aug – Sep 2024",
-    description: "A construction-site stock management system giving quantity surveyors visibility into materials, usage, and low-stock levels.",
-    stack: ["JavaScript", "HTML", "CSS"],
+    date: "2024",
+    description: "A construction-site inventory app for recording materials and stock movements across sites. Owner, storekeeper, and viewer roles shape the available actions; material history, low-stock alerts, searchable reports, CSV exports, and offline movement syncing support work on active sites.",
+    stack: ["JavaScript", "Firebase", "Vercel"],
     href: "https://github.com/BrianBett125/Nail_It",
+    liveHref: "https://nail-it-iota.vercel.app",
   },
   {
     title: "Maarifa",
-    date: "2025",
-    description: "An AI-powered learning platform with structured learning journals, personalized paths, rich-text notes, full-text search, and progress analytics.",
-    stack: ["Python", "Django", "PostgreSQL"],
+    date: "2025 – present",
+    description: "Maarifa (Swahili for knowledge) is a learning platform for organizing topics and recording what you learn. Its configuration-first foundation stores settings, feature flags, roles, and workflows in the database; user-owned topics are protected server-side, with PostgreSQL, Redis, and Celery supporting the application.",
+    stack: ["Python", "Django", "PostgreSQL 17", "pgvector", "Redis"],
     href: "https://github.com/BrianBett125/Maarifa",
+    liveHref: "https://maarifa-virid.vercel.app",
   },
   {
     title: "Brian Bett Portfolio",
-    date: "2025",
-    description: "My personal portfolio built with Next.js 15 and React 19, with dark and light themes, an MDX blog, a project showcase, and a contact flow.",
+    date: "2025 – present",
+    description: "This portfolio combines a responsive project showcase, case studies, MDX writing, analytics, and a validated contact flow. The Next.js application uses typed content, structured metadata, accessible navigation, and performance-conscious image and page rendering.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/brian-portoflio",
+    liveHref: "https://brian-portoflio.vercel.app",
   },
   {
     title: "Simple Shell",
     date: "2023",
-    description: "A UNIX command-line shell written from scratch in C, handling command parsing and process execution. Team project with Jeremy Muthoga.",
+    description: "A team ALX project with Jeremy Muthoga: a basic command-line interface written in C for interacting with a UNIX-like system. This is a source-code project rather than a hosted web application.",
     stack: ["C"],
     href: "https://github.com/BrianBett125/simple_shell",
   },
@@ -149,6 +154,34 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         </div>
       </section>
 
+      <section id="work-with-me" className="work-with-me-section" aria-labelledby="work-with-me-title">
+        <div className="work-with-me-inner">
+          <div className="work-with-me-intro">
+            <SectionLabel number="00">Work with me</SectionLabel>
+            <h2 id="work-with-me-title">Let&apos;s make important work run better.</h2>
+            <p>
+              Full-time, contract, and product-focused collaboration are welcome.
+              Share the problem, what success looks like, and where you need a hand.
+            </p>
+          </div>
+          <div className="work-with-me-offers">
+            {[
+              ["Backend APIs & integrations", "Java/Spring Boot or Python/Django services, payments, authentication, and third-party systems."],
+              ["Full-stack products", "Practical web products with React or Next.js, shaped around a dependable backend and real user workflows."],
+              ["Architecture, QA & delivery", "System design, testing strategy, UAT planning, technical documentation, and production handover."],
+            ].map(([title, description]) => (
+              <article className="work-offer" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+            <a className="button button-primary work-with-me-cta" href={`mailto:${profile.email}?subject=Let%27s%20work%20together`}>
+              Tell me what you&apos;re building <ArrowRightIcon aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="metrics-section" aria-label="Professional highlights">
         <div className="metrics-grid">
           {[
@@ -192,6 +225,18 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             to carry out.
           </blockquote>
         </div>
+        <figure className="story-image">
+          <Image
+            src="/images/brian-bett-at-work.jpeg"
+            alt="Brian working at a desk with several laptops and a terminal open."
+            width={1448}
+            height={1086}
+            sizes="(max-width: 1200px) calc(100vw - 2.5rem), 1160px"
+          />
+          <figcaption>
+            A look at my workspace, where I build and test software against real-world needs.
+          </figcaption>
+        </figure>
       </section>
 
       <section id="experience" className="content-section experience-section">
@@ -259,14 +304,13 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
               <li className="platform-card" key={platform.name}>
                 <div className="platform-logo">
                   {platform.logo ? (
-                    <img
+                    <Image
                       className="platform-logo-img"
                       src={platform.logo}
                       alt=""
                       width={96}
                       height={48}
                       loading="lazy"
-                      decoding="async"
                     />
                   ) : (
                     <span className="platform-logo-mark" style={{ color: platform.markColor }}>
@@ -322,17 +366,71 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
               <div className="tag-list">
                 {project.stack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
               </div>
-              <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
-                View project on GitHub <ArrowUpRightIcon aria-hidden="true" />
-              </a>
+              <div className="project-links">
+                {project.liveHref && (
+                  <a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">
+                    Visit live app <ArrowUpRightIcon aria-hidden="true" />
+                  </a>
+                )}
+                <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                  View source on GitHub <ArrowUpRightIcon aria-hidden="true" />
+                </a>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
+      <section id="approach" className="content-section approach-section">
+        <div className="section-heading">
+          <SectionLabel number="06">How I work</SectionLabel>
+          <h2>Good engineering is a practice, not a shortcut.</h2>
+          <p>A clear, accountable loop from understanding the problem through operating what we ship.</p>
+        </div>
+        <div className="approach-content">
+          <ol className="approach-list">
+            <li><strong>Understand first.</strong> Make the goal, users, constraints, and failure cases explicit.</li>
+            <li><strong>Design with intent.</strong> Choose a small number of clear boundaries and record important trade-offs.</li>
+            <li><strong>Verify the behavior.</strong> Review the code, run automated tests, and reproduce bugs before changing production paths.</li>
+            <li><strong>Ship and observe.</strong> Use CI, deployment checks, and operational feedback to make releases dependable.</li>
+            <li><strong>Own the lifecycle.</strong> Document limits and hand over systems so the next person can support them.</li>
+          </ol>
+          <div className="ai-practice">
+            <p className="card-label">AI-assisted engineering</p>
+            <p>
+              I use AI to accelerate planning, implementation, testing, and debugging,
+              while keeping design decisions and verification with the engineering team.
+              Generated code is reviewed and run; fixes are checked with regression tests.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="beyond-code" className="content-section beyond-code-section">
+        <div className="section-heading">
+          <SectionLabel number="07">Beyond the terminal</SectionLabel>
+          <h2>Curiosity keeps the work moving.</h2>
+          <p>Ideas from books, engineering communities, and music find their way back into how I build.</p>
+        </div>
+        <div className="personal-notes">
+          <details>
+            <summary>What I read</summary>
+            <p>Clean Code · The Pragmatic Programmer · Designing Data-Intensive Applications · System Design Interview · The Lean Startup</p>
+          </details>
+          <details>
+            <summary>People and ideas I follow</summary>
+            <p>Fireship · Theo (t3.gg) · TechWorld with Nana · Traversy Media · Syntax FM · The Changelog · Lex Fridman</p>
+          </details>
+          <details>
+            <summary>When I&apos;m not coding</summary>
+            <p>Lo-fi and classical music, coffee, and the occasional data-structures-and-algorithms puzzle.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="education" className="content-section learning-section">
         <div className="section-heading">
-          <SectionLabel number="06">Learning</SectionLabel>
+          <SectionLabel number="08">Maarifa & education</SectionLabel>
           <h2>Learning, on record.</h2>
           <p>Formal software engineering study and focused certifications.</p>
         </div>
@@ -375,7 +473,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
 
       <section id="writing" className="content-section writing-section">
         <div className="section-heading">
-          <SectionLabel number="07">Notes from the work</SectionLabel>
+          <SectionLabel number="09">Notes from the work</SectionLabel>
           <h2>Ideas shaped by building software.</h2>
           <p>Writing on engineering judgment, systems, and useful work in the age of AI.</p>
         </div>
@@ -401,7 +499,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
 
       <section id="contact" className="contact-section">
         <div className="contact-inner">
-          <SectionLabel number="08">Get in touch</SectionLabel>
+          <SectionLabel number="10">Get in touch</SectionLabel>
           <h2>Have a system to build or improve?</h2>
           <p>I&apos;m open to backend and full-stack software engineering opportunities and thoughtful collaborations.</p>
           <div className="contact-links">
