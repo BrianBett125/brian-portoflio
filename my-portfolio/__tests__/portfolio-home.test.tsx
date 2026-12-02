@@ -34,11 +34,32 @@ describe("resume portfolio home", () => {
     requiredSections.forEach((sectionId) => {
       expect(container.querySelector(`#${sectionId}`)).toBeInTheDocument();
     });
-    expect(screen.getAllByRole("link", { name: "View project on GitHub" })).toHaveLength(4);
+    expect(screen.getAllByRole("link", { name: "View project on GitHub" })).toHaveLength(6);
     expect(screen.getByRole("link", { name: "Email Brian" })).toHaveAttribute(
       "href",
       `mailto:${profile.email}`
     );
+  });
+
+  test("shows every application pinned on the GitHub profile with its repository link", () => {
+    const { container } = render(<PortfolioHome />);
+
+    const pinned = [
+      ["Polling App", "https://github.com/BrianBett125/Polling-App"],
+      ["SkillUp", "https://github.com/BrianBett125/skillup"],
+      ["Nail It", "https://github.com/BrianBett125/Nail_It"],
+      ["Maarifa", "https://github.com/BrianBett125/Maarifa"],
+      ["Brian Bett Portfolio", "https://github.com/BrianBett125/brian-portoflio"],
+      ["Simple Shell", "https://github.com/BrianBett125/simple_shell"],
+    ];
+
+    expect(container.querySelectorAll(".project-card")).toHaveLength(pinned.length);
+    pinned.forEach(([title, href]) => {
+      const heading = screen.getByRole("heading", { level: 3, name: title });
+      const card = heading.closest(".project-card");
+      expect(card).not.toBeNull();
+      expect(card?.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    });
   });
 
   test("shows connected platforms and links published writing", () => {

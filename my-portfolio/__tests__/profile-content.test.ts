@@ -62,10 +62,37 @@ describe("recruiter profile content", () => {
     });
   });
 
+  test("links every certification to its certificate document, not an issuer homepage", () => {
+    // Regression guard: each credential must open the certificate/transcript
+    // document itself (hosted drive file or local certificate PDF), never the
+    // issuing organization's general landing page.
+    const certificateDocument =
+      /^(https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view|\/certifications\/[\w.-]+)$/;
+
+    profile.certifications.forEach((certification) => {
+      expect(certification.url).toMatch(certificateDocument);
+    });
+
+    // Pin the exact documents so a swapped-but-well-formed Drive id cannot pass.
+    const expectedDriveIds = [
+      "1trTX3xnu8pVv36RqYz3FcrYn4odt23c-",
+      "11-gx3o1oJwGk-hlCF65kyY74BMkCnAMi",
+      "15SFHPwmIlln_AZPLreOS85fM23GJWSHR",
+      "1Q7IJk2Q3X3ZDICVzi4YxGdgi9m_e_3_h",
+      "1i_cmh_u-Zwj5g5d1aPl3f5jxD3jmEW9e",
+      "1hqr9KacSk4gt8dPp6lZKRxhIsDJq5UF1",
+      "10C4kXjj8u-txczy0iDG5k0K3Dc7rYcoF",
+    ];
+    const driveIds = profile.certifications
+      .map((certification) => certification.url?.match(/drive\.google\.com\/file\/d\/([\w-]+)\/view/)?.[1])
+      .filter(Boolean);
+    expect(driveIds).toEqual(expectedDriveIds);
+  });
+
   test.each([
     ["skillup", "SkillUp"],
     ["polling-app", "Polling App"],
-    ["learning-log", "Learning Log"],
+    ["maarifa", "Maarifa"],
     ["nail-it", "Nail It"],
     ["simple-shell", "Simple Shell"],
     ["internet-billing-system", "Internet Billing System"],

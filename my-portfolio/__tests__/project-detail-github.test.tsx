@@ -8,7 +8,7 @@ import ProjectPage from '../app/projects/[slug]/page';
 // exists in lib/projects.ts.
 const RENDERED_REPO_LINKS: { slug: string; githubLink: string }[] = [
   { slug: 'polling-app', githubLink: 'https://github.com/BrianBett125/Polling-App' },
-  { slug: 'learning-log', githubLink: 'https://github.com/BrianBett125/Learning_Log' },
+  { slug: 'maarifa', githubLink: 'https://github.com/BrianBett125/Maarifa' },
   { slug: 'skillup', githubLink: 'https://github.com/BrianBett125/skillup' },
   { slug: 'nail-it', githubLink: 'https://github.com/BrianBett125/Nail_It' },
   { slug: 'python-projects', githubLink: 'https://github.com/BrianBett125/python-projects' },

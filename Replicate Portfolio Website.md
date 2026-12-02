@@ -2185,3 +2185,80 @@ npm start            # serves the production build on :3000
 
 Restart required for the changes to take effect: rebuild and restart the standalone server (`npm run build && npm start`). No `sudo` steps.
 
+---
+
+# Continuation 2 — title consistency, pinned apps, Maarifa rename, certificate links
+
+> **Workspace:** /home/codetitan/projects/brian-portoflio
+> **Branch:** `brianbett756/content-polish-cv` (claude.mode = solo), base `origin/main` @ `181358d`
+> **Date:** 2026-12-03
+
+Five-part content/consistency pass requested by the client. Triage: **medium** (content/data edits + one CSS value, but the rename crosses tests and prose and needed a cross-artifact audit). Solo, one cold critic pass, no tournament. This section supersedes the certification-link description in "Continuation 1" above, which linked to issuer landing pages; every certificate now links to its document.
+
+## 1. Work completed
+
+| # | Requirement | Change | Files |
+| --- | --- | --- | --- |
+| 1 | Title consistency | `Platforms I've connected.` color changed `#ffffff` -> `#e7f0fa` to match the app-wide section-title color. | `my-portfolio/app/globals.css` |
+| 2 | Pinned apps | Added the two pinned apps that were missing (`brian-portoflio`, `simple_shell`); renamed the Learning Log card to `Maarifa`. Metric band `4` -> `6` featured projects. | `my-portfolio/components/PortfolioHome.tsx` |
+| 3 | Label rename | `Learning Log` -> `Maarifa` across UI, route slug, data, prose, and the case-study/solution text. | `PortfolioHome.tsx`, `lib/projects.ts`, `lib/portfolio-insights.ts`, `app/about/page.tsx`, tests |
+| 4 | Certificate links | 7 issuer-homepage URLs replaced with the CV's certificate-document Drive links; the 8th stays the local certificate PDF. | `my-portfolio/src/content/profile.ts` |
+| 4b | Accuracy fixes | Maarifa stack `SQLite` -> `PostgreSQL` (the repo runs PostgreSQL 17 + pgvector, "no SQLite path"); Nail It description dropped the unsupported "budgets". | `PortfolioHome.tsx`, `lib/projects.ts`, `lib/portfolio-insights.ts` |
+| 5 | Tests | Added a pinned-apps test that asserts each card's repository href, and pinned the exact certificate document ids in the cert regression test. | `__tests__/portfolio-home.test.tsx`, `__tests__/profile-content.test.ts` |
+
+## 2. Verification evidence
+
+All commands from `my-portfolio/`; server served via `npm start` (`node .next/standalone/server.js`) on :3111.
+
+**Tests** — `npx jest --silent`: `Test Suites: 21 passed`; `Tests: 80 passed` (78 carried over + the two added here).
+
+**Build** — `npm run build`: exit 0; `/projects/maarifa` prerendered.
+
+**Production serve** — `200` for `/`, `/projects/maarifa`, `/about`, `/certifications/alx-software-engineering.pdf` (`application/pdf`).
+
+**Title color** — the built CSS carries `.platforms-title{color:#e7f0fa;...}`, and a live computed-style read returned `rgb(231, 240, 250)` for `.platforms-title`, identical to `.section-heading h2`. The only other `.platforms-title` rule (the `min-width:768px` media query) changes font-size/line-height only.
+
+**Pinned apps** — the live profile root page (`https://github.com/BrianBett125`) pins exactly six repos: `brian-portoflio`, `Maarifa`, `Nail_It`, `Polling-App`, `simple_shell`, `skillup`. All six render as `.project-card`s with matching `https://github.com/BrianBett125/<name>` hrefs. Descriptions cross-checked against each repo's GitHub API `description`; the Metro-band metric was corrected from 4 to 6.
+
+**Certificate links** — the site's `certifications` array now matches the CV's document links. Every certificate URL resolves `200` with the expected document title:
+
+```
+200 1trTX3xnu8pVv36RqYz3FcrYn4odt23c-  AI-For-Developers-II Certificate.png
+200 11-gx3o1oJwGk-hlCF65kyY74BMkCnAMi  Fundamentals of Data Science in Precision Medicine and Cloud Computing.png
+200 15SFHPwmIlln_AZPLreOS85fM23GJWSHR  Google Cert.pdf            (Digital Skills for Africa)
+200 1Q7IJk2Q3X3ZDICVzi4YxGdgi9m_e_3_h  Coursera Google Introduction to AI.pdf
+200 1i_cmh_u-Zwj5g5d1aPl3f5jxD3jmEW9e  Google: Maximize Productivity with AI Tools.pdf
+200 1hqr9KacSk4gt8dPp6lZKRxhIsDJq5UF1  REH-BAK Computer Applications Certificate.pdf
+200 10C4kXjj8u-txczy0iDG5k0K3Dc7rYcoF  Share bibleschool2023.pdf  (WOFBI Basic Certificate)
+200 /certifications/alx-software-engineering.pdf  (Software Engineering, local document)
+```
+
+**Rename sweep** — case-insensitive grep for `learning log` / `learning_log` / `learning-log` across the repo (excl. `node_modules`) returns zero matches.
+
+**Responsive + anchors** — headless Chrome (CDP) at 360 / 768 / 1440: no horizontal overflow at any width (`scrollWidth - innerWidth` = 0 / -8 / -8), 6 project cards, 8 platform cards, and 7 Drive certificate anchors all carrying `target="_blank" rel="noopener noreferrer"`. Screenshots: `/tmp/phaseB/critique/portfolio-desktop.png`, `portfolio-mobile.png`.
+
+**Cold critic pass** — an independent read-only sub-agent (no part in the build) re-derived the pinned set from the live profile, re-extracted the CV's Drive ids, grepped the rename, and audited the diff. Verdict: **PASS** on all five requirements; the three minor findings it raised (Maarifa stack said SQLite; the pinned test did not assert hrefs; the cert regex was not per-id) were all fixed above before this record.
+
+## 3. Decisions and adjustments
+
+- **Only one theme mode ships.** The `<html>` element is forced to `class="dark"`; there is no user-facing theme switch, so "all theme modes" is the single dark theme and the title color was validated there.
+- **The CV already linked each certificate to its document**; the defect was in the site, not the CV. The CV's Drive document ids were mapped onto the site rather than the reverse.
+- **Maarifa stack corrected to PostgreSQL** because the client-facing card must match the real repository. The same correction was propagated to the case-study data and the engineering note that had contrasted SQLite/PostgreSQL.
+- **Nail It "budgets" removed** because the repository has no budget feature (it tracks materials, quantities, units, low-stock levels, and reports).
+
+## 4. Known limitations
+
+- The stored local `alx-software-engineering.pdf` is a single document for the Software Engineering credential; the CV labels that entry with a certificate plus two transcripts. The site uses the one local document rather than publishing the transcript PDF (which carries a home address). The requirement (document, not issuer homepage) is met.
+- The Drive documents are shared by link; whether each is world-viewable was not re-checked beyond a `200` fetch.
+
+## 5. How to run
+
+```bash
+cd my-portfolio
+npm test             # 21 suites / 80 tests
+npm run build        # next build + standalone asset staging
+npm start            # serves the production build on :3000
+```
+
+Restart required for the changes to take effect: rebuild and restart the standalone server (`npm run build && npm start`). No `sudo` steps.
+

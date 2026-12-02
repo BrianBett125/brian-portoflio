@@ -65,16 +65,30 @@ const projects = [
   {
     title: "Nail It",
     date: "Aug – Sep 2024",
-    description: "A construction-site stock management system giving quantity surveyors visibility into materials, usage, and budgets.",
+    description: "A construction-site stock management system giving quantity surveyors visibility into materials, usage, and low-stock levels.",
     stack: ["JavaScript", "HTML", "CSS"],
     href: "https://github.com/BrianBett125/Nail_It",
   },
   {
-    title: "Learning Log",
+    title: "Maarifa",
     date: "2025",
-    description: "An authenticated web app for organizing learning topics and journal entries with a modular Django structure.",
-    stack: ["Python", "Django", "SQLite"],
-    href: "https://github.com/BrianBett125/Learning_Log",
+    description: "An AI-powered learning platform with structured learning journals, personalized paths, rich-text notes, full-text search, and progress analytics.",
+    stack: ["Python", "Django", "PostgreSQL"],
+    href: "https://github.com/BrianBett125/Maarifa",
+  },
+  {
+    title: "Brian Bett Portfolio",
+    date: "2025",
+    description: "My personal portfolio built with Next.js 15 and React 19, with dark and light themes, an MDX blog, a project showcase, and a contact flow.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    href: "https://github.com/BrianBett125/brian-portoflio",
+  },
+  {
+    title: "Simple Shell",
+    date: "2023",
+    description: "A UNIX command-line shell written from scratch in C, handling command parsing and process execution. Team project with Jeremy Muthoga.",
+    stack: ["C"],
+    href: "https://github.com/BrianBett125/simple_shell",
   },
 ];
 
@@ -141,7 +155,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             ["3+", "years of experience"],
             ["6", "professional roles"],
             ["15", "UAT modules covered"],
-            ["4", "featured projects"],
+            ["6", "featured projects"],
           ].map(([value, label]) => (
             <div className="metric-item" key={label}>
               <strong>{value}</strong>
@@ -348,13 +362,13 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
                     <p>{item.issuer}</p>
                   </div>
                   <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Credential details: ${item.name}`}>
-                    <span>{item.url?.startsWith("/") ? "Certificate PDF" : "Issuer details"}</span>
+                    <span>View certificate</span>
                     <ArrowUpRightIcon aria-hidden="true" />
                   </a>
                 </article>
               ))}
             </div>
-            <p className="credential-note">Where a public credential URL was not supplied, links lead to the issuing organization.</p>
+            <p className="credential-note">Each link opens the certificate document for that credential.</p>
           </div>
         </div>
       </section>

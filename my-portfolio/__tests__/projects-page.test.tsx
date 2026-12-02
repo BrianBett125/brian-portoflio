@@ -19,8 +19,8 @@ describe('ProjectsPage', () => {
       githubLink: 'https://github.com/BrianBett125/java-from-scratch',
     },
     {
-      slug: 'learning-log',
-      title: 'Learning Log',
+      slug: 'maarifa',
+      title: 'Maarifa',
       description: 'Personal knowledge management app',
       problem: "Most knowledge is lost because it is never written down in a structure that is easy to return to.",
       techStack: ['Python', 'Django'],
@@ -63,7 +63,7 @@ describe('ProjectsPage', () => {
     render(<ProjectFilters projects={mockProjects} />);
     
     expect(await screen.findByText('Java From Scratch')).toBeInTheDocument();
-    expect(await screen.findByText('Learning Log')).toBeInTheDocument();
+    expect(await screen.findByText('Maarifa')).toBeInTheDocument();
     expect(await screen.findByText('Polling App')).toBeInTheDocument();
     expect(await screen.findByText('Python Projects')).toBeInTheDocument();
   });
@@ -81,7 +81,7 @@ describe('ProjectsPage', () => {
     
     // Should show Python projects and hide others
     await waitFor(() => {
-      expect(screen.getByText('Learning Log')).toBeInTheDocument();
+      expect(screen.getByText('Maarifa')).toBeInTheDocument();
       expect(screen.getByText('Python Projects')).toBeInTheDocument();
       expect(screen.queryByText('Java From Scratch')).not.toBeInTheDocument();
       expect(screen.queryByText('Polling App')).not.toBeInTheDocument();
@@ -92,7 +92,7 @@ describe('ProjectsPage', () => {
     
     // Should show all projects again
     await waitFor(() => {
-      expect(screen.getByText('Learning Log')).toBeInTheDocument();
+      expect(screen.getByText('Maarifa')).toBeInTheDocument();
       expect(screen.getByText('Polling App')).toBeInTheDocument();
       expect(screen.getByText('Python Projects')).toBeInTheDocument();
       expect(screen.getByText('Java From Scratch')).toBeInTheDocument();
@@ -107,6 +107,6 @@ describe('ProjectsPage', () => {
     expect(screen.getByText('Java From Scratch')).toBeInTheDocument();
     expect(screen.getAllByText('Java')).toHaveLength(2);
     expect(screen.getByText('Code')).toBeInTheDocument();
-    expect(screen.queryByText('Learning Log')).not.toBeInTheDocument();
+    expect(screen.queryByText('Maarifa')).not.toBeInTheDocument();
   });
 });

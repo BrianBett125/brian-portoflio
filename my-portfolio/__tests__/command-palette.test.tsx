@@ -49,7 +49,7 @@ describe("command palette", () => {
     render(
       <ThemeProvider>
         <CommandPalette searchEntries={[
-          { label: "Learning Log", href: "/projects/learning-log", keywords: "Django study notes", type: "Project" },
+          { label: "Maarifa", href: "/projects/maarifa", keywords: "Django study notes", type: "Project" },
           { label: "Hello World", href: "/blog/hello-world", keywords: "engineering introduction", type: "Article" },
         ]} />
       </ThemeProvider>
@@ -57,8 +57,8 @@ describe("command palette", () => {
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     fireEvent.change(screen.getByRole("textbox", { name: "Search pages and actions" }), { target: { value: "Django" } });
 
-    expect(screen.getByRole("option", { name: /Learning Log.*Project/i })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Maarifa.*Project/i })).toBeInTheDocument();
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Search pages and actions" }), { key: "Enter" });
-    expect(mockPush).toHaveBeenCalledWith("/projects/learning-log");
+    expect(mockPush).toHaveBeenCalledWith("/projects/maarifa");
   });
 });

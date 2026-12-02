@@ -22,23 +22,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "learning-log",
-    title: "Learning Log",
+    slug: "maarifa",
+    title: "Maarifa",
     description: "Turns scattered study notes into a structured, returnable knowledge base",
     editorialTakeaway:
       "The architecture treats recall as a product feature, not a side effect.",
     problem: "Most knowledge is lost because it is never written down in a structure that is easy to return to.",
     myRole: "[TODO: Describe your verified contribution and ownership.]",
     keyDecisions: ["[TODO: Add a real architecture or product decision.]"],
-    techStack: ["Python", "Django", "SQLite", "Bootstrap"],
+    techStack: ["Python", "Django", "PostgreSQL", "Bootstrap"],
     whyThisStack: [
       {
         tech: "Django",
         reason: "Fits a data-heavy CRUD workflow with routing, models, templates, and form handling in one coherent backend framework.",
       },
       {
-        tech: "SQLite",
-        reason: "Enough relational structure for a focused learning record without adding database operations overhead too early.",
+        tech: "PostgreSQL",
+        reason: "Handles structured learning data with the relational durability and query weight the platform needs as entries and retrieval grow.",
       },
       {
         tech: "Bootstrap",
@@ -46,17 +46,17 @@ export const projects: Project[] = [
       },
     ],
     solution:
-      "Learning Log gives users a dedicated place to capture what they are studying, organize entries, and return to their own notes when they need them.",
+      "Maarifa gives users a dedicated place to capture what they are studying, organize entries, and return to their own notes when they need them.",
     impact:
       "Turns fragmented study notes into a searchable learning record that supports review and continued progress.",
     architecture: [
       "Django application organized around topics and learning entries.",
-      "SQLite persistence for local relational data storage.",
+      "PostgreSQL for durable relational data storage.",
       "Bootstrap interface for structured, responsive views.",
     ],
     category: "Learning system",
     accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
-    githubLink: "https://github.com/BrianBett125/Learning_Log",
+    githubLink: "https://github.com/BrianBett125/Maarifa",
   },
   {
     slug: "skillup",

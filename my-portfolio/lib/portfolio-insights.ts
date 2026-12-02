@@ -2,12 +2,12 @@ export const engineeringNotes = [
   {
     title: "Model the workflow before the screen",
     explanation:
-      "The Learning Log and SkillUp projects both start from durable concepts: topics, entries, progression, and review. Once the workflow is honest, the interface has something stable to represent.",
+      "The Maarifa and SkillUp projects both start from durable concepts: topics, entries, progression, and review. Once the workflow is honest, the interface has something stable to represent.",
   },
   {
     title: "Use database weight intentionally",
     explanation:
-      "SQLite is enough for a local learning record, while PostgreSQL fits a platform that needs stronger querying and relational durability. The database should match the operational pressure.",
+      "Maarifa runs on PostgreSQL rather than a lighter embedded database, because structured learning data needs real relational durability and query weight. The database should match the operational pressure, not default to the lightest option.",
   },
   {
     title: "Real-time is a product constraint",

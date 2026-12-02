@@ -10,11 +10,11 @@ jest.mock('next-plausible', () => ({
 
 const projects: Project[] = [
   {
-    slug: 'learning-log',
-    title: 'Learning Log',
+    slug: 'maarifa',
+    title: 'Maarifa',
     description: 'Turns scattered study notes into a structured knowledge base',
     problem: 'Knowledge is lost when it is never written down.',
-    techStack: ['Python', 'Django', 'SQLite'],
+    techStack: ['Python', 'Django', 'PostgreSQL'],
     whyThisStack: [],
     solution: 'Capture and organize learning notes.',
     impact: 'A searchable learning record.',
@@ -40,9 +40,9 @@ const projects: Project[] = [
 describe('ProjectBento', () => {
   test('renders every project title as a case-study link', () => {
     render(<ProjectBento projects={projects} />);
-    expect(screen.getByRole('link', { name: /Learning Log case study/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Maarifa case study/ })).toHaveAttribute(
       'href',
-      '/projects/learning-log'
+      '/projects/maarifa'
     );
     expect(screen.getByRole('link', { name: /Polling App case study/ })).toHaveAttribute(
       'href',
@@ -58,13 +58,13 @@ describe('ProjectBento', () => {
 
   test('promotes the first card to the feature span when featured', () => {
     const { container } = render(<ProjectBento projects={projects} featured />);
-    const featureLink = container.querySelector('a[href="/projects/learning-log"]');
+    const featureLink = container.querySelector('a[href="/projects/maarifa"]');
     expect(featureLink?.className).toContain('lg:row-span-2');
   });
 
   test('does not add the feature span when not featured', () => {
     const { container } = render(<ProjectBento projects={projects} />);
-    const firstLink = container.querySelector('a[href="/projects/learning-log"]');
+    const firstLink = container.querySelector('a[href="/projects/maarifa"]');
     expect(firstLink?.className).not.toContain('lg:row-span-2');
   });
 });

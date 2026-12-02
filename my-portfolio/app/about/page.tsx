@@ -48,8 +48,9 @@ export default function AboutPage() {
           </p>
           <p>
             My project work includes Java fundamentals and object-oriented
-            practice, a Django learning log, a structured developer learning
-            platform, a construction inventory workflow, a real-time polling
+            practice, Maarifa, a Django learning journal, a structured
+            developer learning platform, a construction inventory workflow, a
+            real-time polling
             app, and Python automation projects. Each project is treated as a
             concrete operating problem: define the domain, reduce confusion,
             protect the workflow, and make the system easier to reason about

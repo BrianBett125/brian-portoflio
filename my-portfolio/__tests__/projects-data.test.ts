@@ -4,7 +4,7 @@ import { getProjectBySlug, projects } from "../lib/projects";
 // capitalization, underscores, and hyphens differ per repo and must be preserved.
 const GITHUB_REPO_MAPPINGS: { slug: string; title: string; githubLink: string }[] = [
   { slug: "polling-app", title: "Polling App", githubLink: "https://github.com/BrianBett125/Polling-App" },
-  { slug: "learning-log", title: "Learning Log", githubLink: "https://github.com/BrianBett125/Learning_Log" },
+  { slug: "maarifa", title: "Maarifa", githubLink: "https://github.com/BrianBett125/Maarifa" },
   { slug: "skillup", title: "SkillUp", githubLink: "https://github.com/BrianBett125/skillup" },
   { slug: "nail-it", title: "Nail It", githubLink: "https://github.com/BrianBett125/Nail_It" },
   { slug: "python-projects", title: "Python Projects", githubLink: "https://github.com/BrianBett125/python-projects" },
