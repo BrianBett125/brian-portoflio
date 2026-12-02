@@ -226,13 +226,15 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
           </blockquote>
         </div>
         <figure className="story-image">
-          <Image
-            src="/images/brian-bett-at-work.jpeg"
-            alt="Brian working at a desk with several laptops and a terminal open."
-            width={1448}
-            height={1086}
-            sizes="(max-width: 1200px) calc(100vw - 2.5rem), 1160px"
-          />
+          <div className="story-image-frame">
+            <Image
+              src="/images/brian-bett-at-work.jpeg"
+              alt="Brian working at a desk with several laptops and a terminal open."
+              width={1448}
+              height={1086}
+              sizes="(min-width: 470px) 430px, calc(100vw - 2.5rem)"
+            />
+          </div>
           <figcaption>
             A look at my workspace, where I build and test software against real-world needs.
           </figcaption>

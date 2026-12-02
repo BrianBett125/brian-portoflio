@@ -56,7 +56,7 @@ describe("resume portfolio home", () => {
     );
   });
 
-  test("shows the supplied workspace photo with responsive sizing and an accessible description", () => {
+  test("shows the supplied workspace photo framed like the hero portrait with responsive sizing", () => {
     render(<PortfolioHome />);
 
     const photo = screen.getByRole("img", {
@@ -65,7 +65,14 @@ describe("resume portfolio home", () => {
     expect(photo.getAttribute("src")).toContain(encodeURIComponent("/images/brian-bett-at-work.jpeg"));
     expect(photo).toHaveAttribute("width", "1448");
     expect(photo).toHaveAttribute("height", "1086");
-    expect(photo).toHaveAttribute("sizes", "(max-width: 1200px) calc(100vw - 2.5rem), 1160px");
+    expect(photo).toHaveAttribute("sizes", "(min-width: 470px) 430px, calc(100vw - 2.5rem)");
+
+    // The photo keeps the hero portrait's dimensions and styling: the frame owns the
+    // aspect ratio, rounded corners, border and shadow, and the caption sits outside it.
+    const frame = photo.closest(".story-image-frame");
+    expect(frame).not.toBeNull();
+    expect(frame?.parentElement).toHaveClass("story-image");
+    expect(frame?.nextElementSibling?.tagName).toBe("FIGCAPTION");
   });
 
   test("shows every application pinned on the GitHub profile with its repository link", () => {
