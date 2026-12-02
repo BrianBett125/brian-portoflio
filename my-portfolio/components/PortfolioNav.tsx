@@ -11,7 +11,7 @@ const links = [
   ["Skills", "/#skills"],
   ["What I build", "/#capabilities"],
   ["Work", "/#work"],
-  ["Maarifa", "/#education"],
+  ["Education", "/#education"],
   ["Writing", "/#writing"],
 ];
 

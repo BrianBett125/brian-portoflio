@@ -8,7 +8,7 @@ const pageLinks = [
   ["Skills", "/#skills"],
   ["What I build", "/#capabilities"],
   ["Selected work", "/#work"],
-  ["Maarifa", "/#education"],
+  ["Education", "/#education"],
   ["Writing", "/#writing"],
   ["Contact", "/#contact"],
 ];

@@ -430,7 +430,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
 
       <section id="education" className="content-section learning-section">
         <div className="section-heading">
-          <SectionLabel number="08">Maarifa & education</SectionLabel>
+          <SectionLabel number="08">Education</SectionLabel>
           <h2>Learning, on record.</h2>
           <p>Formal software engineering study and focused certifications.</p>
         </div>
