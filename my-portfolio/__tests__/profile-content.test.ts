@@ -58,19 +58,27 @@ describe("recruiter profile content", () => {
     expect(profile.connectedPlatforms.map((platform) => platform.name)).toEqual([
       "Safaricom M-Pesa",
       "Africa's Talking",
-      "KRA iTax",
-      "PayPal",
       "MikroTik",
       "WhatsApp",
-      "Microsoft",
       "Google",
+    ]);
+    expect(profile.connectedPlatforms.map((platform) => platform.detail)).toEqual([
+      "Billing payments",
+      "SMS alerts",
+      "Hotspot billing",
+      "Device share sheet",
+      "OAuth sign-in",
     ]);
     profile.connectedPlatforms.forEach((platform) => {
       const hasLogo = Boolean(platform.logo);
-      const hasMark = Boolean(platform.mark);
-      expect(hasLogo || hasMark).toBe(true);
-      expect(hasLogo && hasMark).toBe(false);
+      expect(hasLogo).toBe(true);
     });
+  });
+
+  test("documents the supported platform integrations in their project content", () => {
+    expect(profile.experience[0].highlights.join(" ")).toMatch(/SMS alerts.*Africa's Talking/);
+    expect(getProjectBySlug("maarifa")?.architecture.join(" ")).toMatch(/Optional Google and GitHub OAuth sign-in/);
+    expect(getProjectBySlug("nail-it")?.architecture.join(" ")).toMatch(/Web Share API.*WhatsApp or email/);
   });
 
   test("links every certification to its certificate document, not an issuer homepage", () => {

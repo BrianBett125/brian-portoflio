@@ -103,6 +103,7 @@ export const profile = {
       highlights: [
         "Design backend services for a billing system built to support thousands of concurrent users.",
         "Integrate FreeRADIUS, PostgreSQL, MikroTik hotspot infrastructure, and M-Pesa payments.",
+        "Build configurable SMS alerts with Africa's Talking as a delivery provider.",
         "Implement secure authentication and VPN-gated device registration over WireGuard.",
         "Lead Docker and CI/CD deployments, and optimize latency and throughput.",
         "Built UAT coverage across 15 modules and authored API documentation and a user manual.",
@@ -254,14 +255,11 @@ export const profile = {
     },
   ] as Certification[],
   connectedPlatforms: [
-    { name: "Safaricom M-Pesa", detail: "Daraja payments API", logo: "/logos/mpesa.svg" },
-    { name: "Africa's Talking", detail: "SMS notifications", logo: "/logos/africastalking.png" },
-    { name: "KRA iTax", detail: "Tax APIs", mark: "iTax", markColor: "#C8102E" },
-    { name: "PayPal", detail: "Online payments", logo: "/logos/paypal.svg" },
-    { name: "MikroTik", detail: "RouterOS & billing", logo: "/logos/mikrotik.svg" },
-    { name: "WhatsApp", detail: "Business messaging", logo: "/logos/whatsapp.svg" },
-    { name: "Microsoft", detail: "Azure & Power BI", logo: "/logos/microsoft.svg" },
-    { name: "Google", detail: "Google APIs", logo: "/logos/google.svg" },
+    { name: "Safaricom M-Pesa", detail: "Billing payments", logo: "/logos/mpesa.svg" },
+    { name: "Africa's Talking", detail: "SMS alerts", logo: "/logos/africastalking.png" },
+    { name: "MikroTik", detail: "Hotspot billing", logo: "/logos/mikrotik.svg" },
+    { name: "WhatsApp", detail: "Device share sheet", logo: "/logos/whatsapp.svg" },
+    { name: "Google", detail: "OAuth sign-in", logo: "/logos/google.svg" },
   ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

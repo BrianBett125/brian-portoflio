@@ -28,10 +28,10 @@ export const projects: Project[] = [
     title: "Maarifa",
     homeOrder: 2,
     homeYear: "2025 – present",
-    description: "An AI-powered learning platform with structured journals, personalized paths, rich-text notes, full-text search, progress analytics, and spaced repetition.",
+    description: "An AI-powered learning platform with structured journals, personalized paths, rich-text notes, full-text search, progress analytics, spaced repetition, and support for Google and GitHub sign-in.",
     problem: "Learners need a structured place for notes, personalized paths, search, progress review, and repeated practice.",
-    keyDecisions: ["Use a REST API with OAuth and multi-factor sign-in.", "Keep a 95% test-coverage floor in CI."],
-    engineeringDecision: "Use a REST API with OAuth and multi-factor sign-in.",
+    keyDecisions: ["Support Google and GitHub OAuth sign-in with multi-factor authentication.", "Keep a 95% test-coverage floor in CI."],
+    engineeringDecision: "Support Google and GitHub OAuth sign-in with multi-factor authentication.",
     techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
     whyThisStack: [
       {
@@ -52,13 +52,13 @@ export const projects: Project[] = [
       },
     ],
     solution:
-      "Maarifa combines structured journals, personalized learning paths, rich-text notes, full-text search, progress analytics, and spaced repetition, with a REST API, OAuth, and multi-factor sign-in.",
+      "Maarifa combines structured journals, personalized learning paths, rich-text notes, full-text search, progress analytics, and spaced repetition, with support for Google and GitHub OAuth sign-in and multi-factor authentication.",
     impact:
       "The CI pipeline enforces a 95% test-coverage floor across the learning platform.",
     architecture: [
       "Structured learning journals and personalized paths.",
       "Rich-text notes, full-text search, progress analytics, and spaced repetition.",
-      "REST API with OAuth and multi-factor sign-in.",
+      "Optional Google and GitHub OAuth sign-in with verified-email linking and multi-factor authentication.",
       "Redis and Celery in the application stack.",
       "Docker and GitHub Actions CI with a 95% test-coverage floor.",
     ],
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     title: "Nail It",
     homeOrder: 4,
     homeYear: "2024",
-    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, and CSV reports.",
+    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, CSV reports, and a share sheet for WhatsApp or email.",
     problem: "Construction teams need to record material quantities, units, and dates by site and spot low stock.",
     keyDecisions: ["Record materials by site, quantity, unit, and date, then surface low-stock alerts."],
     engineeringDecision: "Record materials by site, quantity, unit, and date, then surface low-stock alerts.",
@@ -133,13 +133,14 @@ export const projects: Project[] = [
       },
     ],
     solution:
-      "Nail It records construction materials per site with quantities, units, and dates, and provides role-based access, low-stock alerts, and CSV reports.",
+      "Nail It records construction materials per site with quantities, units, and dates, and provides role-based access, low-stock alerts, and CSV reports, with stock-summary sharing through the device share sheet or desktop clipboard.",
     impact:
       "The team project brings site stock records, low-stock alerts, and CSV reports into one workflow.",
     architecture: [
       "JavaScript, HTML, and CSS application with Firebase.",
       "Material records include site, quantity, unit, and date.",
       "Role-based access, low-stock alerts, and CSV reports.",
+      "Stock summaries use the Web Share API on supported devices, where WhatsApp or email can be selected as a share target; desktop falls back to copying the summary.",
     ],
     category: "Operations tool",
     githubLink: "https://github.com/BrianBett125/Nail_It",

@@ -76,3 +76,9 @@
 - Shortened the contact page intro to “Use the form or email me directly.” and the home contact intro to “Open to software engineering roles and collaborations.” Changed SkillUp's project category to “Course marketplace.”
 - Content evidence audit: M-Pesa and MikroTik are referenced in current-role content and the payment trace. No supporting integration evidence appears elsewhere for Africa's Talking (SMS notifications), KRA iTax (tax APIs), PayPal, WhatsApp (business messaging), Microsoft (Azure and Power BI), or Google APIs. Google appears as a certificate issuer, which does not support the Google APIs claim. M-Pesa's “Daraja payments API” and MikroTik's “RouterOS” details are also not independently stated elsewhere.
 - Baseline before edits: 20 suites, 90 tests, and 35 generated routes (including Hello World). Final checks: 22 suites, 94 tests; lint, typecheck, and production build passed. The final build generated 34 routes.
+
+## Connected platform evidence follow-up
+
+- Kept Safaricom M-Pesa and MikroTik, whose payment and hotspot billing work is described in the current role.
+- Documented Africa's Talking as the configurable SMS alert provider in billing work, Google as an optional OAuth provider in Maarifa, and WhatsApp as a possible Nail It Web Share API target. Nail It does not integrate the WhatsApp Business API.
+- Removed KRA iTax, PayPal, and Microsoft because no corresponding implementation was found in the project code.
