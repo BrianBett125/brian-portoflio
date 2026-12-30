@@ -412,6 +412,69 @@ body::before {
   padding-bottom: 2.4rem;
 }
 
+/* Request trace: the hero's interactive system diagram. */
+.request-trace {
+  order: 0;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--background-secondary);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.trace-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.trace-heading h2 { max-width: 24rem; margin: .4rem 0 0; color: var(--foreground); font-size: clamp(1.05rem, 1.8vw, 1.45rem); letter-spacing: -.035em; line-height: 1.25; }
+.trace-label, .trace-detail-label { margin: 0; color: var(--accent-secondary); font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
+.trace-intro { max-width: 30rem; margin: .55rem 0 0; color: var(--foreground-secondary); font-size: .78rem; line-height: 1.55; }
+.trace-disclosure { max-width: 10.5rem; margin: 0; color: var(--foreground-secondary); font-size: .64rem; line-height: 1.45; }
+.trace-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.trace-control { min-height: 44px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--surface-2); padding: .55rem .75rem; color: var(--foreground); font: inherit; font-size: .72rem; font-weight: 650; cursor: pointer; }
+.trace-control:hover, .trace-control:focus-visible { border-color: var(--color-border-hover); background: color-mix(in srgb, var(--surface-2) 75%, var(--color-primary)); }
+.trace-control-primary { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+.trace-workspace { margin-top: 1.15rem; }
+.trace-path { display: flex; margin: 0; padding: 0; list-style: none; }
+.trace-path-item { position: relative; flex: 1 1 0; min-width: 0; padding: 0 .12rem; }
+.trace-node { position: relative; z-index: 1; display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: flex-start; justify-content: center; gap: .18rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--surface-2); padding: .45rem; color: var(--foreground); text-align: left; cursor: pointer; }
+.trace-node[data-state="running"], .trace-node[data-state="success"], .trace-node[data-state="duplicate"], .trace-node[data-state="timeout"] { border-color: var(--color-primary); background: color-mix(in srgb, var(--surface-2) 78%, var(--color-primary)); }
+.trace-node[data-state="success"] { border-color: var(--status-success); }
+.trace-node[data-state="duplicate"] { border-color: var(--status-warning); }
+.trace-node[data-state="timeout"] { border-color: var(--status-error); }
+.trace-node:focus-visible, .trace-control:focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 2px; }
+.trace-node-index { color: var(--foreground-secondary); font-family: var(--font-mono); font-size: .58rem; }
+.trace-node-label { font-size: .65rem; font-weight: 700; line-height: 1.25; }
+.trace-node-state { color: var(--foreground-secondary); font-size: .57rem; line-height: 1.2; }
+.trace-connector { position: absolute; z-index: 0; top: 30px; left: 50%; width: 100%; height: 16px; pointer-events: none; }
+.trace-connector-horizontal { display: block; width: 100%; height: 16px; overflow: visible; }
+.trace-connector-vertical { display: none; }
+.trace-rail, .trace-progress { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.trace-rail { stroke: var(--color-border); }
+.trace-progress { stroke: var(--color-primary-glow); }
+.trace-packet { fill: var(--color-primary-glow); filter: drop-shadow(0 0 3px var(--color-primary-glow)); }
+.trace-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; margin-top: 1rem; border-top: 1px solid var(--color-border); padding-top: .8rem; }
+.trace-explanation p { margin: .3rem 0 0; color: var(--foreground-secondary); font-size: .7rem; line-height: 1.45; }
+.trace-outcome { align-self: center; max-width: 12rem; margin: 0; color: var(--foreground-secondary); font-size: .68rem; line-height: 1.4; }
+.trace-outcome-success { color: var(--status-success); }
+.trace-outcome-duplicate { color: var(--status-warning); }
+.trace-outcome-timeout { color: var(--status-error); }
+.trace-log { max-height: 5.5rem; overflow: auto; margin: .7rem 0 0; border-radius: 8px; background: var(--background); padding: .55rem .75rem .55rem 1.8rem; color: var(--foreground-secondary); font-family: var(--font-mono); font-size: .62rem; line-height: 1.5; }
+.trace-log li::marker { color: var(--color-primary-glow); }
+
+@media (max-width: 760px) {
+  .hero-wrap { grid-template-columns: minmax(0, 1fr); }
+  .request-trace { width: 100%; }
+  .trace-heading { display: block; }
+  .trace-disclosure { max-width: none; margin-top: .45rem; }
+  .trace-path { display: block; padding-left: 0; }
+  .trace-path-item { min-height: 68px; padding: 0 0 1rem; }
+  .trace-node { width: 100%; min-height: 54px; padding: .5rem .65rem; }
+  .trace-node-label { font-size: .72rem; }
+  .trace-node-state { position: absolute; top: 50%; right: .7rem; transform: translateY(-50%); }
+  .trace-connector { top: 54px; left: 24px; width: 16px; height: 28px; }
+  .trace-connector-horizontal { display: none; }
+  .trace-connector-vertical { display: block; width: 16px; height: 28px; }
+  .trace-footer { grid-template-columns: 1fr; }
+  .trace-outcome { max-width: none; }
+}
+
 .hero-section::before {
   position: absolute;
   z-index: -1;
@@ -3221,4 +3284,15 @@ html {
   .animate-slide-up {
     animation: none;
   }
+}
+
+/* Final layout overrides for the request trace hero. */
+.hero-section::before { display: none; }
+.hero-wrap { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.hero-copy { order: 0; }
+.hero-copy h1 { font-size: clamp(2.6rem, 5vw, 4.75rem); }
+.hero-highlight { background: none; color: var(--foreground); }
+.request-trace { order: 0; }
+@media (max-width: 760px) {
+  .hero-wrap { grid-template-columns: minmax(0, 1fr); }
 }

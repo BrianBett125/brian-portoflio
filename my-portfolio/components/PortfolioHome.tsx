@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDownIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   EnvelopeIcon,
-  MapPinIcon,
   PhoneIcon,
 } from "@heroicons/react/24/outline";
+import RequestTrace from "@/components/RequestTrace";
 import { profile } from "@/src/content/profile";
 import { capabilities, languages, skillGroups } from "@/src/content/portfolio";
 import { getFeaturedProjects, type Project } from "@/src/content/projects";
@@ -81,56 +80,14 @@ export default function PortfolioHome({ posts = [], projects = getFeaturedProjec
       <section id="top" className="hero-section w-full px-5 sm:px-8">
         <div className="hero-wrap">
           <div className="hero-copy">
-            <p className="hero-location"><MapPinIcon aria-hidden="true" /> {profile.location} · Software Engineer</p>
-            <p className="hero-overline">Backend & Full-Stack · Java · Python</p>
-            <h1>Software that <span className="hero-highlight">keeps work moving.</span></h1>
-            <p className="hero-intro">
-              I&apos;m Brian Bett Kipkoech, a Nairobi-based engineer building
-              dependable backend and full-stack products with Java, Spring Boot,
-              Python, and PostgreSQL.
-            </p>
-            <p className="hero-detail">
-              From billing and payments to HR and payroll, I turn operational
-              workflows into software teams can rely on.
-            </p>
+            <h1>Software that keeps work moving.</h1>
+            <p className="hero-intro">I build dependable software for payments, operations, and the teams that keep work moving.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">View selected work <ArrowRightIcon aria-hidden="true" /></a>
-              <a className="button button-secondary" href={`mailto:${profile.email}`}>Get in touch <EnvelopeIcon aria-hidden="true" /></a>
-            </div>
-            <div className="hero-links">
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon aria-hidden="true" /></a>
-              <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRightIcon aria-hidden="true" /></a>
-              <a href="#experience">Explore my experience <ArrowDownIcon aria-hidden="true" /></a>
+              <a className="button button-primary" href="#work">View work <ArrowRightIcon aria-hidden="true" /></a>
+              <a className="button button-secondary" href={`mailto:${profile.email}`}>Email me <EnvelopeIcon aria-hidden="true" /></a>
             </div>
           </div>
-          <figure className="hero-portrait">
-            <span className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
-            <span className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
-            <span className="portrait-float-card portrait-float-card-top" aria-hidden="true">
-              <span className="portrait-float-dot" />
-              Nairobi, Kenya
-            </span>
-            <div className="portrait-frame">
-              <Image
-                src="/images/brian-bett-profile.png"
-                alt="Brian Bett Kipkoech"
-                width={800}
-                height={800}
-                priority
-                unoptimized
-                sizes="(max-width: 800px) 80vw, 440px"
-              />
-              <span className="portrait-mark" aria-hidden="true">BB</span>
-            </div>
-            <span className="portrait-float-card portrait-float-card-bottom" aria-hidden="true">
-              <span className="portrait-card-label">BUILDING WITH</span>
-              Java <i /> Python <i /> PostgreSQL
-            </span>
-            <figcaption>
-              <span>{profile.name}</span>
-              <span>{profile.location}</span>
-            </figcaption>
-          </figure>
+          <RequestTrace />
         </div>
         <div className="hero-stack">
           <span>Core stack</span>

@@ -106,14 +106,16 @@ describe("resume portfolio home", () => {
     expect(container).not.toHaveTextContent("Offline ready");
   });
 
-  test("adds accessible, decorative 3D portrait details", () => {
-    const { container } = render(<PortfolioHome />);
+  test("renders the interactive payment trace with keyboard-operable scenarios", () => {
+    render(<PortfolioHome />);
 
-    expect(container.querySelectorAll(".portrait-orbit")).toHaveLength(2);
-    expect(container.querySelectorAll(".portrait-float-card")).toHaveLength(2);
-    container.querySelectorAll(".portrait-orbit, .portrait-float-card").forEach((detail) => {
-      expect(detail).toHaveAttribute("aria-hidden", "true");
-    });
+    expect(screen.getByRole("heading", { name: "Follow a purchase to network access." })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Payment simulation scenarios" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Run payment" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Duplicate callback" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Payment timeout" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /M-Pesa STK push/ })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Simulation event log" })).toHaveAttribute("aria-live", "polite");
   });
 
   test("shows every application pinned on the GitHub profile with its repository link", () => {

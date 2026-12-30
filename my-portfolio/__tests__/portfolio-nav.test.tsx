@@ -62,8 +62,8 @@ describe("portfolio section navigation", () => {
 
     act(() => {
       intersectionCallback?.([
-        { target: document.getElementById("work-with-me")!, isIntersecting: false, intersectionRatio: 0 } as IntersectionObserverEntry,
-        { target: document.getElementById("experience")!, isIntersecting: true, intersectionRatio: 0.85 } as IntersectionObserverEntry,
+        { target: document.getElementById("work-with-me")!, isIntersecting: false, intersectionRatio: 0 } as unknown as IntersectionObserverEntry,
+        { target: document.getElementById("experience")!, isIntersecting: true, intersectionRatio: 0.85 } as unknown as IntersectionObserverEntry,
       ], {} as IntersectionObserver);
     });
 
