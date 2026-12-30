@@ -63,3 +63,8 @@
 - A fresh Lighthouse mobile run against the production build scored Performance 69, Accessibility 100, Best Practices 100, SEO 100; FCP 1.1s, LCP 5.4s, CLS 0, TBT 450ms. This misses the prompt's Performance >= 95 and LCP < 2.0s requirements. The latest run report is `/tmp/portfolio-lighthouse-refresh.json`; earlier runs were materially variable, so the performance result is not stable.
 - The prior six-width, 54-route-combination sweep passed. Authenticated analytics still cannot be exercised locally without the NextAuth secret and GitHub provider credentials. The route redirects to sign-in, but its configuration error page is an environment failure, not a usable authentication verification.
 - Acceptance is not complete: the mobile performance and LCP gates remain unmet, and actual live-app screenshots were not adopted because their visible third-party palettes and sample values conflict with the portfolio's no-new-hues and no-unverified-claims rules. A 9/10 rating would overstate the measured result until those gaps are resolved.
+
+## Image sizing follow-up
+
+- Expanded the Story portrait and workspace photo from four to five desktop grid columns, giving the adjacent copy seven columns. Increased the desktop `next/image` source hint from 320px to 480px so the browser requests an image suited to its larger rendered width. Mobile remains single-column with its existing 360px and 480px caps.
+- Lint, typecheck, and production build passed. Reviewed production captures at 1440px desktop and 390px mobile; both photos are visibly larger on desktop and remain contained on mobile. Captures: `/tmp/portfolio-story-full-height.png` and `/tmp/portfolio-story-mobile-full-height.png`.
