@@ -79,7 +79,7 @@ describe("resume portfolio home", () => {
     render(<PortfolioHome />);
 
     expect(screen.getByRole("heading", { name: "Learning, on record." })).toBeInTheDocument();
-    expect(screen.getByText("ALX Africa · AI for Developers II")).toBeInTheDocument();
+    expect(screen.getByText("ALX · AI for Developers II")).toBeInTheDocument();
     expect(screen.getByText("Stanford University School of Medicine")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3, name: "Holberton School of Computer Science · ALX" })).toHaveLength(1);
     expect(screen.getByText("Excellent · 95/100")).toBeInTheDocument();

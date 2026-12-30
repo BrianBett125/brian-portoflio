@@ -179,7 +179,7 @@ export const profile = {
   ] satisfies Experience[],
   education: [
     {
-      institution: "ALX Africa · AI for Developers II",
+      institution: "ALX · AI for Developers II",
       qualification: "Artificial Intelligence for Developers",
       startDate: "Aug 2025",
       endDate: "Sep 2025",
@@ -200,13 +200,13 @@ export const profile = {
       startDate: "Nov 2023",
       endDate: "Jan 2025",
       details: "Distinction · 88.41/100",
-      summary: "Intensive, peer-driven study of C, Python, Linux, algorithms, systems engineering, DevOps, Flask, Django, REST APIs, databases, and architecture.",
+      summary: "Intensive, peer-driven study of C, Python, Linux, algorithms, systems engineering, DevOps, web fundamentals, Flask, Django, REST APIs, databases, and architecture.",
     },
   ] satisfies Education[],
   certifications: [
     {
       name: "AI for Developers II · 95/100",
-      issuer: "ALX Africa",
+      issuer: "ALX",
       date: "",
       url: "https://drive.google.com/file/d/1trTX3xnu8pVv36RqYz3FcrYn4odt23c-/view",
     },

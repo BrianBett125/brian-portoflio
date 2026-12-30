@@ -117,15 +117,15 @@ export const projects: Project[] = [
     whyThisStack: [
       {
         tech: "HTML",
-        reason: "Keeps the inventory workflow accessible in a browser without forcing a heavier application layer.",
+        reason: "HTML is one of the technologies used for the construction stock-taking app.",
       },
       {
         tech: "CSS",
-        reason: "Supports a focused operational interface where scanning and clarity matter more than decorative complexity.",
+        reason: "CSS is one of the technologies used for the construction stock-taking app.",
       },
       {
         tech: "JavaScript",
-        reason: "Handles client-side inventory interactions close to the user workflow.",
+        reason: "JavaScript is one of the technologies used for the construction stock-taking app.",
       },
       {
         tech: "Firebase",
@@ -186,36 +186,6 @@ export const projects: Project[] = [
     liveDemoLink: "https://polling-app-green.vercel.app",
   },
   {
-    slug: "java-from-scratch",
-    title: "Java From Scratch",
-    description:
-      "A progressive Java learning repository covering fundamentals, object-oriented programming, and practical coding exercises",
-    editorialTakeaway:
-      "Strong backend work starts with language fundamentals that make larger systems easier to reason about.",
-    problem:
-      "Java knowledge becomes fragile when fundamentals, object-oriented design, and practice exercises are learned in disconnected fragments.",
-    techStack: ["Java"],
-    whyThisStack: [
-      {
-        tech: "Java",
-        reason:
-          "Provides a strongly typed foundation for object-oriented programming, backend development, and Spring Boot application work.",
-      },
-    ],
-    solution:
-      "Java From Scratch organizes Java fundamentals, object-oriented programming, and practical exercises into a progressive learning repository.",
-    impact:
-      "Makes Java development practice visible and reviewable while building the foundation for production-oriented backend systems.",
-    architecture: [
-      "Progressive Java exercises organized around fundamentals and object-oriented programming.",
-      "Repository-first structure for reviewing examples, practicing syntax, and strengthening backend language fluency.",
-      "Practical coding exercises that support continued Spring Boot and API development growth.",
-    ],
-    category: "Learning system",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
-    githubLink: "https://github.com/BrianBett125/java-from-scratch",
-  },
-  {
     slug: "simple-shell",
     title: "Simple Shell",
     description: "ALX team project: a UNIX command-line shell written in C, supporting command execution and built-in commands",
@@ -273,39 +243,6 @@ export const projects: Project[] = [
     architecture: ["[TODO: Add a sanitized architecture summary; omit confidential details.]"],
     category: "Private client work",
     accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
-  },
-  {
-    slug: "python-projects",
-    title: "Python Projects",
-    description: "Packages repeatable operational work into dependable automation tools",
-    editorialTakeaway:
-      "Automation is mostly a packaging problem: repeatable inputs, predictable runtime, and trustworthy output.",
-    problem: "Repeated operational tasks cost time and attention when they are handled manually.",
-    myRole: "[TODO: Describe your verified contribution and ownership.]",
-    keyDecisions: ["[TODO: Add a real architecture or product decision.]"],
-    techStack: ["Python", "Docker"],
-    whyThisStack: [
-      {
-        tech: "Python",
-        reason: "Strong fit for automation scripts where readability, standard libraries, and quick iteration matter.",
-      },
-      {
-        tech: "Docker",
-        reason: "Makes repeated automation more dependable by reducing environment drift.",
-      },
-    ],
-    solution:
-      "Python Projects groups practical automation work into a focused collection of scripts and tools built around real operational problems.",
-    impact:
-      "Captures reusable automation patterns that reduce manual effort across practical workflows.",
-    architecture: [
-      "Python scripts and tools for task automation.",
-      "Docker-based packaging where repeatable runtime environments are useful.",
-      "Collection structure centered on practical operational problems.",
-    ],
-    category: "Automation",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
-    githubLink: "https://github.com/BrianBett125/python-projects",
   },
 ];
 

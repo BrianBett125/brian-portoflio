@@ -4,7 +4,7 @@ describe("public project publication", () => {
   test("only exposes case studies with verified public details", async () => {
     const published = await getProjects();
 
-    expect(published).toHaveLength(8);
+    expect(published).toHaveLength(6);
     expect(published.map((project) => project.title)).toEqual(expect.arrayContaining([
       "Maarifa",
       "Polling App",

@@ -1,4 +1,4 @@
-import { getProjectBySlug, projects } from "../lib/projects";
+import { getProjectBySlug, getProjects, projects } from "../lib/projects";
 
 // Authoritative project -> GitHub repository mappings. The exact strings matter:
 // capitalization, underscores, and hyphens differ per repo and must be preserved.
@@ -8,22 +8,9 @@ const GITHUB_REPO_MAPPINGS: { slug: string; title: string; githubLink: string }[
   { slug: "skillup", title: "SkillUp", githubLink: "https://github.com/BrianBett125/skillup" },
   { slug: "nail-it", title: "Nail It", githubLink: "https://github.com/BrianBett125/Nail_It" },
   { slug: "developer-portfolio", title: "Developer Portfolio", githubLink: "https://github.com/BrianBett125/brian-portoflio" },
-  { slug: "python-projects", title: "Python Projects", githubLink: "https://github.com/BrianBett125/python-projects" },
 ];
 
 describe("projects data", () => {
-  test("includes Java From Scratch with the correct repository link", () => {
-    const project = getProjectBySlug("java-from-scratch");
-
-    expect(project).toBeDefined();
-    expect(project).toMatchObject({
-      title: "Java From Scratch",
-      githubLink: "https://github.com/BrianBett125/java-from-scratch",
-      techStack: ["Java"],
-    });
-    expect(project?.description).toContain("progressive Java learning repository");
-  });
-
   test.each(GITHUB_REPO_MAPPINGS)(
     "maps $title to its authoritative repository",
     ({ slug, title, githubLink }) => {
@@ -72,6 +59,21 @@ describe("projects data", () => {
       techStack: ["Next.js 15", "React 19", "TypeScript"],
       liveDemoLink: "https://brian-portoflio.vercel.app",
     });
+  });
+
+  test("publishes the six projects listed on the supplied CV", async () => {
+    const published = await getProjects();
+
+    expect(published.map((project) => project.title)).toEqual([
+      "Maarifa",
+      "SkillUp",
+      "Nail It",
+      "Polling App",
+      "Simple Shell",
+      "Developer Portfolio",
+    ]);
+    expect(getProjectBySlug("java-from-scratch")).toBeUndefined();
+    expect(getProjectBySlug("python-projects")).toBeUndefined();
   });
 
   test("does not duplicate repository links", () => {
