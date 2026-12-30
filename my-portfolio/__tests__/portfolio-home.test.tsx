@@ -49,7 +49,12 @@ describe("resume portfolio home", () => {
       );
       expect(within(item).getByRole("link", { name: "Live app" })).toHaveAttribute("target", "_blank");
       expect(within(item).getByRole("link", { name: "Source" })).toHaveAttribute("target", "_blank");
-      expect(item.querySelectorAll(".project-screenshot, img")).toHaveLength(0);
+      expect(within(item).getAllByRole("img")).toHaveLength(2);
+      within(item).getAllByRole("img").forEach((image) => {
+        expect(image).toHaveAttribute("alt");
+        expect(image.getAttribute("alt")?.length).toBeGreaterThan(20);
+        expect(image).toHaveAttribute("loading", "lazy");
+      });
     });
     expect(screen.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects");
   });

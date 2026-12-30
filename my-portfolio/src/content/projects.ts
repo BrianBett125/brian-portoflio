@@ -20,6 +20,11 @@ export type Project = {
   category: string;
   githubLink?: string;
   liveDemoLink?: string;
+  screenshots?: {
+    desktop: string;
+    mobile: string;
+    alt: string;
+  };
 };
 
 export const projects: Project[] = [
@@ -65,6 +70,11 @@ export const projects: Project[] = [
     category: "Learning system",
     githubLink: "https://github.com/BrianBett125/Maarifa",
     liveDemoLink: "https://maarifa-virid.vercel.app",
+    screenshots: {
+      desktop: "/screenshots/maarifa-desktop.webp",
+      mobile: "/screenshots/maarifa-mobile.webp",
+      alt: "Maarifa landing page with a learning-space preview and sign-in options.",
+    },
   },
   {
     slug: "skillup",
@@ -103,6 +113,11 @@ export const projects: Project[] = [
     category: "Course marketplace",
     githubLink: "https://github.com/BrianBett125/skillup",
     liveDemoLink: "https://skillup-zeta.vercel.app",
+    screenshots: {
+      desktop: "/screenshots/skillup-desktop.webp",
+      mobile: "/screenshots/skillup-mobile.webp",
+      alt: "SkillUp football training homepage with its training program and sample player progress preview.",
+    },
   },
   {
     slug: "nail-it",
@@ -145,6 +160,11 @@ export const projects: Project[] = [
     category: "Operations tool",
     githubLink: "https://github.com/BrianBett125/Nail_It",
     liveDemoLink: "https://nail-it-iota.vercel.app",
+    screenshots: {
+      desktop: "/screenshots/nail-it-desktop.webp",
+      mobile: "/screenshots/nail-it-mobile.webp",
+      alt: "Nail It public homepage for construction-site material management.",
+    },
   },
   {
     slug: "polling-app",
@@ -183,6 +203,11 @@ export const projects: Project[] = [
     category: "Real-time platform",
     githubLink: "https://github.com/BrianBett125/Polling-App",
     liveDemoLink: "https://polling-app-green.vercel.app",
+    screenshots: {
+      desktop: "/screenshots/polling-app-desktop.webp",
+      mobile: "/screenshots/polling-app-mobile.webp",
+      alt: "Polling App homepage with a sample team-offsite poll and QR sharing card.",
+    },
   },
   {
     slug: "simple-shell",
@@ -199,6 +224,11 @@ export const projects: Project[] = [
     architecture: ["C command-line shell.", "Command execution support.", "Built-in command support."],
     category: "Systems programming",
     githubLink: "https://github.com/BrianBett125/simple_shell",
+    screenshots: {
+      desktop: "/screenshots/simple-shell-desktop.webp",
+      mobile: "/screenshots/simple-shell-mobile.webp",
+      alt: "Typographic project panel for Simple Shell, a C-based UNIX command-line project.",
+    },
   },
   {
     slug: "developer-portfolio",
@@ -227,6 +257,11 @@ export const projects: Project[] = [
     category: "Portfolio",
     githubLink: "https://github.com/BrianBett125/brian-portoflio",
     liveDemoLink: "https://brian-portoflio.vercel.app",
+    screenshots: {
+      desktop: "/screenshots/developer-portfolio-desktop.webp",
+      mobile: "/screenshots/developer-portfolio-mobile.webp",
+      alt: "Brian Bett's live software-engineering portfolio homepage.",
+    },
   },
   {
     slug: "internet-billing-simulation",

@@ -109,6 +109,7 @@
   background: var(--background);
   padding: clamp(20px, 3vw, 28px);
 }
+.workScreenshot { grid-column: span 5; min-height: 0; padding: 0; }
 .visualTop { display: flex; justify-content: space-between; gap: 12px; color: var(--foreground-secondary); font-size: 12px; }
 .visualTitle { margin: 24px 0 0; color: var(--foreground); font-size: clamp(24px, 3vw, 36px); font-weight: 680; letter-spacing: -.05em; line-height: 1.08; }
 .visualNote { max-width: 320px; margin: 12px 0 0; color: var(--foreground-secondary); font-size: 13px; line-height: 1.6; }
@@ -234,6 +235,7 @@
   .hero > :first-child, .hero > :last-child { grid-column: 1; }
   .workRow { grid-template-columns: minmax(0, 1fr); }
   .workVisual, .workCopy { grid-column: 1; }
+  .workScreenshot { grid-column: 1; }
   .workRow:nth-child(even) .workVisual { order: 0; }
   .workVisual { min-height: 190px; }
   .storyGrid { grid-template-columns: minmax(0, 1fr); }
@@ -247,7 +249,7 @@
 @media (max-width: 560px) {
   .section, .hero { width: min(100% - 32px, 1160px); }
   .hero { margin-top: 24px; }
-  .workVisual { display: none; }
+  .workVisual:not(.workScreenshot) { display: none; }
   .workRow { gap: 12px; padding: 16px; }
   .workList { gap: 12px; }
   .workProblem, .workDecision { margin-top: 8px; }

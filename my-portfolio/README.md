@@ -66,16 +66,13 @@ Use the existing tokens instead of adding hues. Keep status text alongside color
 
 ## Screenshots
 
-The screenshot helper uses a local Chrome/Chromium binary. It captures the home page at desktop and mobile sizes, then follows the selected projects’ live links and captures each reachable app. The default output is `/tmp/portfolio-shots`, so generated binaries stay out of source control:
+`npm run screenshots` uses Playwright with local Chrome to capture the five public project homepages listed in `capture-screenshots.mjs` at 1440×900 and 390×844, with dark color preference. It waits for page fonts and visible content, reports login-only, error, loading, and cookie-banner states as failures, and saves optimized WebP files under `public/screenshots/`. The Simple Shell repository has no README screenshot, so the runner creates a typographic panel without terminal output.
 
 ```bash
-npm run build
-npm run start
-# In another terminal:
 npm run screenshots
 ```
 
-Set `PORTFOLIO_SCREENSHOT_URL` to capture another running deployment, `CHROME_BIN` to select a browser binary, or `PORTFOLIO_SCREENSHOT_DIR` to choose another output folder. The site only supports the dark theme. Inspect captures before sharing them. Live project captures are review artifacts; selected-work visuals stay typographic when a live app contains claims or colors that cannot be verified for this portfolio.
+Set `CHROME_BIN` to select a browser binary or `PORTFOLIO_SCREENSHOT_DIR` to write captures to another folder. The project content stores desktop and mobile image paths; `next/image` serves them in selected work, project cards, and case studies. Inspect captures for personal or sample data before sharing them.
 
 ## Checks
 

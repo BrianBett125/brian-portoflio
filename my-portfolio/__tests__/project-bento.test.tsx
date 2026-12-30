@@ -21,6 +21,11 @@ const projects: Project[] = [
     impact: 'A searchable learning record.',
     architecture: ['Django application organized around topics.'],
     category: 'Learning system',
+    screenshots: {
+      desktop: '/screenshots/maarifa-desktop.webp',
+      mobile: '/screenshots/maarifa-mobile.webp',
+      alt: 'Maarifa learning homepage.',
+    },
   },
   {
     slug: 'polling-app',
@@ -33,6 +38,11 @@ const projects: Project[] = [
     impact: 'Faster feedback loops.',
     architecture: ['Next.js application.'],
     category: 'Real-time platform',
+    screenshots: {
+      desktop: '/screenshots/polling-app-desktop.webp',
+      mobile: '/screenshots/polling-app-mobile.webp',
+      alt: 'Polling App homepage.',
+    },
   },
 ];
 
@@ -53,6 +63,12 @@ describe('ProjectBento', () => {
     render(<ProjectBento projects={projects} />);
     expect(screen.getByText('Django')).toBeInTheDocument();
     expect(screen.getByText('Supabase')).toBeInTheDocument();
+  });
+
+  test('renders desktop and mobile screenshots with descriptive alt text', () => {
+    render(<ProjectBento projects={projects} />);
+    expect(screen.getAllByRole('img', { name: 'Maarifa learning homepage.' })).toHaveLength(2);
+    expect(screen.getAllByRole('img', { name: 'Polling App homepage.' })).toHaveLength(2);
   });
 
   test('promotes the first card to the feature span when featured', () => {

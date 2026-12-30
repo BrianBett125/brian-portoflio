@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { usePlausible } from "next-plausible";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import styles from "./ProjectBento.module.css";
 
 type ProjectBentoProps = { projects: Project[]; featured?: boolean };
@@ -19,6 +20,7 @@ export default function ProjectBento({ projects, featured = false }: ProjectBent
           aria-label={`${project.title} case study`}
           className={`${styles.card}${featured && index === 0 ? ` ${styles.featured}` : ""}`}
         >
+          {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.preview} sizes="(max-width: 650px) calc(100vw - 82px), (max-width: 1160px) 45vw, 520px" />}
           <span className={styles.category}>{project.category}</span>
           <h2 style={{ viewTransitionName: `project-title-${project.slug}` }}>{project.title}</h2>
           <p>{featured ? project.problem : project.description}</p>

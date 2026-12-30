@@ -7,6 +7,7 @@
 .description { max-width: 760px; margin: 16px 0 0; color: var(--foreground-secondary); font-size: 17px; line-height: 1.7; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .tags span { border: 1px solid var(--color-border); border-radius: var(--radius-small); padding: 8px 8px; color: var(--foreground-secondary); font-size: 12px; }
+.screenshot { margin-top: 16px; }
 .contentGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
 .details { grid-column: span 7; }
 .aside { grid-column: span 5; }

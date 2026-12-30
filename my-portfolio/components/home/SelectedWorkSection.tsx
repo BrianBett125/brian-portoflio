@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { homeCopy, type HomeWorkItem } from "@/src/content/home";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import styles from "./HomeSections.module.css";
 
 function WorkVisual({ item }: { item: HomeWorkItem }) {
   const { project, kind } = item;
+  if (kind === "project" && project.screenshots) {
+    return (
+      <ProjectScreenshot
+        screenshots={project.screenshots}
+        className={styles.workScreenshot}
+        sizes="(max-width: 700px) calc(100vw - 74px), 40vw"
+      />
+    );
+  }
+
   return (
     <div className={styles.workVisual} aria-hidden="true">
       <div className={styles.visualTop}>

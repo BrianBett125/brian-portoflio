@@ -42,6 +42,13 @@ describe("projects data", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
+  test("stores fixed desktop and mobile screenshot paths for every public project", async () => {
+    const published = await getProjects();
+
+    expect(published.every((project) => project.screenshots?.desktop && project.screenshots?.mobile && project.screenshots?.alt)).toBe(true);
+    expect(getProjectBySlug("internet-billing-simulation")?.screenshots).toBeUndefined();
+  });
+
   test("keeps featured projects aligned with the supplied CV", () => {
     expect(getProjectBySlug("maarifa")).toMatchObject({
       techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],

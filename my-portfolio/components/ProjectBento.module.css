@@ -3,6 +3,7 @@
 .card { grid-column: span 6; }
 .card:hover { border-color: var(--color-border-hover); }
 .card:focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 3px; }
+.preview { margin-bottom: 16px; }
 .category { color: var(--foreground-secondary); font-size: 12px; }
 .card h2 { margin: 20px 0 0; color: var(--foreground); font-size: clamp(20px, 2.4vw, 28px); font-weight: 680; letter-spacing: -.04em; }
 .card p { margin: 8px 0 0; color: var(--foreground-secondary); font-size: 13px; line-height: 1.65; }

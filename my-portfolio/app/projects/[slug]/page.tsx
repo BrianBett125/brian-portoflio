@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getProjectBySlug, getProjects, isPublishedProject } from "@/lib/projects";
 import { getCanonicalUrl } from "@/lib/site-url";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import styles from "./ProjectDetail.module.css";
 
 interface ProjectPageProps { params: Promise<{ slug: string }> }
@@ -64,6 +65,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <p className={styles.description}>{project.description}</p>
         <div className={styles.tags}>{project.techStack.map((technology) => <span key={technology}>{technology}</span>)}</div>
       </header>
+
+      {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.screenshot} sizes="(max-width: 1080px) calc(100vw - 40px), 1060px" />}
 
       <div className={styles.contentGrid}>
         <div className={styles.details}>
