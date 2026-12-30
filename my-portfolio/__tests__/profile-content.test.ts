@@ -37,6 +37,9 @@ describe("recruiter profile content", () => {
     expect(educationText).toMatch(/Stanford University School of Medicine.*Distinction/);
     expect(educationText).toMatch(/Holberton School.*88\.41\/100/);
     expect(educationText).not.toMatch(/Bureti|KCPE|KCSE|diploma/i);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/automated testing/);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/multi-omics/);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/REST APIs/);
   });
 
   test("gives every certification a complete issuer and a usable destination", () => {
@@ -101,6 +104,7 @@ describe("recruiter profile content", () => {
     ["maarifa", "Maarifa"],
     ["nail-it", "Nail It"],
     ["simple-shell", "Simple Shell"],
+    ["developer-portfolio", "Developer Portfolio"],
     ["internet-billing-system", "Internet Billing System"],
   ])("provides a case study for %s", (slug, title) => {
     expect(getProjectBySlug(slug)).toMatchObject({ title });

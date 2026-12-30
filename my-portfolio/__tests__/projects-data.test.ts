@@ -7,6 +7,7 @@ const GITHUB_REPO_MAPPINGS: { slug: string; title: string; githubLink: string }[
   { slug: "maarifa", title: "Maarifa", githubLink: "https://github.com/BrianBett125/Maarifa" },
   { slug: "skillup", title: "SkillUp", githubLink: "https://github.com/BrianBett125/skillup" },
   { slug: "nail-it", title: "Nail It", githubLink: "https://github.com/BrianBett125/Nail_It" },
+  { slug: "developer-portfolio", title: "Developer Portfolio", githubLink: "https://github.com/BrianBett125/brian-portoflio" },
   { slug: "python-projects", title: "Python Projects", githubLink: "https://github.com/BrianBett125/python-projects" },
 ];
 
@@ -52,6 +53,25 @@ describe("projects data", () => {
     const slugs = projects.map((project) => project.slug);
 
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  test("keeps featured projects aligned with the supplied CV", () => {
+    expect(getProjectBySlug("maarifa")).toMatchObject({
+      techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
+      liveDemoLink: "https://maarifa-virid.vercel.app",
+    });
+    expect(getProjectBySlug("polling-app")?.solution).toMatch(/HMAC-signed voter cookies.*Row Level Security.*real Postgres/);
+    expect(getProjectBySlug("skillup")).toMatchObject({
+      techStack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+      liveDemoLink: "https://skillup-zeta.vercel.app",
+    });
+    expect(getProjectBySlug("nail-it")?.solution).toMatch(/quantities, units, and dates.*low-stock alerts, and CSV reports/);
+    expect(getProjectBySlug("simple-shell")?.solution).toMatch(/UNIX command-line shell in C.*built-in commands/);
+    expect(getProjectBySlug("developer-portfolio")).toMatchObject({
+      title: "Developer Portfolio",
+      techStack: ["Next.js 15", "React 19", "TypeScript"],
+      liveDemoLink: "https://brian-portoflio.vercel.app",
+    });
   });
 
   test("does not duplicate repository links", () => {

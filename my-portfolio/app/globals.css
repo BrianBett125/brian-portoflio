@@ -2006,6 +2006,13 @@ body::before {
   font-size: 0.76rem;
 }
 
+.education-item > .education-summary {
+  margin-top: 0.7rem;
+  color: var(--foreground-secondary);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
 .language-note {
   border-top: 1px solid rgba(151, 185, 225, 0.14);
   padding-top: 1rem;

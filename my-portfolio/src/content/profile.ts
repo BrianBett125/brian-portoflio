@@ -14,6 +14,7 @@ export type Education = {
   startDate: string;
   endDate: string;
   details: string;
+  summary: string;
 };
 
 export type Certification = {
@@ -51,7 +52,7 @@ export function isVerifiedExperience(entry: Readonly<Experience>): boolean {
 }
 
 export function isVerifiedEducation(entry: Readonly<Education>): boolean {
-  return [entry.institution, entry.qualification, entry.startDate, entry.endDate, entry.details]
+  return [entry.institution, entry.qualification, entry.startDate, entry.endDate, entry.details, entry.summary]
     .every(isVerifiedProfileText);
 }
 
@@ -183,6 +184,7 @@ export const profile = {
       startDate: "Aug 2025",
       endDate: "Sep 2025",
       details: "Excellent · 95/100",
+      summary: "AI-native workflows in code generation, refactoring, debugging, automated testing, and deployment pipelines.",
     },
     {
       institution: "Stanford University School of Medicine",
@@ -190,6 +192,7 @@ export const profile = {
       startDate: "May 2025",
       endDate: "Jul 2025",
       details: "Distinction",
+      summary: "Applied Python, R, cloud computing, and AI/ML to biomedical, clinical, multi-omics, and wearable-device data; participated in Stanford Data Ocean study groups.",
     },
     {
       institution: "Holberton School of Computer Science · ALX",
@@ -197,6 +200,7 @@ export const profile = {
       startDate: "Nov 2023",
       endDate: "Jan 2025",
       details: "Distinction · 88.41/100",
+      summary: "Intensive, peer-driven study of C, Python, Linux, algorithms, systems engineering, DevOps, Flask, Django, REST APIs, databases, and architecture.",
     },
   ] satisfies Education[],
   certifications: [
