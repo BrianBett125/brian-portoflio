@@ -1,6 +1,10 @@
 import { accessSync, constants, mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { extractLiveAppLinks, getChromeScreenshotArgs } = require("./capture-utils.cjs");
 
 const browserCandidates = [
   process.env.CHROME_BIN,
@@ -47,10 +51,8 @@ async function getSelectedProjectLiveApps() {
         continue;
       }
       const page = await projectResponse.text();
-      const liveAnchor = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
-        .find(([, , label]) => label.replace(/<[^>]+>/g, " ").includes("Live app"));
-      const liveLink = liveAnchor?.[1];
-      if (liveLink) liveApps.push({ slug, url: liveLink });
+      const [liveLink] = extractLiveAppLinks(page);
+      if (liveLink) liveApps.push({ slug, url: new URL(liveLink, baseUrl).href });
     }
 
     return liveApps;
@@ -69,19 +71,7 @@ for (const capture of captures) {
   await new Promise((resolveCapture, rejectCapture) => {
     const child = spawn(
       browser,
-      [
-        "--headless=new",
-        ...(process.env.PORTFOLIO_SCREENSHOT_THEME === "light" ? [] : ["--force-dark-mode"]),
-        "--disable-gpu",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-        "--hide-scrollbars",
-        "--force-device-scale-factor=1",
-        `--window-size=${capture.width},${capture.height}`,
-        "--virtual-time-budget=5000",
-        `--screenshot=${screenshotPath}`,
-        capture.url,
-      ],
+      getChromeScreenshotArgs(capture, screenshotPath),
       { stdio: "ignore" },
     );
 
