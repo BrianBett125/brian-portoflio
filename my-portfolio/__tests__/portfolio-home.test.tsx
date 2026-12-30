@@ -79,13 +79,28 @@ describe("resume portfolio home", () => {
     render(<PortfolioHome />);
 
     expect(screen.getByRole("heading", { name: "Learning, on record." })).toBeInTheDocument();
-    expect(screen.getByText("ALX Africa · AI for Developers II")).toBeInTheDocument();
+    expect(screen.getByText("ALX · AI for Developers II")).toBeInTheDocument();
     expect(screen.getByText("Stanford University School of Medicine")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3, name: "Holberton School of Computer Science · ALX" })).toHaveLength(1);
     expect(screen.getByText("Excellent · 95/100")).toBeInTheDocument();
     expect(screen.getByText("Distinction")).toBeInTheDocument();
     expect(screen.getByText("Distinction · 88.41/100")).toBeInTheDocument();
+    expect(screen.getByText(/AI-native workflows in code generation/)).toBeInTheDocument();
+    expect(screen.getByText(/multi-omics/)).toBeInTheDocument();
+    expect(screen.getByText(/REST APIs, databases, and architecture/)).toBeInTheDocument();
     expect(screen.queryByText(/Bureti|KCPE|KCSE|diploma/i)).not.toBeInTheDocument();
+  });
+
+  test("reflects the supplied CV's project details", () => {
+    const { container } = render(<PortfolioHome />);
+
+    [
+      "HMAC-signed voter cookies",
+      "95% test-coverage floor in CI",
+      "CSV reports",
+      "ALX team capstone",
+    ].forEach((detail) => expect(container).toHaveTextContent(detail));
+    expect(container).not.toHaveTextContent("Offline ready");
   });
 
   test("adds accessible, decorative 3D portrait details", () => {
@@ -106,7 +121,7 @@ describe("resume portfolio home", () => {
       ["SkillUp", "https://github.com/BrianBett125/skillup"],
       ["Nail It", "https://github.com/BrianBett125/Nail_It"],
       ["Maarifa", "https://github.com/BrianBett125/Maarifa"],
-      ["Brian Bett Portfolio", "https://github.com/BrianBett125/brian-portoflio"],
+      ["Developer Portfolio", "https://github.com/BrianBett125/brian-portoflio"],
       ["Simple Shell", "https://github.com/BrianBett125/simple_shell"],
     ];
 

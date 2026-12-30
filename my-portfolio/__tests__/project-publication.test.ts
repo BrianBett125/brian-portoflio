@@ -5,12 +5,21 @@ describe("public project publication", () => {
     const published = await getProjects();
 
     expect(published).toHaveLength(6);
+    expect(published.map((project) => project.title)).toEqual(expect.arrayContaining([
+      "Maarifa",
+      "Polling App",
+      "SkillUp",
+      "Nail It",
+      "Developer Portfolio",
+      "Simple Shell",
+    ]));
     expect(published.every(isPublishedProject)).toBe(true);
     expect(published.flatMap((project) => [project.problem, project.solution, project.impact, ...project.techStack])).not.toContainEqual(expect.stringContaining("[TODO:"));
   });
 
   test("retains unverified records in the source without publishing them", () => {
-    expect(isPublishedProject(getProjectBySlug("simple-shell")!)).toBe(false);
+    expect(isPublishedProject(getProjectBySlug("simple-shell")!)).toBe(true);
+    expect(isPublishedProject(getProjectBySlug("developer-portfolio")!)).toBe(true);
     expect(isPublishedProject(getProjectBySlug("internet-billing-system")!)).toBe(false);
   });
 });

@@ -11,7 +11,8 @@ const RENDERED_REPO_LINKS: { slug: string; githubLink: string }[] = [
   { slug: 'maarifa', githubLink: 'https://github.com/BrianBett125/Maarifa' },
   { slug: 'skillup', githubLink: 'https://github.com/BrianBett125/skillup' },
   { slug: 'nail-it', githubLink: 'https://github.com/BrianBett125/Nail_It' },
-  { slug: 'python-projects', githubLink: 'https://github.com/BrianBett125/python-projects' },
+  { slug: 'simple-shell', githubLink: 'https://github.com/BrianBett125/simple_shell' },
+  { slug: 'developer-portfolio', githubLink: 'https://github.com/BrianBett125/brian-portoflio' },
 ];
 
 describe('project detail GitHub link', () => {
@@ -33,14 +34,4 @@ describe('project detail GitHub link', () => {
       expect(rel).toContain('noreferrer');
     }
   );
-
-  test('keeps the pre-existing Java From Scratch link intact', async () => {
-    const ui = await ProjectPage({ params: Promise.resolve({ slug: 'java-from-scratch' }) });
-    render(ui);
-
-    expect(screen.getByRole('link', { name: /view code/i })).toHaveAttribute(
-      'href',
-      'https://github.com/BrianBett125/java-from-scratch'
-    );
-  });
 });

@@ -1,5 +1,5 @@
 import { homepageStackGroups, skillCategories } from "../lib/technologies";
-import { projects } from "../lib/projects";
+import { getProjects } from "../lib/projects";
 
 describe("portfolio positioning eval", () => {
   test("software engineering story includes backend, frontend/mobile, and data/infrastructure lanes", () => {
@@ -10,11 +10,18 @@ describe("portfolio positioning eval", () => {
     ]);
   });
 
-  test("Java and Spring Boot are represented without claiming Spring Boot on the plain Java project", () => {
+  test("featured projects align with the supplied CV", async () => {
     const skillItems = skillCategories.flatMap((category) => category.items);
-    const javaProject = projects.find((project) => project.slug === "java-from-scratch");
+    const featuredProjects = await getProjects();
 
     expect(skillItems).toEqual(expect.arrayContaining(["Java", "Spring Boot"]));
-    expect(javaProject?.techStack).toEqual(["Java"]);
+    expect(featuredProjects.map((project) => project.title)).toEqual([
+      "Maarifa",
+      "SkillUp",
+      "Nail It",
+      "Polling App",
+      "Simple Shell",
+      "Developer Portfolio",
+    ]);
   });
 });
