@@ -31,3 +31,4 @@ prisma/*.db-journal
 
 # Agent instructions
 AGENTS.md
+portfolio-codex-master-prompt.md
