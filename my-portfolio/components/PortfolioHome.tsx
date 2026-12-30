@@ -131,6 +131,12 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             </div>
           </div>
           <figure className="hero-portrait">
+            <span className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
+            <span className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
+            <span className="portrait-float-card portrait-float-card-top" aria-hidden="true">
+              <span className="portrait-float-dot" />
+              Nairobi, Kenya
+            </span>
             <div className="portrait-frame">
               <Image
                 src="/images/brian-bett-profile.png"
@@ -142,6 +148,10 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
               />
               <span className="portrait-mark" aria-hidden="true">BB</span>
             </div>
+            <span className="portrait-float-card portrait-float-card-bottom" aria-hidden="true">
+              <span className="portrait-card-label">BUILDING WITH</span>
+              Java <i /> Python <i /> PostgreSQL
+            </span>
             <figcaption>
               <span>{profile.name}</span>
               <span>{profile.location}</span>
@@ -434,7 +444,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         <div className="section-heading">
           <SectionLabel number="08">Education</SectionLabel>
           <h2>Learning, on record.</h2>
-          <p>Formal software engineering study and focused certifications.</p>
+          <p>Applied software engineering, AI, and data science study with results earned through hands-on work.</p>
         </div>
         <div className="learning-grid">
           <div className="education-panel">

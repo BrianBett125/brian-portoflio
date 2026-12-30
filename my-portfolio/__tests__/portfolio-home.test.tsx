@@ -75,6 +75,29 @@ describe("resume portfolio home", () => {
     expect(frame?.nextElementSibling?.tagName).toBe("FIGCAPTION");
   });
 
+  test("presents the three selected education records with the CV's results", () => {
+    render(<PortfolioHome />);
+
+    expect(screen.getByRole("heading", { name: "Learning, on record." })).toBeInTheDocument();
+    expect(screen.getByText("ALX Africa · AI for Developers II")).toBeInTheDocument();
+    expect(screen.getByText("Stanford University School of Medicine")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3, name: "Holberton School of Computer Science · ALX" })).toHaveLength(1);
+    expect(screen.getByText("Excellent · 95/100")).toBeInTheDocument();
+    expect(screen.getByText("Distinction")).toBeInTheDocument();
+    expect(screen.getByText("Distinction · 88.41/100")).toBeInTheDocument();
+    expect(screen.queryByText(/Bureti|KCPE|KCSE|diploma/i)).not.toBeInTheDocument();
+  });
+
+  test("adds accessible, decorative 3D portrait details", () => {
+    const { container } = render(<PortfolioHome />);
+
+    expect(container.querySelectorAll(".portrait-orbit")).toHaveLength(2);
+    expect(container.querySelectorAll(".portrait-float-card")).toHaveLength(2);
+    container.querySelectorAll(".portrait-orbit, .portrait-float-card").forEach((detail) => {
+      expect(detail).toHaveAttribute("aria-hidden", "true");
+    });
+  });
+
   test("shows every application pinned on the GitHub profile with its repository link", () => {
     const { container } = render(<PortfolioHome />);
 

@@ -376,20 +376,36 @@ body::before {
 
 .hero-section {
   position: relative;
+  isolation: isolate;
   padding-top: clamp(3.7rem, 7vw, 6.4rem);
   padding-bottom: 2.4rem;
+}
+
+.hero-section::before {
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  right: max(-8rem, calc((100vw - 1320px) / 2));
+  width: min(58vw, 48rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--color-primary-glow) 10%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-intensity-sm), transparent 68%);
+  content: "";
+  pointer-events: none;
 }
 
 .hero-wrap {
   display: grid;
   width: min(100%, 1160px);
   margin: 0 auto;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.76fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
   gap: clamp(2.3rem, 6vw, 6rem);
 }
 
 .hero-copy {
+  order: 2;
   max-width: 680px;
 }
 
@@ -547,10 +563,90 @@ body::before {
 }
 
 .hero-portrait {
+  order: 1;
+  position: relative;
+  perspective: 1100px;
   width: 100%;
-  max-width: 430px;
+  max-width: 520px;
   margin: 0;
   justify-self: end;
+}
+
+.portrait-orbit {
+  position: absolute;
+  z-index: -1;
+  top: 46%;
+  left: 50%;
+  width: 115%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--color-primary-glow) 21%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portrait-orbit-one {
+  transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-18deg);
+  animation: orbit-drift 16s linear infinite;
+}
+
+.portrait-orbit-two {
+  width: 96%;
+  border-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  transform: translate(-50%, -50%) rotateX(66deg) rotateZ(38deg);
+  animation: orbit-drift 22s linear infinite reverse;
+}
+
+.portrait-float-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--color-border-hover);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--background-secondary) 82%, transparent);
+  padding: 0.7rem 0.85rem;
+  color: var(--foreground);
+  box-shadow: 0 14px 35px rgb(0 0 0 / 0.24), 0 0 26px var(--glow-intensity-sm);
+  backdrop-filter: blur(16px);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation: float-card 5.5s ease-in-out infinite;
+}
+
+.portrait-float-card-top {
+  top: 14%;
+  left: -2.3rem;
+}
+
+.portrait-float-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-success);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--status-success) 60%, transparent);
+}
+
+.portrait-float-card-bottom {
+  right: -1.5rem;
+  bottom: 10%;
+  animation-delay: -2.4s;
+}
+
+.portrait-card-label {
+  color: var(--accent-secondary);
+  font-size: 0.55rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.portrait-float-card i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-tertiary);
 }
 
 .portrait-frame,
@@ -562,6 +658,18 @@ body::before {
   border-radius: 1.1rem;
   background: #12263b;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 500ms ease;
+}
+
+.portrait-frame {
+  animation: portrait-hover 7s ease-in-out infinite;
+}
+
+.hero-portrait:hover .portrait-frame {
+  transform: rotateY(-5deg) rotateX(2deg) translateY(-3px);
+  box-shadow: 0 32px 80px rgb(0 0 0 / 0.4), 0 0 42px var(--glow-intensity-sm);
+  animation-play-state: paused;
 }
 
 .portrait-frame::after {
@@ -1117,7 +1225,7 @@ body::before {
 .skill-card:hover,
 .capability-card:hover,
 .project-card:hover {
-  transform: translateY(-3px);
+  transform: perspective(900px) translateY(-5px) rotateX(1deg);
   border-color: rgba(124, 178, 237, 0.37);
   background: linear-gradient(145deg, rgba(23, 50, 80, 0.86), rgba(10, 25, 42, 0.88));
 }
@@ -1419,7 +1527,28 @@ body::before {
 }
 
 .education-item {
-  padding: 0.4rem 0 1.3rem;
+  position: relative;
+  border-left: 1px solid var(--color-border);
+  margin-left: 0.28rem;
+  padding: 0.15rem 0 1.45rem 1.05rem;
+}
+
+.education-item::before {
+  position: absolute;
+  top: 0.35rem;
+  left: -0.3rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: var(--accent-tertiary);
+  box-shadow: 0 0 14px var(--glow-intensity-md);
+  content: "";
+}
+
+.education-item:last-of-type {
+  border-left-color: transparent;
+  padding-bottom: 1rem;
 }
 
 .education-item > span {
@@ -1657,7 +1786,7 @@ body::before {
   }
 
   .hero-wrap {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr);
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.88fr);
     gap: 2.3rem;
   }
 
@@ -1754,6 +1883,14 @@ body::before {
   .hero-portrait {
     width: min(100%, 420px);
     justify-self: start;
+  }
+
+  .portrait-float-card-top {
+    left: -0.5rem;
+  }
+
+  .portrait-float-card-bottom {
+    right: -0.45rem;
   }
 
   .story-image {
@@ -1877,12 +2014,55 @@ body::before {
     font-size: 0.7rem;
   }
 
+  .portrait-float-card {
+    gap: 0.35rem;
+    padding: 0.58rem 0.65rem;
+    font-size: 0.59rem;
+  }
+
+  .portrait-float-card-top {
+    top: 8%;
+    left: -0.2rem;
+  }
+
+  .portrait-float-card-bottom {
+    right: -0.2rem;
+    bottom: 7%;
+  }
+
+  .portrait-card-label {
+    font-size: 0.48rem;
+  }
+
   .current-badge {
     font-size: 0.55rem;
   }
 
   .certification-item h3 {
     font-size: 0.76rem;
+  }
+}
+
+@keyframes portrait-hover {
+  0%, 100% { transform: translateY(0) rotateY(-1deg); }
+  50% { transform: translateY(-8px) rotateY(1deg); }
+}
+
+@keyframes orbit-drift {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes float-card {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-orbit,
+  .portrait-float-card,
+  .portrait-frame {
+    animation: none;
   }
 }
 

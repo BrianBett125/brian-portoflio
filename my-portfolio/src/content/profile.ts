@@ -178,6 +178,20 @@ export const profile = {
   ] satisfies Experience[],
   education: [
     {
+      institution: "ALX Africa · AI for Developers II",
+      qualification: "Artificial Intelligence for Developers",
+      startDate: "Aug 2025",
+      endDate: "Sep 2025",
+      details: "Excellent · 95/100",
+    },
+    {
+      institution: "Stanford University School of Medicine",
+      qualification: "Fundamentals of Data Science in Precision Medicine and Cloud Computing",
+      startDate: "May 2025",
+      endDate: "Jul 2025",
+      details: "Distinction",
+    },
+    {
       institution: "Holberton School of Computer Science · ALX",
       qualification: "Software Engineering · Back-End Specialization",
       startDate: "Nov 2023",

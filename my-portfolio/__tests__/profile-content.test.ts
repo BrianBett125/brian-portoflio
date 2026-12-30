@@ -26,11 +26,17 @@ describe("recruiter profile content", () => {
     expect(isVerifiedProfileText(profile.now.currentFocus)).toBe(true);
     expect(profile.experience).toHaveLength(6);
     expect(profile.experience.every(isVerifiedExperience)).toBe(true);
-    expect(profile.education).toHaveLength(1);
+    expect(profile.education).toHaveLength(3);
     expect(profile.education.every(isVerifiedEducation)).toBe(true);
     expect(profile.certifications).toHaveLength(8);
     expect(profile.certifications.every(isVerifiedCertification)).toBe(true);
-    expect(profile.education.map((item) => item.qualification).join(" ")).not.toMatch(/diploma/i);
+    const educationText = profile.education
+      .map((item) => `${item.institution} ${item.qualification} ${item.details}`)
+      .join(" ");
+    expect(educationText).toMatch(/ALX Africa.*95\/100/);
+    expect(educationText).toMatch(/Stanford University School of Medicine.*Distinction/);
+    expect(educationText).toMatch(/Holberton School.*88\.41\/100/);
+    expect(educationText).not.toMatch(/Bureti|KCPE|KCSE|diploma/i);
   });
 
   test("gives every certification a complete issuer and a usable destination", () => {

@@ -64,7 +64,9 @@ The site also publishes `sitemap.xml`, `robots.txt`, per-route Open Graph images
 
 ## Brand and themes
 
-The core identity uses deep purple `#0d0221`, violet `#7b2ff7`, and cyan `#00ffcc`. Theme-specific accessible variants keep text, borders, and status colors readable in both dark and light modes. Reusable Tailwind tokens include `accent-primary`, `accent-secondary`, `accent-tertiary`, `ui-surface`, `ui-inset`, `ui-border`, and the semantic `status-*` colors.
+The portfolio uses a deep navy base (`#07111f`) with cobalt blue (`#3980da`), pale blue highlights (`#91c2ff`), and cool blue-gray text. Theme variables in `app/globals.css` keep the palette consistent across backgrounds, cards, borders, links, and focus states. Reusable Tailwind tokens include `accent-primary`, `accent-secondary`, `accent-tertiary`, `ui-surface`, `ui-inset`, `ui-border`, and the semantic `status-*` colors.
+
+The home hero adds CSS 3D portrait depth and slow orbital accents. Motion is disabled for visitors who request reduced motion, and the overlays are decorative to assistive technology.
 
 When updating a component, use these tokens instead of adding one-off palette values. Keep white text for elements that sit on brand gradients, and reserve success, warning, and error tokens for those meanings.
 
