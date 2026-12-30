@@ -19,7 +19,7 @@ describe("resume portfolio home", () => {
       expect(container).toHaveTextContent(company);
     });
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
-    expect(container.querySelectorAll("#experience > div > details")).toHaveLength(profile.experience.length - 1);
+    expect(container.querySelectorAll("#experience .experienceEntry > details")).toHaveLength(profile.experience.length - 1);
     expect(container.querySelector("#experience article details")).not.toHaveAttribute("open");
     expect(screen.getByText("Open to software engineering roles and collaborations.")).toBeInTheDocument();
   });
@@ -73,7 +73,7 @@ describe("resume portfolio home", () => {
     expect(within(about as HTMLElement).getByText("Own the outcome.")).toBeInTheDocument();
   });
 
-  test("keeps unsupported integration relations as plain text and publishes three writing rows", () => {
+  test("keeps unsupported integrations as plain text and publishes three writing rows", () => {
     const { container } = render(
       <PortfolioHome posts={[
         { slug: "one", title: "One", description: "First note.", date: "2026-01-01", tags: [], draft: false, readingTime: 4, toc: [] },
@@ -101,9 +101,12 @@ describe("resume portfolio home", () => {
 
   test("connects each tool only to public projects that record it in their stack", () => {
     const { container } = render(<PortfolioHome />);
-    const next = screen.getByRole("link", { name: "See Next.js in SkillUp, Polling App" });
-    expect(next).toHaveAttribute("data-projects", "skillup polling-app");
-    expect(next).toHaveAttribute("href", "#work");
+    const next = screen.getByText("Next.js", { selector: "summary" });
+    const relationship = next.closest("details");
+    expect(relationship).not.toBeNull();
+    (relationship as HTMLDetailsElement).open = true;
+    expect(within(relationship as HTMLElement).getByRole("link", { name: "SkillUp" })).toHaveAttribute("href", "/projects/skillup");
+    expect(within(relationship as HTMLElement).getByRole("link", { name: "Polling App" })).toHaveAttribute("href", "/projects/polling-app");
     expect(container.querySelectorAll('.workRow[data-project-slug="simple-shell"]')).toHaveLength(0);
     expect(container.querySelectorAll('.workRow[data-project-slug="portfolio"]')).toHaveLength(0);
   });

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { homeCopy } from "@/src/content/home-copy";
 import type { toolboxGroups, toolboxIntegrations } from "@/src/content/home";
 import styles from "./HomeSections.module.css";
@@ -24,15 +25,17 @@ export default function ToolboxSection({
             <summary>{group.title}</summary>
             <div className={styles.toolList}>
               {group.tools.map((tool) => tool.projectSlugs.length > 0 ? (
-                <a
-                  className={styles.toolButton}
-                  key={tool.name}
-                  href="#work"
-                  data-projects={tool.projectSlugs.join(" ")}
-                  aria-label={`See ${tool.name} in ${tool.projectTitles.join(", ")}`}
-                >
-                  {tool.name}
-                </a>
+                <details className={styles.toolRelationship} key={tool.name}>
+                  <summary className={styles.toolButton} aria-label={`${tool.name}, projects using this tool`}>
+                    {tool.name}
+                  </summary>
+                  <div className={styles.toolRelatedProjects} aria-label={`Projects using ${tool.name}`}>
+                    <span className={styles.toolRelationLabel}>Recorded in</span>
+                    {tool.projectSlugs.map((slug, index) => (
+                      <Link href={`/projects/${slug}`} key={slug}>{tool.projectTitles[index]}</Link>
+                    ))}
+                  </div>
+                </details>
               ) : <span className={styles.toolStatic} key={tool.name}>{tool.name}</span>)}
             </div>
           </details>

@@ -1,5 +1,6 @@
 import { profile } from "@/src/content/profile";
 import { homeCopy } from "@/src/content/home";
+import SignalReveal from "./SignalReveal";
 import styles from "./HomeSections.module.css";
 
 export default function ExperienceSection() {
@@ -19,30 +20,34 @@ export default function ExperienceSection() {
             <p>{role.summary}</p>
             <ul>{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
           </div>;
-          return index === 0 ? (
-            <article className={`${styles.experienceItem} ${styles.currentRole}`} key={`${role.company}-${role.role}`}>
-              <div className={styles.experienceSummary}>
-                <h3 className={styles.experienceRole}>{role.role}</h3>
-                {metadata}
-              </div>
-              <span className={styles.currentBadge}>Current role</span>
-              <div className={styles.experienceBody}>
-                <p>{role.summary}</p>
-                <ul>{role.highlights.slice(0, 2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                {role.highlights.length > 2 && <details className={styles.moreExperience}>
-                  <summary>More responsibilities</summary>
-                  <ul>{role.highlights.slice(2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                </details>}
-              </div>
-            </article>
-          ) : (
-            <details className={styles.experienceItem} key={`${role.company}-${role.role}`}>
-              <summary className={styles.experienceSummary}>
-                <h3 className={styles.experienceRole}>{role.role}</h3>
-                {metadata}
-              </summary>
-              {content}
-            </details>
+          return (
+            <SignalReveal className={styles.experienceEntry} key={`${role.company}-${role.role}`}>
+              {index === 0 ? (
+                <article className={`${styles.experienceItem} ${styles.currentRole}`}>
+                  <div className={styles.experienceSummary}>
+                    <h3 className={styles.experienceRole}>{role.role}</h3>
+                    {metadata}
+                  </div>
+                  <span className={styles.currentBadge}>Current role</span>
+                  <div className={styles.experienceBody}>
+                    <p>{role.summary}</p>
+                    <ul>{role.highlights.slice(0, 2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                    {role.highlights.length > 2 && <details className={styles.moreExperience}>
+                      <summary>More responsibilities</summary>
+                      <ul>{role.highlights.slice(2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                    </details>}
+                  </div>
+                </article>
+              ) : (
+                <details className={styles.experienceItem}>
+                  <summary className={styles.experienceSummary}>
+                    <h3 className={styles.experienceRole}>{role.role}</h3>
+                    {metadata}
+                  </summary>
+                  {content}
+                </details>
+              )}
+            </SignalReveal>
           );
         })}
       </div>

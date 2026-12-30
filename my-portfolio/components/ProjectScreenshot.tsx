@@ -6,9 +6,10 @@ type ProjectScreenshotProps = {
   screenshots: NonNullable<Project["screenshots"]>;
   sizes: string;
   className?: string;
+  viewTransitionName?: string;
 };
 
-export default function ProjectScreenshot({ screenshots, sizes, className }: ProjectScreenshotProps) {
+export default function ProjectScreenshot({ screenshots, sizes, className, viewTransitionName }: ProjectScreenshotProps) {
   const frameClassName = [styles.frame, className].filter(Boolean).join(" ");
 
   return (
@@ -22,6 +23,7 @@ export default function ProjectScreenshot({ screenshots, sizes, className }: Pro
         sizes={sizes}
         unoptimized
         loading="lazy"
+        style={viewTransitionName ? { viewTransitionName } : undefined}
       />
       <Image
         className={styles.mobile}
@@ -32,6 +34,7 @@ export default function ProjectScreenshot({ screenshots, sizes, className }: Pro
         sizes={sizes}
         unoptimized
         loading="lazy"
+        style={viewTransitionName ? { viewTransitionName } : undefined}
       />
     </span>
   );

@@ -108,3 +108,13 @@
 - Production capture checks at 1440x900 and 390x844 found one canvas on desktop and none on mobile; both had zero horizontal overflow. Reduced-motion and WebGL-disabled checks showed no canvas or WebGL error panel, while all three simulation controls and the trace stayed present. With JavaScript disabled, the headline, seven stages, and three controls remained visible.
 - `npm test -- --runInBand`: 25 suites and 100 tests passed. Typecheck, lint, and production build passed. Lighthouse has not been measured at this checkpoint.
 - Desktop and mobile preview captures are in `/tmp/signal-hero-review/hero-desktop.png` and `/tmp/signal-hero-review/hero-mobile.png`.
+
+## Signal home sections checkpoint
+
+- Added restrained CSS 3D entry motion for the four selected project screenshots, a signal path through the experience timeline, and calm reveals for story, writing, and contact. The screenshot-to-case-study transition names follow the project slug.
+- Toolbox relationships open to direct case-study links only when the project's recorded public stack includes that tool. Revealed links measure 44px high.
+- Removed the root loading fallback. In a production browser context with JavaScript disabled, the home heading, all seven trace stages, and all three simulation controls are visible in server HTML. The page has no horizontal overflow at 390px.
+- A production reduced-motion check found 15 reveal wrappers, all visible and untransformed. The desktop and mobile full-page captures loaded all visible project and profile images and measured 1,440px and 390px document widths, respectively.
+- Full-page captures: `/tmp/signal-home-sections/home-desktop-loaded.png` and `/tmp/signal-home-sections/home-mobile-loaded.png`. Measured document heights: 6,727px desktop and 9,759px mobile.
+- `npm test -- --runInBand`: 25 suites, 100 tests passed. Typecheck, lint, and production build passed; the build generated 34 routes.
+- Independent cold review passed after raising revealed toolbox link targets from 32px to the required 44px.

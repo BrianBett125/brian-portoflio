@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className={styles.tags}>{project.techStack.map((technology) => <span key={technology}>{technology}</span>)}</div>
       </header>
 
-      {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.screenshot} sizes="(max-width: 1080px) calc(100vw - 40px), 1060px" />}
+      {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.screenshot} sizes="(max-width: 1080px) calc(100vw - 40px), 1060px" viewTransitionName={`project-image-${project.slug}`} />}
 
       <div className={styles.contentGrid}>
         <div className={styles.details}>

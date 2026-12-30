@@ -2,17 +2,21 @@ import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { homeCopy, type HomeWorkItem } from "@/src/content/home";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
+import SignalReveal from "./SignalReveal";
 import styles from "./HomeSections.module.css";
 
-function WorkVisual({ item }: { item: HomeWorkItem }) {
+function WorkVisual({ item, index }: { item: HomeWorkItem; index: number }) {
   const { project, kind } = item;
   if (kind === "project" && project.screenshots) {
     return (
-      <ProjectScreenshot
-        screenshots={project.screenshots}
-        className={styles.workScreenshot}
-        sizes="(max-width: 700px) calc(100vw - 74px), 40vw"
-      />
+      <SignalReveal variant="plane" tilt={index % 2 === 0 ? "left" : "right"} className={styles.workScreenshotPlane}>
+        <ProjectScreenshot
+          screenshots={project.screenshots}
+          className={styles.workScreenshot}
+          sizes="(max-width: 700px) calc(100vw - 74px), 40vw"
+          viewTransitionName={`project-image-${project.slug}`}
+        />
+      </SignalReveal>
     );
   }
 
@@ -57,12 +61,12 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
         <p>{homeCopy.workDescription}</p>
       </header>
       <div className={styles.workList}>
-        {items.map((item) => {
+        {items.map((item, index) => {
           const { project, kind } = item;
           const decision = project.engineeringDecision ?? project.keyDecisions?.[0] ?? project.solution;
           return (
             <article className={styles.workRow} data-project-slug={project.slug} key={project.slug}>
-              <WorkVisual item={item} />
+              <WorkVisual item={item} index={index} />
               <div className={styles.workCopy}>
                 {kind === "simulation" && <span className={styles.simulationLabel}>Simulation</span>}
                 <h3 className={styles.workTitle}>
