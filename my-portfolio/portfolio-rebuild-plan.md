@@ -100,3 +100,11 @@
 3. **Experience and toolbox:** draw one SVG signal through the timeline and connect only tool-to-project relationships already present in typed content.
 4. **Story, writing, and contact:** share a quiet signal motif across these sections; keep reading surfaces calm and animate only the real contact request states.
 5. **System-wide:** use the existing navy and blue tokens, Geist and Geist Mono, 120/200/400ms interface feedback, keyboard-visible states, and route transitions without adding a loading screen or scroll takeover.
+
+## Signal hero checkpoint
+
+- Added a lazily imported React Three Fiber v9 scene behind the existing seven-step HTML trace. Scene geometry uses the trace reducer state; text, controls, outcomes, and event log remain HTML.
+- The desktop canvas is gated by visibility, viewport width, reduced-motion preference, available device memory/cores, and a WebGL2 capability probe. Mobile, reduced-motion, weak-device, and no-WebGL paths retain the existing vertical 2D trace.
+- Production capture checks at 1440x900 and 390x844 found one canvas on desktop and none on mobile; both had zero horizontal overflow. Reduced-motion and WebGL-disabled checks showed no canvas or WebGL error panel, while all three simulation controls and the trace stayed present. With JavaScript disabled, the headline, seven stages, and three controls remained visible.
+- `npm test -- --runInBand`: 25 suites and 100 tests passed. Typecheck, lint, and production build passed. Lighthouse has not been measured at this checkpoint.
+- Desktop and mobile preview captures are in `/tmp/signal-hero-review/hero-desktop.png` and `/tmp/signal-hero-review/hero-mobile.png`.

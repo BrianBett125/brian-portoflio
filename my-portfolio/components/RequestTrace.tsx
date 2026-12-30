@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { motionTokens } from "@/src/content/design-system";
 import {
@@ -13,6 +14,8 @@ import {
   type PaymentTraceScenario,
 } from "@/src/content/payment-trace";
 import styles from "./RequestTrace.module.css";
+
+const SignalScene = dynamic(() => import("./SignalScene"), { ssr: false });
 
 function TraceConnector({
   index,
@@ -93,6 +96,10 @@ export default function RequestTrace() {
   const [state, dispatch] = useReducer(paymentTraceReducer, initialPaymentTraceState);
   const traceRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(false);
+  const [wideViewport, setWideViewport] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState(false);
+  const [scenePalette, setScenePalette] = useState<{ primary: string; glow: string; border: string } | null>(null);
   const reducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
@@ -104,6 +111,41 @@ export default function RequestTrace() {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
     observer.observe(target);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (typeof WebGL2RenderingContext === "undefined") return;
+    const probe = document.createElement("canvas");
+    const context = probe.getContext("webgl2", { powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+    setWebglAvailable(Boolean(context));
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("(min-width: 761px)");
+    const updateViewport = () => setWideViewport(media.matches);
+    updateViewport();
+    media.addEventListener("change", updateViewport);
+    return () => media.removeEventListener("change", updateViewport);
+  }, []);
+
+  useEffect(() => {
+    const target = traceRef.current;
+    if (!target) return;
+    const styles = getComputedStyle(target);
+    setScenePalette({
+      primary: styles.getPropertyValue("--color-primary").trim(),
+      glow: styles.getPropertyValue("--color-primary-glow").trim(),
+      border: styles.getPropertyValue("--color-border").trim(),
+    });
   }, []);
 
   useEffect(() => {
@@ -123,6 +165,10 @@ export default function RequestTrace() {
   }, [inView, reducedMotion, state.activeIndex, state.status]);
 
   const selectedNode = paymentTraceExplanations[state.selectedNode];
+  const device = typeof navigator === "undefined" ? null : navigator as Navigator & { deviceMemory?: number };
+  const canRenderScene = !reducedMotion && inView && pageVisible && wideViewport && webglAvailable && scenePalette !== null &&
+    (device?.deviceMemory === undefined || device.deviceMemory >= 4) &&
+    (device?.hardwareConcurrency === undefined || device.hardwareConcurrency >= 4);
   const run = (scenario: PaymentTraceScenario) => {
     dispatch({ type: "start", scenario, reducedMotion });
   };
@@ -152,6 +198,17 @@ export default function RequestTrace() {
       </div>
 
       <div ref={traceRef} className={styles.workspace}>
+        {canRenderScene && scenePalette && (
+          <div className={styles.scene} aria-hidden="true">
+            <SignalScene
+              activeIndex={state.activeIndex}
+              runId={state.runId}
+              running={state.status === "running"}
+              outcome={state.status}
+              palette={scenePalette}
+            />
+          </div>
+        )}
         <ol className={styles.path} aria-label="Subscriber to online access simulation">
           {paymentTraceNodes.map((node, index) => {
             const currentState = stateLabel(index, state.activeIndex, state.status);
