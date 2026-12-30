@@ -12,8 +12,9 @@ const links = [
   ["Skills", "/#skills"],
   ["What I build", "/#capabilities"],
   ["Work", "/#work"],
-  ["Education", "/#education"],
   ["Writing", "/#writing"],
+  ["Projects", "/projects"],
+  ["Contact", "/contact"],
 ];
 
 export default function PortfolioNav() {
@@ -27,7 +28,9 @@ export default function PortfolioNav() {
       return;
     }
 
-    const sectionIds = links.map(([, href]) => href.split("#")[1]);
+    const sectionIds = links
+      .map(([, href]) => href.includes("#") ? href.split("#")[1] : undefined)
+      .filter((id): id is string => Boolean(id));
     const initialSection = window.location.hash.slice(1);
     setActiveSection(sectionIds.includes(initialSection) ? initialSection : sectionIds[0]);
 
@@ -88,14 +91,16 @@ export default function PortfolioNav() {
           className={`nav-links${menuOpen ? " nav-links-open" : ""}`}
         >
           {links.map(([label, href]) => {
-            const sectionId = href.split("#")[1];
+            const sectionId = href.includes("#") ? href.split("#")[1] : undefined;
             return (
             <Link
               key={label}
               href={href}
-              aria-current={pathname === "/" && activeSection === sectionId ? "location" : undefined}
+              aria-current={sectionId
+                ? pathname === "/" && activeSection === sectionId ? "location" : undefined
+                : undefined}
               onClick={() => {
-                setActiveSection(sectionId);
+                if (sectionId) setActiveSection(sectionId);
                 setMenuOpen(false);
               }}
             >

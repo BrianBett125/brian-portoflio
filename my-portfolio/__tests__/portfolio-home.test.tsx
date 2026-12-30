@@ -10,6 +10,8 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("heading", { name: "Where I've contributed." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tools for the whole software lifecycle." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Things I've built." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Internet Billing System" })).toBeInTheDocument();
+    expect(screen.getByText("modules covered by UAT")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Let's make important work run better." })).toBeInTheDocument();
     expect(screen.getByText(/Ikonex Systems/)).toBeInTheDocument();
     expect(screen.getByText(/Genuity Communication Technology/)).toBeInTheDocument();
@@ -54,6 +56,7 @@ describe("resume portfolio home", () => {
       "href",
       `mailto:${profile.email}`
     );
+    expect(screen.getByRole("link", { name: "Open contact form" })).toHaveAttribute("href", "/contact");
   });
 
   test("shows the supplied workspace photo framed like the hero portrait with responsive sizing", () => {

@@ -432,8 +432,31 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         <div className="section-heading">
           <SectionLabel number="05">Selected work</SectionLabel>
           <h2>Things I&apos;ve built.</h2>
-          <p>Three illustrative product flows based on verified features, followed by more selected work.</p>
+          <p>Verified production work, followed by selected public projects and product flows.</p>
         </div>
+        <article className="current-system-card" aria-labelledby="current-system-title">
+          <div className="current-system-copy">
+            <p className="card-label">Current system · Private client work</p>
+            <h3 id="current-system-title">Internet Billing System</h3>
+            <p>{profile.experience[0].summary}</p>
+            <div className="tag-list" aria-label="Internet Billing System technology">
+              {["Java", "Spring Boot", "PostgreSQL", "FreeRADIUS", "MikroTik", "M-Pesa", "WireGuard"].map((tool) => (
+                <span className="tag" key={tool}>{tool}</span>
+              ))}
+            </div>
+          </div>
+          <div className="current-system-flow" aria-label="Billing system integrations">
+            <span className="system-flow-node">Subscriber</span>
+            <span className="system-flow-line" aria-hidden="true" />
+            <span className="system-flow-node">Network access</span>
+            <span className="system-flow-line" aria-hidden="true" />
+            <span className="system-flow-node">Billing &amp; payments</span>
+            <div className="system-flow-stat">
+              <strong>15</strong>
+              <span>modules covered by UAT</span>
+            </div>
+          </div>
+        </article>
         <div className="project-feature-grid">
           {projects.slice(0, 3).map((project, index) => (
             <article className={`project-card project-card-featured project-card-${index + 1}`} key={project.title}>
@@ -572,6 +595,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
           <p>I&apos;m open to backend and full-stack software engineering opportunities and thoughtful collaborations.</p>
           <div className="contact-links">
             <a className="button button-primary" href={`mailto:${profile.email}`}>Email Brian <ArrowRightIcon aria-hidden="true" /></a>
+            <Link className="button button-secondary" href="/contact">Open contact form <ArrowRightIcon aria-hidden="true" /></Link>
             <a href="tel:+254728085834"><PhoneIcon aria-hidden="true" /> {profile.phone}</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon aria-hidden="true" /></a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRightIcon aria-hidden="true" /></a>
