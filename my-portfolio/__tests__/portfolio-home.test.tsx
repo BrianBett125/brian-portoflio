@@ -6,7 +6,7 @@ describe("resume portfolio home", () => {
   test("renders the primary sections and resume-derived experience", () => {
     render(<PortfolioHome />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /dependable software/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /software that keeps work moving/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Where I've contributed." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tools for the whole software lifecycle." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Things I've built." })).toBeInTheDocument();
@@ -111,6 +111,11 @@ describe("resume portfolio home", () => {
     ];
 
     expect(container.querySelectorAll(".project-card")).toHaveLength(pinned.length);
+    expect(container.querySelectorAll(".project-card-featured")).toHaveLength(3);
+    expect(container.querySelectorAll(".project-card-more")).toHaveLength(3);
+    expect(container.querySelectorAll(".project-preview")).toHaveLength(3);
+    expect(container.querySelectorAll(".preview-window-bar b")).toHaveLength(3);
+    expect(container.querySelectorAll(".preview-window-bar b")[0]).toHaveTextContent("ILLUSTRATIVE FLOW STUDY");
     pinned.forEach(([title, href]) => {
       const heading = screen.getByRole("heading", { level: 3, name: title });
       const card = heading.closest(".project-card");

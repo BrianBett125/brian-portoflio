@@ -51,7 +51,9 @@ const projects = [
   {
     title: "Polling App",
     date: "Aug – Sep 2025",
-    description: "ALX Polly lets signed-in users create and manage polls while anyone with a poll link can vote and follow live results. It supports QR sharing, CSV exports, closing times, optional sign-in requirements, and results visibility settings. Voting is handled by a protected Postgres function with server-issued signed voter cookies, row-level security, and database-backed rate limits.",
+    description: "Create a poll, share it by link or QR code, and follow live results. Owners can set closing times, visibility rules, and export results.",
+    outcome: "Polls, QR sharing, live results, and exports in one flow.",
+    preview: "polling",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/Polling-App",
     liveHref: "https://polling-app-green.vercel.app",
@@ -59,7 +61,9 @@ const projects = [
   {
     title: "SkillUp",
     date: "Sep – Nov 2024",
-    description: "A course marketplace for learners and instructors. Course discovery, searchable catalog filters, instructor content management, quizzes, assignments, progress tracking, grading, payments, reviews, and learning analytics are organized in one learning workflow.",
+    description: "A course marketplace that brings discovery, instructor tools, assessments, progress, and learner feedback into one place.",
+    outcome: "Course discovery and learning workflows, connected end to end.",
+    preview: "learning",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/skillup",
     liveHref: "https://skillup-zeta.vercel.app",
@@ -67,7 +71,9 @@ const projects = [
   {
     title: "Nail It",
     date: "2024",
-    description: "A construction-site inventory app for recording materials and stock movements across sites. Owner, storekeeper, and viewer roles shape the available actions; material history, low-stock alerts, searchable reports, CSV exports, and offline movement syncing support work on active sites.",
+    description: "A construction inventory app for tracking materials and stock movement across sites, including searchable history and offline syncing.",
+    outcome: "Material history, low-stock alerts, and offline movement capture.",
+    preview: "inventory",
     stack: ["JavaScript", "Firebase", "Vercel"],
     href: "https://github.com/BrianBett125/Nail_It",
     liveHref: "https://nail-it-iota.vercel.app",
@@ -76,6 +82,7 @@ const projects = [
     title: "Maarifa",
     date: "2025 – present",
     description: "Maarifa (Swahili for knowledge) is a learning platform for organizing topics and recording what you learn. Its configuration-first foundation stores settings, feature flags, roles, and workflows in the database; user-owned topics are protected server-side, with PostgreSQL, Redis, and Celery supporting the application.",
+    outcome: "A structured place to capture topics and return to what you learn.",
     stack: ["Python", "Django", "PostgreSQL 17", "pgvector", "Redis"],
     href: "https://github.com/BrianBett125/Maarifa",
     liveHref: "https://maarifa-virid.vercel.app",
@@ -84,6 +91,7 @@ const projects = [
     title: "Brian Bett Portfolio",
     date: "2025 – present",
     description: "This portfolio combines a responsive project showcase, case studies, MDX writing, analytics, and a validated contact flow. The Next.js application uses typed content, structured metadata, accessible navigation, and performance-conscious image and page rendering.",
+    outcome: "Case studies, writing, and contact in one accessible Next.js site.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/brian-portoflio",
     liveHref: "https://brian-portoflio.vercel.app",
@@ -92,10 +100,69 @@ const projects = [
     title: "Simple Shell",
     date: "2023",
     description: "A team ALX project with Jeremy Muthoga: a basic command-line interface written in C for interacting with a UNIX-like system. This is a source-code project rather than a hosted web application.",
+    outcome: "A team-built C shell for working in a UNIX-like environment.",
     stack: ["C"],
     href: "https://github.com/BrianBett125/simple_shell",
   },
 ];
+
+type ProjectPreviewKind = "polling" | "learning" | "inventory";
+
+function ProjectPreview({ kind }: { kind: ProjectPreviewKind }) {
+  if (kind === "polling") {
+    return (
+      <div className="project-preview project-preview-polling" aria-hidden="true">
+        <div className="preview-window-bar"><span /><span /><span /><b>ILLUSTRATIVE FLOW STUDY</b></div>
+        <div className="preview-poll-layout">
+          <div className="preview-poll-card">
+            <span className="preview-status">RESULTS VIEW</span>
+            <strong>Where should we meet?</strong>
+            <span className="preview-option"><i /><span /></span>
+            <span className="preview-option"><i /><span /></span>
+            <span className="preview-option"><i /><span /></span>
+          </div>
+          <div className="preview-qr"><span /><span /><span /><i /></div>
+        </div>
+        <span className="preview-caption">ILLUSTRATIVE · ASK <i /> SHARE <i /> SEE RESULTS</span>
+      </div>
+    );
+  }
+
+  if (kind === "learning") {
+    return (
+      <div className="project-preview project-preview-learning" aria-hidden="true">
+        <div className="preview-window-bar"><span /><span /><span /><b>ILLUSTRATIVE FLOW STUDY</b></div>
+        <div className="preview-learning-layout">
+          <div className="preview-learning-copy">
+            <span className="preview-mini-label">YOUR LEARNING PATH</span>
+            <strong>Build skills with direction.</strong>
+            <span>Learn · Practice · Keep growing</span>
+          </div>
+          <div className="preview-course-stack">
+            <span><i>01</i><b>Course discovery</b><em /></span>
+            <span><i>02</i><b>Lessons & practice</b><em /></span>
+            <span><i>03</i><b>Progress review</b><em /></span>
+          </div>
+        </div>
+        <span className="preview-caption">ILLUSTRATIVE · COURSE TO PRACTICE</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="project-preview project-preview-inventory" aria-hidden="true">
+      <div className="preview-window-bar"><span /><span /><span /><b>ILLUSTRATIVE FLOW STUDY</b></div>
+      <div className="preview-inventory-layout">
+        <span className="preview-mini-label">MATERIALS AT A GLANCE</span>
+        <div className="preview-inventory-row"><b>Cement</b><i /><span>IN STOCK</span></div>
+        <div className="preview-inventory-row"><b>Steel bars</b><i /><span>LOW STOCK</span></div>
+        <div className="preview-inventory-row"><b>Timber</b><i /><span>RECORDED</span></div>
+        <div className="preview-inventory-footer"><span>Movement history</span><span>Offline ready</span></div>
+      </div>
+      <span className="preview-caption">ILLUSTRATIVE · RECEIVE <i /> TRACK <i /> RECONCILE</span>
+    </div>
+  );
+}
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return <p className="section-kicker"><span>{number}</span>{children}</p>;
@@ -109,16 +176,15 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
           <div className="hero-copy">
             <p className="hero-location"><MapPinIcon aria-hidden="true" /> {profile.location} · Software Engineer</p>
             <p className="hero-overline">Backend & Full-Stack · Java · Python</p>
-            <h1>Building dependable software for real-world work.</h1>
+            <h1>Software that <span className="hero-highlight">keeps work moving.</span></h1>
             <p className="hero-intro">
-              I&apos;m Brian Bett Kipkoech, a software engineer with 3+ years
-              of experience building, deploying, and maintaining backend and
-              full-stack applications.
+              I&apos;m Brian Bett Kipkoech, a Nairobi-based engineer building
+              dependable backend and full-stack products with Java, Spring Boot,
+              Python, and PostgreSQL.
             </p>
             <p className="hero-detail">
-              From an Internet Billing System integrating M-Pesa, RADIUS, and
-              MikroTik to enterprise HR and payroll platforms, I turn
-              operational needs into software people can rely on.
+              From billing and payments to HR and payroll, I turn operational
+              workflows into software teams can rely on.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">View selected work <ArrowRightIcon aria-hidden="true" /></a>
@@ -144,6 +210,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
                 width={800}
                 height={800}
                 priority
+                unoptimized
                 sizes="(max-width: 800px) 80vw, 440px"
               />
               <span className="portrait-mark" aria-hidden="true">BB</span>
@@ -174,17 +241,8 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
               Share the problem, what success looks like, and where you need a hand.
             </p>
           </div>
-          <div className="work-with-me-offers">
-            {[
-              ["Backend APIs & integrations", "Java/Spring Boot or Python/Django services, payments, authentication, and third-party systems."],
-              ["Full-stack products", "Practical web products with React or Next.js, shaped around a dependable backend and real user workflows."],
-              ["Architecture, QA & delivery", "System design, testing strategy, UAT planning, technical documentation, and production handover."],
-            ].map(([title, description]) => (
-              <article className="work-offer" key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+          <div className="work-with-me-next">
+            <p>Backend systems, full-stack products, billing and payments, HR workflows, and reliable delivery.</p>
             <a className="button button-primary work-with-me-cta" href={`mailto:${profile.email}?subject=Let%27s%20work%20together`}>
               Tell me what you&apos;re building <ArrowRightIcon aria-hidden="true" />
             </a>
@@ -211,18 +269,16 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
       <section id="story" className="content-section story-section">
         <div className="section-heading">
           <SectionLabel number="01">The story</SectionLabel>
-          <h2>Software that keeps important work moving.</h2>
+          <h2>From operational detail to software that holds up.</h2>
         </div>
         <div className="story-copy">
           <p>
-            I build technology for teams doing practical, essential work. My
-            experience spans internet billing, HR and payroll, client web and
-            mobile applications, and speech and language data for AI systems.
+            I&apos;ve worked across internet billing, HR and payroll, client web
+            and mobile applications, and speech and language data for AI systems.
           </p>
           <p>
-            I enjoy work where backend design meets real operations: shaping
-            data, connecting services, protecting access, and making software
-            understandable to the people who depend on it.
+            That work has taken me from shaping data and connecting services to
+            protecting access and helping teams use the systems they depend on.
           </p>
           <p>
             My day-to-day tools include Java and Spring Boot, Python and
@@ -234,6 +290,18 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             Good software should make complex work clearer, safer, and easier
             to carry out.
           </blockquote>
+          <div className="story-practice" id="approach" aria-labelledby="story-practice-title">
+            <p className="card-label">How I work</p>
+            <h3 id="story-practice-title">Clarity, verification, ownership.</h3>
+            <div className="story-principles">
+              <p><span>01</span><strong>Understand the work.</strong> Make users, constraints, and failure cases clear.</p>
+              <p><span>02</span><strong>Verify what ships.</strong> Test behavior and check the edge cases that matter.</p>
+              <p><span>03</span><strong>Own the outcome.</strong> Observe releases and leave systems ready to support.</p>
+            </div>
+            <p className="story-outside-note" id="beyond-code">
+              Away from the keyboard: engineering books, developer communities, coffee, and a good puzzle.
+            </p>
+          </div>
         </div>
         <figure className="story-image">
           <div className="story-image-frame">
@@ -344,7 +412,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         <div className="section-heading">
           <SectionLabel number="04">What I build</SectionLabel>
           <h2>Useful systems, end to end.</h2>
-          <p>Turning business requirements into maintainable services and clear workflows.</p>
+          <p>Four areas where engineering meets day-to-day operations.</p>
         </div>
         <div className="capability-grid">
           {capabilities.map((item) => (
@@ -364,20 +432,22 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         <div className="section-heading">
           <SectionLabel number="05">Selected work</SectionLabel>
           <h2>Things I&apos;ve built.</h2>
-          <p>Projects from client and independent work, with the technologies and repositories behind them.</p>
+          <p>Three illustrative product flows based on verified features, followed by more selected work.</p>
         </div>
-        <div className="project-grid">
-          {projects.map((project, index) => (
-            <article className={`project-card project-card-${index + 1}`} key={project.title}>
+        <div className="project-feature-grid">
+          {projects.slice(0, 3).map((project, index) => (
+            <article className={`project-card project-card-featured project-card-${index + 1}`} key={project.title}>
               <div className="project-card-top">
                 <span className="project-index">0{index + 1}</span>
                 <span className="project-date">{project.date}</span>
               </div>
+              <ProjectPreview kind={project.preview as ProjectPreviewKind} />
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="tag-list">
                 {project.stack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
               </div>
+              <p className="project-outcome"><span>BUILT TO</span>{project.outcome}</p>
               <div className="project-links">
                 {project.liveHref && (
                   <a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">
@@ -391,58 +461,43 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             </article>
           ))}
         </div>
-      </section>
-
-      <section id="approach" className="content-section approach-section">
-        <div className="section-heading">
-          <SectionLabel number="06">How I work</SectionLabel>
-          <h2>Good engineering is a practice, not a shortcut.</h2>
-          <p>A clear, accountable loop from understanding the problem through operating what we ship.</p>
-        </div>
-        <div className="approach-content">
-          <ol className="approach-list">
-            <li><strong>Understand first.</strong> Make the goal, users, constraints, and failure cases explicit.</li>
-            <li><strong>Design with intent.</strong> Choose a small number of clear boundaries and record important trade-offs.</li>
-            <li><strong>Verify the behavior.</strong> Review the code, run automated tests, and reproduce bugs before changing production paths.</li>
-            <li><strong>Ship and observe.</strong> Use CI, deployment checks, and operational feedback to make releases dependable.</li>
-            <li><strong>Own the lifecycle.</strong> Document limits and hand over systems so the next person can support them.</li>
-          </ol>
-          <div className="ai-practice">
-            <p className="card-label">AI-assisted engineering</p>
-            <p>
-              I use AI to accelerate planning, implementation, testing, and debugging,
-              while keeping design decisions and verification with the engineering team.
-              Generated code is reviewed and run; fixes are checked with regression tests.
-            </p>
+        <div className="more-work-block">
+          <div className="more-work-heading">
+            <p className="card-label">More work</p>
+            <span>Repositories and products across different parts of the stack.</span>
           </div>
-        </div>
-      </section>
-
-      <section id="beyond-code" className="content-section beyond-code-section">
-        <div className="section-heading">
-          <SectionLabel number="07">Beyond the terminal</SectionLabel>
-          <h2>Curiosity keeps the work moving.</h2>
-          <p>Ideas from books, engineering communities, and music find their way back into how I build.</p>
-        </div>
-        <div className="personal-notes">
-          <details>
-            <summary>What I read</summary>
-            <p>Clean Code · The Pragmatic Programmer · Designing Data-Intensive Applications · System Design Interview · The Lean Startup</p>
-          </details>
-          <details>
-            <summary>People and ideas I follow</summary>
-            <p>Fireship · Theo (t3.gg) · TechWorld with Nana · Traversy Media · Syntax FM · The Changelog · Lex Fridman</p>
-          </details>
-          <details>
-            <summary>When I&apos;m not coding</summary>
-            <p>Lo-fi and classical music, coffee, and the occasional data-structures-and-algorithms puzzle.</p>
-          </details>
+          <div className="more-work-grid">
+            {projects.slice(3).map((project, index) => (
+              <article className="project-card project-card-more" key={project.title}>
+                <div className="project-card-top">
+                  <span className="project-index">0{index + 4}</span>
+                  <span className="project-date">{project.date}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <p className="project-outcome"><span>BUILT TO</span>{project.outcome}</p>
+                <div className="tag-list">
+                  {project.stack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+                </div>
+                <div className="project-links">
+                  {project.liveHref && (
+                    <a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">
+                      Visit live app <ArrowUpRightIcon aria-hidden="true" />
+                    </a>
+                  )}
+                  <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                    View source on GitHub <ArrowUpRightIcon aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="education" className="content-section learning-section">
         <div className="section-heading">
-          <SectionLabel number="08">Education</SectionLabel>
+          <SectionLabel number="06">Education</SectionLabel>
           <h2>Learning, on record.</h2>
           <p>Applied software engineering, AI, and data science study with results earned through hands-on work.</p>
         </div>
@@ -485,7 +540,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
 
       <section id="writing" className="content-section writing-section">
         <div className="section-heading">
-          <SectionLabel number="09">Notes from the work</SectionLabel>
+          <SectionLabel number="07">Notes from the work</SectionLabel>
           <h2>Ideas shaped by building software.</h2>
           <p>Writing on engineering judgment, systems, and useful work in the age of AI.</p>
         </div>
@@ -511,7 +566,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
 
       <section id="contact" className="contact-section">
         <div className="contact-inner">
-          <SectionLabel number="10">Get in touch</SectionLabel>
+          <SectionLabel number="08">Get in touch</SectionLabel>
           <h2>Have a system to build or improve?</h2>
           <p>I&apos;m open to backend and full-stack software engineering opportunities and thoughtful collaborations.</p>
           <div className="contact-links">

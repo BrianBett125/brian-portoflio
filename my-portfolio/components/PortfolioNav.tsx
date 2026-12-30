@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const links = [
   ["Work With Me", "/#work-with-me"],
@@ -17,6 +18,42 @@ const links = [
 
 export default function PortfolioNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+
+    const sectionIds = links.map(([, href]) => href.split("#")[1]);
+    const initialSection = window.location.hash.slice(1);
+    setActiveSection(sectionIds.includes(initialSection) ? initialSection : sectionIds[0]);
+
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const visibility = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibility.set(entry.target.id, entry.intersectionRatio);
+          else visibility.delete(entry.target.id);
+        });
+
+        const mostVisible = [...visibility.entries()].sort((a, b) => b[1] - a[1])[0];
+        if (mostVisible) setActiveSection(mostVisible[0]);
+      },
+      { rootMargin: "-12% 0px -68% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] },
+    );
+
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <header className="portfolio-nav">
@@ -50,11 +87,22 @@ export default function PortfolioNav() {
           aria-label="Primary"
           className={`nav-links${menuOpen ? " nav-links-open" : ""}`}
         >
-          {links.map(([label, href]) => (
-            <Link key={label} href={href} onClick={() => setMenuOpen(false)}>
+          {links.map(([label, href]) => {
+            const sectionId = href.split("#")[1];
+            return (
+            <Link
+              key={label}
+              href={href}
+              aria-current={pathname === "/" && activeSection === sectionId ? "location" : undefined}
+              onClick={() => {
+                setActiveSection(sectionId);
+                setMenuOpen(false);
+              }}
+            >
               {label}
             </Link>
-          ))}
+            );
+          })}
         </nav>
       </div>
     </header>
