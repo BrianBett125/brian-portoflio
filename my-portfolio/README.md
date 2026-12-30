@@ -68,6 +68,8 @@ The portfolio uses a deep navy base (`#07111f`) with cobalt blue (`#3980da`), pa
 
 The home hero adds CSS 3D portrait depth and slow orbital accents. Motion is disabled for visitors who request reduced motion, and the overlays are decorative to assistive technology.
 
+The homepage puts its identity and primary action first on mobile, features three project-flow previews built from verified project capabilities, and keeps remaining work in a compact grid. The sticky homepage navigation tracks the visible section and exposes that state with `aria-current="location"`.
+
 When updating a component, use these tokens instead of adding one-off palette values. Keep white text for elements that sit on brand gradients, and reserve success, warning, and error tokens for those meanings.
 
 ## Screenshots
