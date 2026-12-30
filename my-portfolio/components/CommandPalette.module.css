@@ -1,0 +1,4 @@
+.backdrop { position: fixed; z-index: 100; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding: max(8vh, 16px) 8px 16px; background: rgba(0, 0, 0, .58); }
+.dialog { width: min(100%, 672px); overflow: hidden; border: 1px solid var(--color-border-hover); border-radius: var(--radius-large); background: var(--background); }
+.input { width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; padding: 0 14px; color: var(--foreground); }
+.input:focus-visible { outline-offset: -3px; }

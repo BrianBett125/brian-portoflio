@@ -12,7 +12,8 @@
     "build": "next build && cp -a public .next/standalone/ && cp -a .next/static .next/standalone/.next/",
     "start": "node .next/standalone/server.js",
     "test": "jest",
-    "screenshots": "node capture-screenshots.mjs"
+    "screenshots": "node capture-screenshots.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -28,7 +29,6 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.63.0",
-    "react-hot-toast": "^2.6.0",
     "recharts": "^3.2.1",
     "rehype-pretty-code": "^0.14.5",
     "rehype-slug": "^6.0.0",

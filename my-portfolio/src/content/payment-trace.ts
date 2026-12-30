@@ -12,6 +12,18 @@ export type PaymentTraceNodeId = (typeof paymentTraceNodes)[number]["id"];
 export type PaymentTraceScenario = "payment" | "duplicate-callback" | "payment-timeout";
 export type PaymentTraceStatus = "idle" | "running" | "success" | "duplicate" | "timeout";
 
+export const paymentTraceCopy = {
+  label: "Payment flow · Simulation",
+  title: "Follow a purchase to network access.",
+  intro: "A generic request trace shows where confirmation, duplicate callbacks, and timeouts change the outcome.",
+  disclosure: "No company screenshot, client data, endpoint, or live system is shown.",
+  controls: [
+    { scenario: "payment", label: "Run payment" },
+    { scenario: "duplicate-callback", label: "Duplicate callback" },
+    { scenario: "payment-timeout", label: "Payment timeout" },
+  ] as const satisfies readonly { scenario: PaymentTraceScenario; label: string }[],
+} as const;
+
 export const paymentTraceExplanations: Record<PaymentTraceNodeId, { job: string; protects: string }> = {
   subscriber: {
     job: "Starts the request for a hotspot session.",

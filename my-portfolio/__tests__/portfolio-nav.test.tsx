@@ -19,13 +19,15 @@ describe("portfolio section navigation", () => {
     render(
       <>
         <PortfolioNav />
-        <section id="work-with-me" />
-        <section id="story" />
+        <section id="work" />
         <section id="experience" />
+        <section id="about" />
+        <section id="writing" />
+        <section id="contact" />
       </>
     );
 
-    const workLink = screen.getByRole("link", { name: "Work With Me" });
+    const workLink = screen.getByRole("link", { name: "Work" });
     const experienceLink = screen.getByRole("link", { name: "Experience" });
     expect(workLink).toHaveAttribute("aria-current", "location");
 
@@ -54,21 +56,23 @@ describe("portfolio section navigation", () => {
     render(
       <>
         <PortfolioNav />
-        <section id="work-with-me" />
-        <section id="story" />
+        <section id="work" />
         <section id="experience" />
+        <section id="about" />
+        <section id="writing" />
+        <section id="contact" />
       </>
     );
 
     act(() => {
       intersectionCallback?.([
-        { target: document.getElementById("work-with-me")!, isIntersecting: false, intersectionRatio: 0 } as unknown as IntersectionObserverEntry,
+        { target: document.getElementById("work")!, isIntersecting: false, intersectionRatio: 0 } as unknown as IntersectionObserverEntry,
         { target: document.getElementById("experience")!, isIntersecting: true, intersectionRatio: 0.85 } as unknown as IntersectionObserverEntry,
       ], {} as IntersectionObserver);
     });
 
     expect(screen.getByRole("link", { name: "Experience" })).toHaveAttribute("aria-current", "location");
-    expect(screen.getByRole("link", { name: "Work With Me" })).not.toHaveAttribute("aria-current", "location");
+    expect(screen.getByRole("link", { name: "Work" })).not.toHaveAttribute("aria-current", "location");
   });
 
   test("does not mark homepage sections while browsing another route", () => {
@@ -79,10 +83,33 @@ describe("portfolio section navigation", () => {
     expect(screen.getAllByRole("link").every((link) => !link.hasAttribute("aria-current"))).toBe(true);
   });
 
-  test("makes the project index and contact form reachable from the primary navigation", () => {
+  test("exposes the five home sections and visible command palette button", () => {
     render(<PortfolioNav />);
 
-    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
+    expect(screen.getByRole("button", { name: "Open command palette, Command K" })).toHaveTextContent("⌘K");
+    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(5);
+  });
+
+  test("opens the existing command palette from its visible button", () => {
+    const open = jest.fn();
+    window.addEventListener("open-command-palette", open);
+    render(<PortfolioNav />);
+    screen.getByRole("button", { name: "Open command palette, Command K" }).click();
+    expect(open).toHaveBeenCalledTimes(1);
+    window.removeEventListener("open-command-palette", open);
+  });
+
+  test("opens and closes the mobile navigation with an accessible menu button", () => {
+    render(<PortfolioNav />);
+
+    const menu = screen.getByRole("button", { name: "Open menu" });
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(menu);
+    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(screen.getByRole("navigation", { name: "Primary" }), { key: "Escape" });
+    expect(screen.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();
   });
 });

@@ -1,45 +1,32 @@
-import { ArrowUpRightIcon, EnvelopeIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { profile } from "@/src/content/profile";
-
-const pageLinks = [
-  ["Story", "/#story"],
-  ["Experience", "/#experience"],
-  ["Skills", "/#skills"],
-  ["What I build", "/#capabilities"],
-  ["Selected work", "/#work"],
-  ["Education", "/#education"],
-  ["Writing", "/#writing"],
-  ["Contact", "/#contact"],
-  ["Contact form", "/contact"],
-  ["All projects", "/projects"],
-  ["All writing", "/blog"],
-];
+import { footerNavigation } from "@/src/content/home";
+import styles from "./PortfolioFooter.module.css";
 
 export default function PortfolioFooter() {
   return (
-    <footer className="portfolio-footer">
-      <div className="footer-main">
-        <div className="footer-summary">
-          <Link className="footer-brand" href="/#top">{profile.name}</Link>
+    <footer className={styles.footer}>
+      <div className={styles.main}>
+        <div className={styles.summary}>
+          <Link className={styles.brand} href="/#top">{profile.name}</Link>
           <p>Software Engineer building backend and full-stack applications for dependable, practical operations.</p>
-          <span><MapPinIcon aria-hidden="true" /> {profile.location}</span>
           <a href={`mailto:${profile.email}`}><EnvelopeIcon aria-hidden="true" /> {profile.email}</a>
         </div>
-        <div className="footer-column">
-          <h2>On this page</h2>
-          {pageLinks.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+        <div className={styles.column}>
+          <h2>Explore</h2>
+          {footerNavigation.map(({ label, href }) => <Link key={label} href={href}>{label}</Link>)}
         </div>
-        <div className="footer-column">
+        <div className={styles.column}>
           <h2>Connect</h2>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon aria-hidden="true" /></a>
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRightIcon aria-hidden="true" /></a>
           <a href="tel:+254728085834">{profile.phone}</a>
         </div>
       </div>
-      <div className="footer-bottom">
+      <div className={styles.bottom}>
         <span>© {new Date().getFullYear()} Brian Bett Kipkoech</span>
-        <span>Built with care in Nairobi, Kenya</span>
+        <span>Built with care</span>
       </div>
     </footer>
   );

@@ -1,0 +1,45 @@
+import Image from "next/image";
+import { profile } from "@/src/content/profile";
+import { homeCopy, storyPrinciples } from "@/src/content/home";
+import styles from "./HomeSections.module.css";
+
+export default function StorySection() {
+  return (
+    <section id="about" className={`${styles.section} ${styles.storyGrid}`} aria-labelledby="about-title">
+      <header className={styles.heading}>
+        <h2 id="about-title">{homeCopy.storyTitle}</h2>
+        <p>{homeCopy.storyDescription}</p>
+      </header>
+      <figure className={styles.storyPortrait}>
+        <div className={styles.portraitFrame}>
+          <Image
+            src="/images/brian-bett-profile.png"
+            alt={profile.name}
+            width={800}
+            height={800}
+            sizes="(max-width: 800px) min(100vw - 40px, 360px), 320px"
+          />
+        </div>
+        <figcaption className={styles.caption}>{profile.name}</figcaption>
+      </figure>
+      <div className={styles.storyCopy}>
+        {homeCopy.storyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className={styles.principles} aria-label="Working principles">
+          {storyPrinciples.map((principle) => <p className={styles.principle} key={principle.title}><strong>{principle.title}</strong>{principle.detail}</p>)}
+        </div>
+      </div>
+      <figure className={styles.workspace}>
+        <div className={styles.workspaceFrame}>
+          <Image
+            src="/images/brian-bett-at-work.jpeg"
+            alt="Brian working at a desk with several laptops and a terminal open."
+            width={1448}
+            height={1086}
+            sizes="(max-width: 800px) min(100vw - 40px, 480px), 320px"
+          />
+        </div>
+        <figcaption className={styles.caption}>Workspace for building and testing software.</figcaption>
+      </figure>
+    </section>
+  );
+}

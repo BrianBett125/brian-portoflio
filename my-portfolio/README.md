@@ -2,15 +2,11 @@
 
 Personal portfolio for **Brian Bett Kipkoech**, a backend-focused full-stack engineer. It presents selected work, career details, technical writing, and a direct contact path.
 
-Built with Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Prisma, Jest, and MDX. The site supports dark and light themes and is designed for recruiters, engineering teams, and freelance clients.
+Built with Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Prisma, Jest, and MDX. The site uses a dark-only theme and presents verified engineering work, writing, and contact details.
 
 ## Preview
 
-Screenshots show the current home page at desktop and mobile viewport sizes. Refresh them after meaningful visual changes with `npm run screenshots` while the production site is running locally.
-
-| Desktop · 1440 × 1100 | Mobile · 390 × 950 |
-| --- | --- |
-| ![Portfolio home page at desktop width](public/screenshots/portfolio-desktop.png) | ![Portfolio home page at mobile width](public/screenshots/portfolio-mobile.png) |
+Capture the current home page at desktop and mobile viewport sizes with `npm run screenshots` while the production site is running locally. Set `PORTFOLIO_SCREENSHOT_DIR` to keep review captures outside the repository.
 
 ## Start locally
 
@@ -57,24 +53,20 @@ The site also publishes `sitemap.xml`, `robots.txt`, per-route Open Graph images
 ## Where content lives
 
 - **Profile, social links, availability, experience, education, certifications, testimonials, and `/now`:** [`src/content/profile.ts`](src/content/profile.ts). Testimonials are intentionally empty until real quotes are supplied.
-- **Project case studies:** [`lib/projects.ts`](lib/projects.ts). Replace marked TODOs only with verified, shareable details. Keep private client information sanitized and do not add a source link for confidential work.
+- **Project case studies and selected work:** [`src/content/projects.ts`](src/content/projects.ts). The home page and project routes read the same records. Keep private client details out of public records; the billing flow is a generic simulation.
 - **Blog posts:** MDX files in [`content/blog`](content/blog). Frontmatter supports `title`, `description` or `summary`, `date`, `tags`, `draft`, `thumbnail`, and `canonicalUrl`. Production builds omit drafts.
 - **CV:** add `Brian-Bett-Kipkoech-CV.pdf` to [`public/cv`](public/cv). The download action stays hidden until the file exists.
-- **Brand palette and theme surfaces:** CSS variables in [`app/globals.css`](app/globals.css). Update these tokens first when changing the visual identity; components use the tokens for surfaces, borders, accents, and status colors.
+- **Brand palette and theme surfaces:** CSS variables in [`app/globals.css`](app/globals.css). Component styles live beside their components and use these tokens for surfaces, borders, accents, and status colors.
 
 ## Brand and themes
 
-The portfolio uses a deep navy base (`#07111f`) with cobalt blue (`#3980da`), pale blue highlights (`#91c2ff`), and cool blue-gray text. Theme variables in `app/globals.css` keep the palette consistent across backgrounds, cards, borders, links, and focus states. Reusable Tailwind tokens include `accent-primary`, `accent-secondary`, `accent-tertiary`, `ui-surface`, `ui-inset`, `ui-border`, and the semantic `status-*` colors.
+The portfolio uses a dark-only palette: navy backgrounds, blue accents, cool blue-gray text, and semantic success, warning, and error colors. Geist Sans is used for interface text. Geist Mono is reserved for logs and code. The request trace is a typed reducer that shows confirmed payment, duplicate callback, and timeout outcomes without client data or live system details. It autoplays once, supports keyboard operation, and settles immediately for reduced-motion users.
 
-The home hero adds CSS 3D portrait depth and slow orbital accents. Motion is disabled for visitors who request reduced motion, and the overlays are decorative to assistive technology.
-
-The homepage puts its identity and primary action first on mobile, features three project-flow previews built from verified project capabilities, and keeps remaining work in a compact grid. The sticky homepage navigation tracks the visible section and exposes that state with `aria-current="location"`.
-
-When updating a component, use these tokens instead of adding one-off palette values. Keep white text for elements that sit on brand gradients, and reserve success, warning, and error tokens for those meanings.
+Use the existing tokens instead of adding hues. Keep status text alongside color, preserve visible focus, and make interactive targets at least 44 pixels tall.
 
 ## Screenshots
 
-The screenshot helper uses a local Chrome/Chromium binary and writes two PNGs under `public/screenshots/`:
+The screenshot helper uses a local Chrome/Chromium binary. It captures the home page at desktop and mobile sizes, then follows the selected projects’ live links and captures each reachable app. The default output is `/tmp/portfolio-shots`, so generated binaries stay out of source control:
 
 ```bash
 npm run build
@@ -83,12 +75,13 @@ npm run start
 npm run screenshots
 ```
 
-Set `PORTFOLIO_SCREENSHOT_URL` to capture another running deployment, `CHROME_BIN` to select a browser binary, or `PORTFOLIO_SCREENSHOT_THEME=light` to capture the light theme. `PORTFOLIO_SCREENSHOT_DIR=/tmp/portfolio-shots` writes review images outside the repo. Dark mode is used by default. Review the generated images before committing them.
+Set `PORTFOLIO_SCREENSHOT_URL` to capture another running deployment, `CHROME_BIN` to select a browser binary, or `PORTFOLIO_SCREENSHOT_DIR` to choose another output folder. The site only supports the dark theme. Inspect captures before sharing them. Live project captures are review artifacts; selected-work visuals stay typographic when a live app contains claims or colors that cannot be verified for this portfolio.
 
 ## Checks
 
 ```bash
 npm run lint
+npm run typecheck
 npm test -- --runInBand
 npm run build
 ```

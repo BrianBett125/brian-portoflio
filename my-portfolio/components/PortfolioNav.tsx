@@ -3,23 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-const links = [
-  ["Work With Me", "/#work-with-me"],
-  ["Story", "/#story"],
-  ["Experience", "/#experience"],
-  ["Skills", "/#skills"],
-  ["What I build", "/#capabilities"],
-  ["Work", "/#work"],
-  ["Writing", "/#writing"],
-  ["Projects", "/projects"],
-  ["Contact", "/contact"],
-];
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { homeCopy, homeNavigation } from "@/src/content/home-copy";
+import { motionTokens } from "@/src/content/design-system";
+import styles from "./PortfolioNav.module.css";
 
 export default function PortfolioNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -28,11 +21,9 @@ export default function PortfolioNav() {
       return;
     }
 
-    const sectionIds = links
-      .map(([, href]) => href.includes("#") ? href.split("#")[1] : undefined)
-      .filter((id): id is string => Boolean(id));
+    const sectionIds = homeNavigation.map((item) => item.sectionId);
     const initialSection = window.location.hash.slice(1);
-    setActiveSection(sectionIds.includes(initialSection) ? initialSection : sectionIds[0]);
+    setActiveSection(sectionIds.some((id) => id === initialSection) ? initialSection : sectionIds[0]);
 
     if (typeof IntersectionObserver === "undefined") return;
 
@@ -59,24 +50,33 @@ export default function PortfolioNav() {
   }, [pathname]);
 
   return (
-    <header className="portfolio-nav">
-      <div className="nav-inner">
-        <Link className="nav-brand" href="/#top" onClick={() => setMenuOpen(false)}>
+    <header
+      className={styles.header}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}
+    >
+      <div className={styles.inner}>
+        <Link className={styles.brand} href="/#top" onClick={() => setMenuOpen(false)}>
           <Image
-            className="nav-brand-mark"
+            className={styles.brandMark}
             src="/icon.png"
             alt=""
             width={38}
             height={38}
           />
-          <span className="nav-brand-copy">
-            <span>Brian Bett</span>
-            <small>Software Engineer</small>
+          <span className={styles.brandCopy}>
+            <span>{homeCopy.brandName}</span>
+            <small>{homeCopy.brandRole}</small>
           </span>
         </Link>
         <button
+          ref={menuButtonRef}
           type="button"
-          className="nav-menu-button"
+          className={styles.menuButton}
           aria-expanded={menuOpen}
           aria-controls="portfolio-navigation"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -88,27 +88,33 @@ export default function PortfolioNav() {
         <nav
           id="portfolio-navigation"
           aria-label="Primary"
-          className={`nav-links${menuOpen ? " nav-links-open" : ""}`}
+          className={`${styles.links}${menuOpen ? ` ${styles.linksOpen}` : ""}`}
         >
-          {links.map(([label, href]) => {
-            const sectionId = href.includes("#") ? href.split("#")[1] : undefined;
+          {homeNavigation.map(({ label, href, sectionId }) => {
             return (
             <Link
               key={label}
               href={href}
-              aria-current={sectionId
-                ? pathname === "/" && activeSection === sectionId ? "location" : undefined
-                : undefined}
+              aria-current={pathname === "/" && activeSection === sectionId ? "location" : undefined}
               onClick={() => {
                 if (sectionId) setActiveSection(sectionId);
                 setMenuOpen(false);
               }}
             >
               {label}
+                {pathname === "/" && activeSection === sectionId && <motion.span className={styles.activeIndicator} layoutId="active-home-section" transition={motionTokens.spring} aria-hidden="true" />}
             </Link>
             );
           })}
         </nav>
+        <button
+          type="button"
+          className={styles.commandButton}
+          aria-label="Open command palette, Command K"
+          onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+        >
+          <span>⌘K</span>
+        </button>
       </div>
     </header>
   );

@@ -1,0 +1,11 @@
+.page { display: grid; width: min(100% - 40px, 1060px); margin: clamp(48px, 7vw, 88px) auto; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: clamp(24px, 5vw, 60px); }
+.copy { grid-column: span 5; }
+.formPanel { grid-column: span 7; }
+.copy h1 { margin: 0; color: var(--foreground); font-size: clamp(40px, 5.5vw, 66px); font-weight: 720; letter-spacing: -.065em; line-height: 1; }
+.copy > p { max-width: 520px; margin: 16px 0 0; color: var(--foreground-secondary); font-size: 15px; line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.links a, .links span { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; border: 1px solid var(--color-border); border-radius: var(--radius-small); padding: 8px 11px; color: var(--foreground-secondary); font-size: 12px; text-decoration: none; }
+.links a:hover, .links a:focus-visible { border-color: var(--color-primary-glow); color: var(--foreground); }
+.links svg { width: 15px; height: 15px; }
+.formPanel { border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(18px, 4vw, 30px); }
+@media (max-width: 760px) { .copy, .formPanel { grid-column: 1 / -1; } }

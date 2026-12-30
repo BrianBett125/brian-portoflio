@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ProjectBento from '../components/ProjectBento';
 import type { Project } from '../lib/projects';
+import styles from '../components/ProjectBento.module.css';
 
 // ProjectBento tracks clicks through next-plausible's usePlausible hook.
 jest.mock('next-plausible', () => ({
@@ -20,7 +21,6 @@ const projects: Project[] = [
     impact: 'A searchable learning record.',
     architecture: ['Django application organized around topics.'],
     category: 'Learning system',
-    accent: 'from-violet-500 via-blue-500 to-cyan-400',
   },
   {
     slug: 'polling-app',
@@ -33,7 +33,6 @@ const projects: Project[] = [
     impact: 'Faster feedback loops.',
     architecture: ['Next.js application.'],
     category: 'Real-time platform',
-    accent: 'from-fuchsia-500 via-violet-500 to-blue-500',
   },
 ];
 
@@ -59,12 +58,12 @@ describe('ProjectBento', () => {
   test('promotes the first card to the feature span when featured', () => {
     const { container } = render(<ProjectBento projects={projects} featured />);
     const featureLink = container.querySelector('a[href="/projects/maarifa"]');
-    expect(featureLink?.className).toContain('lg:row-span-2');
+    expect(featureLink?.className).toContain(styles.featured);
   });
 
   test('does not add the feature span when not featured', () => {
     const { container } = render(<ProjectBento projects={projects} />);
     const firstLink = container.querySelector('a[href="/projects/maarifa"]');
-    expect(firstLink?.className).not.toContain('lg:row-span-2');
+    expect(firstLink?.className).not.toContain(styles.featured);
   });
 });

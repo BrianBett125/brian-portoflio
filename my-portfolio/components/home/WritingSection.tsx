@@ -1,0 +1,27 @@
+import Link from "next/link";
+import type { Post } from "@/lib/posts";
+import { homeCopy } from "@/src/content/home";
+import styles from "./HomeSections.module.css";
+
+export default function WritingSection({ posts }: { posts: Post[] }) {
+  return (
+    <section id="writing" className={styles.section} aria-labelledby="writing-title">
+      <header className={styles.heading}>
+        <h2 id="writing-title">{homeCopy.writingTitle}</h2>
+        <p>{homeCopy.writingDescription}</p>
+      </header>
+      <div className={styles.writingList}>
+        {posts.slice(0, 3).map((post) => (
+          <article className={styles.writingRow} key={post.slug}>
+            <time className={styles.writingDate} dateTime={post.date}>{post.date?.slice(0, 7) ?? "Writing"}</time>
+            <div>
+              <h3 className={styles.writingTitle}><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
+              <p className={styles.writingDescription}>{post.description}</p>
+            </div>
+            <Link className={styles.writingLink} href={`/blog/${post.slug}`}>Read</Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

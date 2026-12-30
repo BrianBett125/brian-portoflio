@@ -5,12 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { motionTokens } from "@/src/content/design-system";
 import {
   initialPaymentTraceState,
+  paymentTraceCopy,
   paymentTraceExplanations,
   paymentTraceNodes,
   paymentTraceReducer,
   type PaymentTraceNodeId,
   type PaymentTraceScenario,
 } from "@/src/content/payment-trace";
+import styles from "./RequestTrace.module.css";
 
 function TraceConnector({
   index,
@@ -30,17 +32,17 @@ function TraceConnector({
     const packet = vertical ? { y: 92 } : { x: 92 };
     return (
       <svg
-        className={vertical ? "trace-connector-vertical" : "trace-connector-horizontal"}
+        className={vertical ? styles.connectorVertical : styles.connectorHorizontal}
         viewBox={vertical ? "0 0 16 100" : "0 0 100 16"}
         preserveAspectRatio="none"
         focusable="false"
       >
-        <path className="trace-rail" d={d} />
+        <path className={styles.rail} d={d} />
         {reducedMotion ? (
-          <path className="trace-progress" d={d} pathLength={completed ? 1 : 0} />
+          <path className={styles.progress} d={d} pathLength={completed ? 1 : 0} />
         ) : (
           <motion.path
-            className="trace-progress"
+            className={styles.progress}
             d={d}
             initial={{ pathLength: 0 }}
             animate={{ pathLength: completed ? 1 : 0 }}
@@ -50,7 +52,7 @@ function TraceConnector({
         {active && !reducedMotion && (
           <motion.circle
             key={`${runId}-${index}-${vertical ? "v" : "h"}`}
-            className="trace-packet"
+            className={styles.packet}
             cx={vertical ? 8 : 2}
             cy={vertical ? 2 : 8}
             r="2.8"
@@ -63,7 +65,7 @@ function TraceConnector({
     );
   };
 
-  return <div className="trace-connector" aria-hidden="true">{line(false)}{line(true)}</div>;
+  return <div className={styles.connector} aria-hidden="true">{line(false)}{line(true)}</div>;
 }
 
 function stateLabel(
@@ -126,30 +128,31 @@ export default function RequestTrace() {
   };
 
   return (
-    <section className="request-trace" aria-labelledby="request-trace-title">
-      <div className="trace-heading">
+    <section className={styles.trace} aria-labelledby="request-trace-title">
+      <div className={styles.heading}>
         <div>
-          <p className="trace-label">Payment flow · Simulation</p>
-          <h2 id="request-trace-title">Follow a purchase to network access.</h2>
-          <p className="trace-intro">A generic request trace shows where confirmation, duplicate callbacks, and timeouts change the outcome.</p>
+          <p className={styles.label}>{paymentTraceCopy.label}</p>
+          <h2 id="request-trace-title">{paymentTraceCopy.title}</h2>
+          <p className={styles.intro}>{paymentTraceCopy.intro}</p>
         </div>
-        <p className="trace-disclosure">No company screenshot, client data, endpoint, or live system is shown.</p>
+        <p className={styles.disclosure}>{paymentTraceCopy.disclosure}</p>
       </div>
 
-      <div className="trace-controls" role="group" aria-label="Payment simulation scenarios">
-        <button type="button" className="trace-control trace-control-primary" onClick={() => run("payment")}>
-          Run payment
-        </button>
-        <button type="button" className="trace-control" onClick={() => run("duplicate-callback")}>
-          Duplicate callback
-        </button>
-        <button type="button" className="trace-control" onClick={() => run("payment-timeout")}>
-          Payment timeout
-        </button>
+      <div className={styles.controls} role="group" aria-label="Payment simulation scenarios">
+        {paymentTraceCopy.controls.map((control, index) => (
+          <button
+            key={control.scenario}
+            type="button"
+            className={`${styles.control}${index === 0 ? ` ${styles.controlPrimary}` : ""}`}
+            onClick={() => run(control.scenario)}
+          >
+            {control.label}
+          </button>
+        ))}
       </div>
 
-      <div ref={traceRef} className="trace-workspace">
-        <ol className="trace-path" aria-label="Subscriber to online access simulation">
+      <div ref={traceRef} className={styles.workspace}>
+        <ol className={styles.path} aria-label="Subscriber to online access simulation">
           {paymentTraceNodes.map((node, index) => {
             const currentState = stateLabel(index, state.activeIndex, state.status);
             const isCurrent = index === state.activeIndex;
@@ -157,19 +160,19 @@ export default function RequestTrace() {
             const edgeComplete = index < state.activeIndex;
             const edgeActive = index === state.activeIndex && index < paymentTraceNodes.length - 1 && state.runId > 0 && state.status === "running";
             return (
-              <li className="trace-path-item" key={node.id}>
+              <li className={styles.pathItem} key={node.id}>
                 <button
                   type="button"
-                  className="trace-node"
+                  className={styles.node}
                   data-state={isCurrent ? state.status : index < state.activeIndex ? "complete" : "waiting"}
                   aria-pressed={isSelected}
                   aria-current={isCurrent ? "step" : undefined}
                   aria-label={`${node.label}. ${currentState}. Select to read its role.`}
                   onClick={() => dispatch({ type: "select-node", node: node.id as PaymentTraceNodeId })}
                 >
-                  <span className="trace-node-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="trace-node-label">{node.label}</span>
-                  <span className="trace-node-state">{currentState}</span>
+                  <span className={styles.nodeIndex}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.nodeLabel}>{node.label}</span>
+                  <span className={styles.nodeState}>{currentState}</span>
                 </button>
                 {index < paymentTraceNodes.length - 1 && (
                   <TraceConnector
@@ -185,15 +188,15 @@ export default function RequestTrace() {
           })}
         </ol>
 
-        <div className="trace-footer">
-          <div className="trace-explanation" aria-live="polite" aria-atomic="true">
-            <span className="trace-detail-label">Selected step · {paymentTraceNodes.find((node) => node.id === state.selectedNode)?.label}</span>
+        <div className={styles.footer}>
+          <div className={styles.explanation} aria-live="polite" aria-atomic="true">
+            <span className={styles.detailLabel}>Selected step · {paymentTraceNodes.find((node) => node.id === state.selectedNode)?.label}</span>
             <p>{selectedNode.job} {selectedNode.protects}</p>
           </div>
-          <p className={`trace-outcome trace-outcome-${state.status}`} role="status">{outcomeText(state.status)}</p>
+          <p className={`${styles.outcome} ${state.status === "success" ? styles.outcomeSuccess : state.status === "duplicate" ? styles.outcomeDuplicate : state.status === "timeout" ? styles.outcomeTimeout : ""}`} role="status">{outcomeText(state.status)}</p>
         </div>
 
-        <ol className="trace-log" aria-label="Simulation event log" aria-live="polite" aria-relevant="additions text">
+        <ol className={styles.log} aria-label="Simulation event log" aria-live="polite" aria-relevant="additions text">
           {state.log.map((line, index) => <li key={`${state.runId}-${index}`}>{line}</li>)}
         </ol>
       </div>

@@ -29,16 +29,15 @@ describe("portfolio positioning eval", () => {
     ]);
   });
 
-  test("the portfolio elevates current production work with verified, client-safe detail", () => {
+  test("the portfolio presents billing work as a client-safe generic simulation", () => {
     const { container } = render(createElement(PortfolioHome));
-    const currentSystem = screen.getByRole("heading", { name: "Internet Billing System" });
+    const simulation = screen.getByRole("heading", { name: "Internet billing system" }).closest("[data-project-slug]");
 
-    expect(currentSystem.closest(".current-system-card")).toHaveTextContent(profile.experience[0].summary);
-    expect(currentSystem.closest(".current-system-card")).toHaveTextContent("FreeRADIUS");
-    expect(currentSystem.closest(".current-system-card")).toHaveTextContent("MikroTik");
-    expect(currentSystem.closest(".current-system-card")).toHaveTextContent("M-Pesa");
-    expect(currentSystem.closest(".current-system-card")).toHaveTextContent(/15\s*modules covered by UAT/);
-    expect(container.querySelector(".current-system-card")).toHaveTextContent("Private client work");
-    expect(container.querySelector(".current-system-card")).not.toHaveTextContent(/TODO|\[TODO:/i);
+    expect(simulation).toHaveTextContent("Simulation");
+    expect(simulation).toHaveTextContent("No client data");
+    expect(simulation).not.toHaveTextContent(profile.experience[0].summary);
+    expect(simulation).not.toHaveTextContent(/FreeRADIUS|MikroTik|M-Pesa|WireGuard|UAT/);
+    expect(simulation).not.toHaveTextContent(/TODO|\[TODO:/i);
+    expect(container.querySelector("#work")).toHaveTextContent("Polling App");
   });
 });

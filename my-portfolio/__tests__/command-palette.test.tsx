@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import CommandPalette from "../components/CommandPalette";
-import { ThemeProvider } from "../components/ThemeProvider";
 
 const mockPush = jest.fn();
 
@@ -26,7 +25,7 @@ describe("command palette", () => {
   beforeEach(() => mockPush.mockClear());
 
   test("opens with Ctrl+K, filters commands, and navigates by keyboard", () => {
-    render(<ThemeProvider><CommandPalette /></ThemeProvider>);
+    render(<CommandPalette />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(screen.getByRole("dialog", { name: "Portfolio commands" })).toBeInTheDocument();
 
@@ -39,21 +38,22 @@ describe("command palette", () => {
   });
 
   test("closes with Escape", () => {
-    render(<ThemeProvider><CommandPalette /></ThemeProvider>);
+    render(<CommandPalette />);
     fireEvent.keyDown(window, { key: "k", metaKey: true });
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  test("opens immediately when loaded by the global lazy trigger", () => {
+    render(<CommandPalette initialOpen />);
+    expect(screen.getByRole("dialog", { name: "Portfolio commands" })).toBeInTheDocument();
+  });
+
   test("searches project and article content", () => {
-    render(
-      <ThemeProvider>
-        <CommandPalette searchEntries={[
-          { label: "Maarifa", href: "/projects/maarifa", keywords: "Django study notes", type: "Project" },
-          { label: "Hello World", href: "/blog/hello-world", keywords: "engineering introduction", type: "Article" },
-        ]} />
-      </ThemeProvider>
-    );
+    render(<CommandPalette searchEntries={[
+      { label: "Maarifa", href: "/projects/maarifa", keywords: "Django study notes", type: "Project" },
+      { label: "Hello World", href: "/blog/hello-world", keywords: "engineering introduction", type: "Article" },
+    ]} />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     fireEvent.change(screen.getByRole("textbox", { name: "Search pages and actions" }), { target: { value: "Django" } });
 

@@ -2,7 +2,7 @@ import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ProjectPage from '../app/projects/[slug]/page';
 
-// The detail page's "View Code" button is the actual clickable link a visitor
+// The detail page's source link is the actual clickable link a visitor
 // uses to reach the repository. This proves the real project data flows all the
 // way to the rendered href (single source of truth), not just that a URL string
 // exists in lib/projects.ts.
@@ -19,12 +19,12 @@ describe('project detail GitHub link', () => {
   afterEach(cleanup);
 
   test.each(RENDERED_REPO_LINKS)(
-    'renders a View Code link to $githubLink for the $slug detail page',
+    'renders a source link to $githubLink for the $slug detail page',
     async ({ slug, githubLink }) => {
       const ui = await ProjectPage({ params: Promise.resolve({ slug }) });
       render(ui);
 
-      const link = screen.getByRole('link', { name: /view code/i });
+      const link = screen.getByRole('link', { name: /source code/i });
       expect(link).toHaveAttribute('href', githubLink);
 
       // GitHub is an external destination: follow the existing new-tab convention.

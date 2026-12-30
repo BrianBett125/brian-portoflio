@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormData, type ContactFormInput } from "@/lib/contact-validation";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
+import styles from "./ContactForm.module.css";
 
 type ContactFormInputs = ContactFormData;
 
@@ -79,9 +80,9 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-semibold text-foreground">
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
+      <div className={styles.field}>
+        <label htmlFor="email">
           Email
         </label>
         <input
@@ -91,21 +92,21 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          className="w-full rounded-2xl border border-ui-border/10 bg-ui-surface/[0.06] px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground-secondary/60 focus:border-accent-secondary focus:ring-4 focus:ring-accent-secondary/20"
+          className={styles.input}
           placeholder="you@example.com"
         />
         {errors.email && (
-          <p id="email-error" className="text-xs text-status-error">
+          <p id="email-error" className={styles.error}>
             {errors.email.message}
           </p>
         )}
       </div>
-      <div className="hidden" aria-hidden="true">
+      <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>
         <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
-      <div className="space-y-2">
-        <label htmlFor="message" className="text-sm font-semibold text-foreground">
+      <div className={styles.field}>
+        <label htmlFor="message">
           Notes
         </label>
         <textarea
@@ -114,7 +115,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
-          className="w-full resize-none rounded-2xl border border-ui-border/10 bg-ui-surface/[0.06] px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground-secondary/60 focus:border-accent-secondary focus:ring-4 focus:ring-accent-secondary/20"
+          className={`${styles.input} ${styles.textarea}`}
           placeholder="Tell me what you want to build, improve, or automate."
         />
         {errors.message && (
@@ -123,23 +124,23 @@ export default function ContactForm() {
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className={styles.actions}>
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-primary/20 transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className={styles.submit}
         >
           <PaperAirplaneIcon className="h-4 w-4" aria-hidden="true" />
           {status === "loading" ? "Sending..." : "Send"}
         </button>
         {status === "success" && (
-          <p className="text-xs text-foreground-secondary">
+          <p className={styles.status}>
             {deliveryMode === "direct"
               ? "Message sent to brianbett756@gmail.com."
               : "Email draft prepared for brianbett756@gmail.com."}
           </p>
         )}
-        {status === "error" && <p className="text-xs text-status-error">{error}</p>}
+        {status === "error" && <p className={styles.error}>{error}</p>}
       </div>
     </form>
   );

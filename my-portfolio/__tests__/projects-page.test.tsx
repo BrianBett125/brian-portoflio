@@ -99,14 +99,17 @@ describe('ProjectsPage', () => {
     });
   });
 
-  test('filters the Java project and exposes its GitHub indicator', async () => {
+  test('filters the Java project and keeps its case study available', async () => {
     render(<ProjectFilters projects={mockProjects} />);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Java' }));
 
     expect(screen.getByText('Java From Scratch')).toBeInTheDocument();
     expect(screen.getAllByText('Java')).toHaveLength(2);
-    expect(screen.getByText('Code')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Java From Scratch case study/i })).toHaveAttribute(
+      'href',
+      '/projects/java-from-scratch',
+    );
     expect(screen.queryByText('Maarifa')).not.toBeInTheDocument();
   });
 });

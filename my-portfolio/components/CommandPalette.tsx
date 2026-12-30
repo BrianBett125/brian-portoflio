@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTheme } from "@/components/ThemeProvider";
 import type { SearchEntry } from "@/components/Providers";
+import styles from "./CommandPalette.module.css";
 
 const navigation = [
   { label: "Home", href: "/", keywords: "start" },
@@ -14,10 +14,9 @@ const navigation = [
   { label: "Contact", href: "/contact", keywords: "hire email" },
 ];
 
-export default function CommandPalette({ searchEntries = [] }: { searchEntries?: SearchEntry[] }) {
+export default function CommandPalette({ searchEntries = [], initialOpen = false }: { searchEntries?: SearchEntry[]; initialOpen?: boolean }) {
   const router = useRouter();
-  const { toggleTheme } = useTheme();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -31,10 +30,9 @@ export default function CommandPalette({ searchEntries = [] }: { searchEntries?:
       .map((item) => ({ ...item, action: () => router.push(item.href) }));
     return [
       ...navigation.filter((item) => `${item.label} ${item.keywords}`.toLowerCase().includes(search)).map((item) => ({ ...item, action: () => router.push(item.href) })),
-      ...( "theme toggle light dark".includes(search) ? [{ label: "Toggle theme", href: "#theme", keywords: "theme toggle light dark", action: toggleTheme }] : []),
       ...content,
     ];
-  }, [query, router, searchEntries, toggleTheme]);
+  }, [query, router, searchEntries]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -83,8 +81,8 @@ export default function CommandPalette({ searchEntries = [] }: { searchEntries?:
   }
 
   return open ? (
-    <div className="command-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
-      <section ref={dialogRef} className="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title" onKeyDown={(event) => {
+    <div className={styles.backdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+      <section ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="command-title" onKeyDown={(event) => {
         if (event.key === "ArrowDown") { event.preventDefault(); setSelected((index) => (index + 1) % Math.max(commands.length, 1)); }
         if (event.key === "ArrowUp") { event.preventDefault(); setSelected((index) => (index - 1 + commands.length) % Math.max(commands.length, 1)); }
         if (event.key === "Enter") { event.preventDefault(); runSelected(); }
@@ -100,7 +98,7 @@ export default function CommandPalette({ searchEntries = [] }: { searchEntries?:
         <h2 id="command-title" className="sr-only">Portfolio commands</h2>
         <div className="flex items-center border-b border-foreground/10 pr-2">
           <label className="sr-only" htmlFor="command-search">Search pages and actions</label>
-          <input ref={inputRef} id="command-search" value={query} onChange={(event) => { setQuery(event.target.value); setSelected(0); }} placeholder="Search pages and actions…" className="command-input" autoComplete="off" aria-activedescendant={commands[selected] ? `command-option-${selected}` : undefined} />
+          <input ref={inputRef} id="command-search" value={query} onChange={(event) => { setQuery(event.target.value); setSelected(0); }} placeholder="Search pages and actions…" className={styles.input} autoComplete="off" aria-activedescendant={commands[selected] ? `command-option-${selected}` : undefined} />
           <button type="button" onClick={close} className="min-h-11 rounded-lg px-3 text-sm text-foreground-secondary hover:bg-foreground/5" aria-label="Close command palette">Close</button>
         </div>
         <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground-secondary">Navigate, projects, and articles</p>

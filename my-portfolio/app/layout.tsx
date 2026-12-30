@@ -8,10 +8,6 @@ import PortfolioFooter from "@/components/PortfolioFooter";
 import { Toaster } from "@/components/ui/toaster";
 import { Providers } from "@/components/Providers";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
-import CursorGlow from "@/components/CursorGlow";
-import ScrollProgress from "@/components/ScrollProgress";
-import BackToTop from "@/components/BackToTop";
-import MotionEffects from "@/components/MotionEffects";
 import { getAllPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 
@@ -134,11 +130,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark');d.dataset.theme='dark';d.style.colorScheme='dark';try{localStorage.setItem('theme','dark')}catch(e){}})();`}
-        </Script>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
@@ -148,15 +141,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Providers searchEntries={searchEntries}>
-          <ScrollProgress />
-          <CursorGlow />
-          <MotionEffects />
           <PortfolioNav />
-          <main id="main-content" tabIndex={-1} className="flex flex-col items-center py-8 sm:py-12 lg:py-16">
+          <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-col items-center">
             {children}
           </main>
           <PortfolioFooter />
-          <BackToTop />
           <Toaster />
         </Providers>
       </body>

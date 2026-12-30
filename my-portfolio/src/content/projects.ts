@@ -4,9 +4,7 @@ export type Project = {
   visibility?: "public" | "simulation";
   homeOrder?: number;
   homeYear?: string;
-  homePreview?: "polling" | "learning" | "inventory";
   description: string;
-  editorialTakeaway?: string;
   problem: string;
   myRole?: string;
   keyDecisions?: string[];
@@ -20,7 +18,6 @@ export type Project = {
   impact: string;
   architecture: string[];
   category: string;
-  accent: string;
   githubLink?: string;
   liveDemoLink?: string;
 };
@@ -29,11 +26,9 @@ export const projects: Project[] = [
   {
     slug: "maarifa",
     title: "Maarifa",
-    homeOrder: 4,
+    homeOrder: 2,
     homeYear: "2025 – present",
     description: "An AI-powered learning platform with structured journals, personalized paths, rich-text notes, full-text search, progress analytics, and spaced repetition.",
-    editorialTakeaway:
-      "The architecture treats recall as a product feature, not a side effect.",
     problem: "Learners need a structured place for notes, personalized paths, search, progress review, and repeated practice.",
     keyDecisions: ["Use a REST API with OAuth and multi-factor sign-in.", "Keep a 95% test-coverage floor in CI."],
     engineeringDecision: "Use a REST API with OAuth and multi-factor sign-in.",
@@ -68,19 +63,15 @@ export const projects: Project[] = [
       "Docker and GitHub Actions CI with a 95% test-coverage floor.",
     ],
     category: "Learning system",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/Maarifa",
     liveDemoLink: "https://maarifa-virid.vercel.app",
   },
   {
     slug: "skillup",
     title: "SkillUp",
-    homeOrder: 2,
+    homeOrder: 3,
     homeYear: "2024",
-    homePreview: "learning",
     description: "An ALX team capstone course marketplace where learners browse, enroll, complete assignments, and track their progress.",
-    editorialTakeaway:
-      "Progress only compounds when the learning model is durable enough to guide the next step.",
     problem: "Learners need a course marketplace that connects discovery, enrollment, assignments, and progress tracking.",
     keyDecisions: ["Keep discovery, enrollment, assignments, and progress in one course marketplace."],
     engineeringDecision: "Keep discovery, enrollment, assignments, and progress in one course marketplace.",
@@ -110,19 +101,15 @@ export const projects: Project[] = [
       "Course browsing, enrollment, assignments, and progress tracking.",
     ],
     category: "Developer platform",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/skillup",
     liveDemoLink: "https://skillup-zeta.vercel.app",
   },
   {
     slug: "nail-it",
     title: "Nail It",
-    homeOrder: 3,
+    homeOrder: 4,
     homeYear: "2024",
-    homePreview: "inventory",
     description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, and CSV reports.",
-    editorialTakeaway:
-      "Operational software has to stay legible in the middle of a noisy workflow.",
     problem: "Construction teams need to record material quantities, units, and dates by site and spot low stock.",
     keyDecisions: ["Record materials by site, quantity, unit, and date, then surface low-stock alerts."],
     engineeringDecision: "Record materials by site, quantity, unit, and date, then surface low-stock alerts.",
@@ -155,7 +142,6 @@ export const projects: Project[] = [
       "Role-based access, low-stock alerts, and CSV reports.",
     ],
     category: "Operations tool",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/Nail_It",
     liveDemoLink: "https://nail-it-iota.vercel.app",
   },
@@ -164,10 +150,7 @@ export const projects: Project[] = [
     title: "Polling App",
     homeOrder: 1,
     homeYear: "2025",
-    homePreview: "polling",
     description: "Create polls and share them by link or QR code. HMAC-signed voter cookies and Row Level Security protect voting, with tests against real Postgres.",
-    editorialTakeaway:
-      "Real-time feedback only matters when the state model stays clean under pressure.",
     problem: "Collecting feedback is often slower than the moment when the feedback is most useful.",
     keyDecisions: ["Use HMAC-signed voter cookies and Supabase Row Level Security to protect votes."],
     engineeringDecision: "Use HMAC-signed voter cookies and Supabase Row Level Security to protect votes.",
@@ -197,7 +180,6 @@ export const projects: Project[] = [
       "Tests run against a real Postgres database.",
     ],
     category: "Real-time platform",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/Polling-App",
     liveDemoLink: "https://polling-app-green.vercel.app",
   },
@@ -215,19 +197,18 @@ export const projects: Project[] = [
     impact: "The team project provides a working shell for command execution and built-in operations.",
     architecture: ["C command-line shell.", "Command execution support.", "Built-in command support."],
     category: "Systems programming",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/simple_shell",
   },
   {
     slug: "developer-portfolio",
     title: "Developer Portfolio",
     homeOrder: 5,
-    description: "Personal site with project case studies, an MDX blog, analytics, theme switching, and a contact form",
+    description: "Personal site with project case studies, an MDX blog, analytics, and a contact form",
     problem: "Project work, technical writing, and contact details need a shared home on the web.",
     myRole: "Personal portfolio project.",
     keyDecisions: [
       "Include project case studies and an MDX blog.",
-      "Add analytics, theme switching, and a contact form.",
+      "Add analytics and a contact form.",
     ],
     techStack: ["Next.js 15", "React 19", "TypeScript"],
     whyThisStack: [
@@ -235,21 +216,20 @@ export const projects: Project[] = [
       { tech: "React 19", reason: "React 19 provides the portfolio interface." },
       { tech: "TypeScript", reason: "TypeScript is used for the portfolio application." },
     ],
-    solution: "Built a personal site with project case studies, MDX writing, analytics, theme switching, and a contact form.",
+    solution: "Built a personal site with project case studies, MDX writing, analytics, and a contact form.",
     impact: "The portfolio brings project work, writing, analytics, and contact into one site.",
     architecture: [
       "Next.js 15 and React 19 site written in TypeScript.",
       "Project case studies and MDX blog content.",
-      "Analytics, theme switching, and contact form.",
+      "Analytics and contact form.",
     ],
     category: "Portfolio",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
     githubLink: "https://github.com/BrianBett125/brian-portoflio",
     liveDemoLink: "https://brian-portoflio.vercel.app",
   },
   {
     slug: "internet-billing-simulation",
-    title: "Internet billing",
+    title: "Internet billing system",
     visibility: "simulation",
     homeOrder: 0,
     description: "Simulation of a generic hotspot purchase and access flow.",
@@ -262,7 +242,6 @@ export const projects: Project[] = [
     impact: "The simulation demonstrates successful, duplicate-callback, and timeout outcomes.",
     architecture: ["Simulation: Subscriber → M-Pesa STK push → Payment callback → Billing service → FreeRADIUS → MikroTik → Online."],
     category: "Simulation",
-    accent: "from-accent-primary via-accent-secondary to-accent-tertiary",
   },
 ];
 

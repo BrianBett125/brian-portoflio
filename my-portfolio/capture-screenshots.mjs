@@ -24,13 +24,45 @@ if (!browser) {
 }
 
 const baseUrl = process.env.PORTFOLIO_SCREENSHOT_URL ?? "http://localhost:3000";
-const outputDirectory = resolve(process.env.PORTFOLIO_SCREENSHOT_DIR ?? "public/screenshots");
+const outputDirectory = resolve(process.env.PORTFOLIO_SCREENSHOT_DIR ?? "/tmp/portfolio-shots");
 mkdirSync(outputDirectory, { recursive: true });
 
 const captures = [
-  { name: "portfolio-desktop.png", width: 1440, height: 1100 },
-  { name: "portfolio-mobile.png", width: 390, height: 950 },
+  { name: "portfolio-desktop.png", width: 1440, height: 1100, url: baseUrl },
+  { name: "portfolio-mobile.png", width: 390, height: 950, url: baseUrl },
 ];
+
+async function getSelectedProjectLiveApps() {
+  try {
+    const response = await fetch(baseUrl);
+    if (!response.ok) throw new Error(`Home page returned ${response.status}`);
+    const home = await response.text();
+    const slugs = [...new Set([...home.matchAll(/data-project-slug="([a-z0-9-]+)"/g)].map((match) => match[1]))];
+    const liveApps = [];
+
+    for (const slug of slugs) {
+      const projectResponse = await fetch(new URL(`/projects/${slug}`, baseUrl));
+      if (!projectResponse.ok) {
+        console.warn(`Skipped ${slug}: case study returned ${projectResponse.status}`);
+        continue;
+      }
+      const page = await projectResponse.text();
+      const liveAnchor = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
+        .find(([, , label]) => label.replace(/<[^>]+>/g, " ").includes("Live app"));
+      const liveLink = liveAnchor?.[1];
+      if (liveLink) liveApps.push({ slug, url: liveLink });
+    }
+
+    return liveApps;
+  } catch (error) {
+    console.warn(`Skipped project captures: ${error instanceof Error ? error.message : String(error)}`);
+    return [];
+  }
+}
+
+for (const project of await getSelectedProjectLiveApps()) {
+  captures.push({ name: `project-${project.slug}.png`, width: 1280, height: 900, url: project.url });
+}
 
 for (const capture of captures) {
   const screenshotPath = resolve(outputDirectory, capture.name);
@@ -48,7 +80,7 @@ for (const capture of captures) {
         `--window-size=${capture.width},${capture.height}`,
         "--virtual-time-budget=5000",
         `--screenshot=${screenshotPath}`,
-        baseUrl,
+        capture.url,
       ],
       { stdio: "ignore" },
     );
@@ -59,7 +91,8 @@ for (const capture of captures) {
         console.log(`Captured ${screenshotPath}`);
         resolveCapture();
       } else {
-        rejectCapture(new Error(`Chrome exited with status ${code} while capturing ${capture.name}`));
+        console.warn(`Capture failed for ${capture.name}: Chrome exited with status ${code}`);
+        resolveCapture();
       }
     });
   });

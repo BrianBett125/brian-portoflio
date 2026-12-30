@@ -5,9 +5,9 @@ describe("shared portfolio content", () => {
   test("keeps the homepage project order in the shared project records", () => {
     expect(getFeaturedProjects().map((project) => project.title)).toEqual([
       "Polling App",
+      "Maarifa",
       "SkillUp",
       "Nail It",
-      "Maarifa",
       "Developer Portfolio",
       "Simple Shell",
     ]);

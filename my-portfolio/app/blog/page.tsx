@@ -1,6 +1,7 @@
 import { getAllPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
 import { getCanonicalUrl } from "@/lib/site-url";
+import styles from "./BlogIndex.module.css";
 
 export const metadata = {
   title: "Blog",
@@ -23,23 +24,13 @@ export default async function BlogIndexPage() {
   const posts = await getAllPosts();
 
   return (
-    <section className="relative w-full overflow-hidden px-4 py-12 sm:px-6 lg:py-20">
-      <div className="absolute left-1/2 top-0 -z-10 h-96 w-96 -translate-x-1/2 rounded-full bg-accent-secondary/20 blur-3xl" />
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-secondary">
-            Field notes
-          </p>
-          <h1 className="mt-4 text-3xl font-black tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Essays on AI, systems, and the future of useful work.
-          </h1>
-          <p className="mt-5 text-base leading-8 text-foreground-secondary sm:text-lg">
-            Sharp technical writing on engineering judgment, backend systems,
-            automation, and how AI changes the economics of skill.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <section className={styles.page}>
+      <div className={styles.inner}>
+        <header className={styles.heading}>
+          <h1>Writing</h1>
+          <p>Notes on engineering judgment, backend systems, automation, and the changing economics of skill.</p>
+        </header>
+        <div className={styles.grid}>
           {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}

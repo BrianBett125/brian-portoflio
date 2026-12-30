@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { getAllPosts } from "@/lib/posts";
 import { profile } from "@/src/content/profile";
-import { getFeaturedProjects } from "@/src/content/projects";
 import PortfolioHome from "@/components/PortfolioHome";
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -28,5 +27,5 @@ export default async function Home() {
   const allPosts = await getAllPosts();
   const posts = allPosts.filter((post) => post.slug !== "hello-world").slice(0, 3);
 
-  return <PortfolioHome posts={posts} projects={getFeaturedProjects()} />;
+  return <PortfolioHome posts={posts} />;
 }

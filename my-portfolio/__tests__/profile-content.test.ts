@@ -118,7 +118,7 @@ describe("recruiter profile content", () => {
     const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
 
     expect(simulation).toMatchObject({
-      title: "Internet billing",
+      title: "Internet billing system",
       visibility: "simulation",
       category: "Simulation",
     });
