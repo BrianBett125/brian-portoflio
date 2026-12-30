@@ -99,10 +99,10 @@ describe("resume portfolio home", () => {
 
     [
       "HMAC-signed voter cookies",
-      "95% test-coverage floor in CI",
       "CSV reports",
       "ALX team capstone",
     ].forEach((detail) => expect(container).toHaveTextContent(detail));
+    expect(container).toHaveTextContent("95% test-coverage floor across the learning platform");
     expect(container).not.toHaveTextContent("Offline ready");
   });
 

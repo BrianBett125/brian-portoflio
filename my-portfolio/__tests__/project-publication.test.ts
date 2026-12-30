@@ -1,4 +1,4 @@
-import { getProjects, getProjectBySlug, isPublishedProject } from "../lib/projects";
+import { getProjects, getProjectBySlug, isPublishedProject, projects } from "../lib/projects";
 
 describe("public project publication", () => {
   test("only exposes case studies with verified public details", async () => {
@@ -17,9 +17,12 @@ describe("public project publication", () => {
     expect(published.flatMap((project) => [project.problem, project.solution, project.impact, ...project.techStack])).not.toContainEqual(expect.stringContaining("[TODO:"));
   });
 
-  test("retains unverified records in the source without publishing them", () => {
+  test("keeps the billing simulation out of public project routes", () => {
     expect(isPublishedProject(getProjectBySlug("simple-shell")!)).toBe(true);
     expect(isPublishedProject(getProjectBySlug("developer-portfolio")!)).toBe(true);
-    expect(isPublishedProject(getProjectBySlug("internet-billing-system")!)).toBe(false);
+    const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
+    expect(simulation).toBeDefined();
+    expect(isPublishedProject(simulation!)).toBe(false);
+    expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
   });
 });

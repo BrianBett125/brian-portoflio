@@ -9,102 +9,9 @@ import {
   PhoneIcon,
 } from "@heroicons/react/24/outline";
 import { profile } from "@/src/content/profile";
+import { capabilities, languages, skillGroups } from "@/src/content/portfolio";
+import { getFeaturedProjects, type Project } from "@/src/content/projects";
 import type { Post } from "@/lib/posts";
-
-const skillGroups = [
-  { title: "Languages", tools: ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL"] },
-  { title: "Backend", tools: ["Django", "Spring Boot", "Flask", "REST APIs", "Authentication", "M-Pesa", "RADIUS"] },
-  { title: "Frontend", tools: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
-  { title: "Databases", tools: ["PostgreSQL", "MySQL", "SQLite", "Supabase"] },
-  { title: "Cloud & DevOps", tools: ["Docker", "CI/CD", "AWS", "Linux", "Shell", "Vercel", "WireGuard"] },
-  { title: "Tools & practices", tools: ["Git", "GitHub", "Postman", "Agile/Kanban", "SDLC", "UAT", "Documentation", "AI-assisted development"] },
-];
-
-const capabilities = [
-  {
-    number: "01",
-    title: "Backend platforms",
-    description: "Design and build APIs, services, data models, and authentication for dependable web and mobile products.",
-    tags: ["Java", "Spring Boot", "Python", "Django"],
-  },
-  {
-    number: "02",
-    title: "Billing & integrations",
-    description: "Connect billing workflows to payments, network authentication, devices, and the operational data teams rely on.",
-    tags: ["M-Pesa", "FreeRADIUS", "MikroTik", "WireGuard"],
-  },
-  {
-    number: "03",
-    title: "Business applications",
-    description: "Improve HR, payroll, employee lifecycle, attendance, recruitment, and other business-critical workflows.",
-    tags: ["HR", "Payroll", "PostgreSQL", "MySQL"],
-  },
-  {
-    number: "04",
-    title: "Quality & delivery",
-    description: "Make software easier to ship and support through UAT, testing, CI/CD, technical documentation, and handover.",
-    tags: ["UAT", "Docker", "CI/CD", "API docs"],
-  },
-];
-
-const projects = [
-  {
-    title: "Polling App",
-    date: "2025",
-    description: "Create polls and share them by link or QR code. HMAC-signed voter cookies and Row Level Security protect voting, with tests against real Postgres.",
-    outcome: "Signed voting and database policies protect the poll workflow.",
-    preview: "polling",
-    stack: ["Next.js 15", "React 19", "TypeScript", "Supabase"],
-    href: "https://github.com/BrianBett125/Polling-App",
-    liveHref: "https://polling-app-green.vercel.app",
-  },
-  {
-    title: "SkillUp",
-    date: "2024",
-    description: "An ALX team capstone course marketplace where learners browse, enroll, complete assignments, and track their progress.",
-    outcome: "Course discovery, assignments, and progress tracking in one place.",
-    preview: "learning",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
-    href: "https://github.com/BrianBett125/skillup",
-    liveHref: "https://skillup-zeta.vercel.app",
-  },
-  {
-    title: "Nail It",
-    date: "2024",
-    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, and CSV reports.",
-    outcome: "Site stock records with role-based access and low-stock alerts.",
-    preview: "inventory",
-    stack: ["JavaScript", "HTML", "CSS", "Firebase"],
-    href: "https://github.com/BrianBett125/Nail_It",
-    liveHref: "https://nail-it-iota.vercel.app",
-  },
-  {
-    title: "Maarifa",
-    date: "2025 – present",
-    description: "An AI-powered learning platform with structured journals, personalized paths, rich-text notes, full-text search, progress analytics, and spaced repetition.",
-    outcome: "REST API, OAuth and MFA, plus a 95% test-coverage floor in CI.",
-    stack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
-    href: "https://github.com/BrianBett125/Maarifa",
-    liveHref: "https://maarifa-virid.vercel.app",
-  },
-  {
-    title: "Developer Portfolio",
-    date: "",
-    description: "A personal site with project case studies, an MDX blog, analytics, theme switching, and a contact form.",
-    outcome: "Portfolio, writing, analytics, and contact in one site.",
-    stack: ["Next.js 15", "React 19", "TypeScript"],
-    href: "https://github.com/BrianBett125/brian-portoflio",
-    liveHref: "https://brian-portoflio.vercel.app",
-  },
-  {
-    title: "Simple Shell",
-    date: "",
-    description: "An ALX team project: a UNIX command-line shell written in C, supporting command execution and built-in commands.",
-    outcome: "A C shell built from scratch with command execution and built-ins.",
-    stack: ["C"],
-    href: "https://github.com/BrianBett125/simple_shell",
-  },
-];
 
 type ProjectPreviewKind = "polling" | "learning" | "inventory";
 
@@ -168,7 +75,7 @@ function SectionLabel({ number, children }: { number: string; children: string }
   return <p className="section-kicker"><span>{number}</span>{children}</p>;
 }
 
-export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
+export default function PortfolioHome({ posts = [], projects = getFeaturedProjects() }: { posts?: Post[]; projects?: Project[] }) {
   return (
     <div className="portfolio-page w-full overflow-hidden">
       <section id="top" className="hero-section w-full px-5 sm:px-8">
@@ -459,27 +366,27 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         </article>
         <div className="project-feature-grid">
           {projects.slice(0, 3).map((project, index) => (
-            <article className={`project-card project-card-featured project-card-${index + 1}`} key={project.title}>
+            <article className={`project-card project-card-featured project-card-${index + 1}`} key={project.slug}>
               <div className="project-card-top">
                 <span className="project-index">0{index + 1}</span>
-                {project.date && <span className="project-date">{project.date}</span>}
+                {project.homeYear && <span className="project-date">{project.homeYear}</span>}
               </div>
-              <ProjectPreview kind={project.preview as ProjectPreviewKind} />
+              {project.homePreview && <ProjectPreview kind={project.homePreview} />}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="tag-list">
-                {project.stack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+                {project.techStack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
               </div>
-              <p className="project-outcome"><span>BUILT TO</span>{project.outcome}</p>
+              <p className="project-outcome"><span>BUILT TO</span>{project.impact}</p>
               <div className="project-links">
-                {project.liveHref && (
-                  <a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">
+                {project.liveDemoLink && (
+                  <a className="text-link" href={project.liveDemoLink} target="_blank" rel="noopener noreferrer">
                     Visit live app <ArrowUpRightIcon aria-hidden="true" />
                   </a>
                 )}
-                <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                {project.githubLink && <a className="text-link" href={project.githubLink} target="_blank" rel="noopener noreferrer">
                   View source on GitHub <ArrowUpRightIcon aria-hidden="true" />
-                </a>
+                </a>}
               </div>
             </article>
           ))}
@@ -491,26 +398,26 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
           </div>
           <div className="more-work-grid">
             {projects.slice(3).map((project, index) => (
-              <article className="project-card project-card-more" key={project.title}>
+              <article className="project-card project-card-more" key={project.slug}>
                 <div className="project-card-top">
                   <span className="project-index">0{index + 4}</span>
-                  <span className="project-date">{project.date}</span>
+                  {project.homeYear && <span className="project-date">{project.homeYear}</span>}
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <p className="project-outcome"><span>BUILT TO</span>{project.outcome}</p>
+                <p className="project-outcome"><span>BUILT TO</span>{project.impact}</p>
                 <div className="tag-list">
-                  {project.stack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+                  {project.techStack.map((tool) => <span className="tag" key={tool}>{tool}</span>)}
                 </div>
                 <div className="project-links">
-                  {project.liveHref && (
-                    <a className="text-link" href={project.liveHref} target="_blank" rel="noopener noreferrer">
+                  {project.liveDemoLink && (
+                    <a className="text-link" href={project.liveDemoLink} target="_blank" rel="noopener noreferrer">
                       Visit live app <ArrowUpRightIcon aria-hidden="true" />
                     </a>
                   )}
-                  <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.githubLink && <a className="text-link" href={project.githubLink} target="_blank" rel="noopener noreferrer">
                     View source on GitHub <ArrowUpRightIcon aria-hidden="true" />
-                  </a>
+                  </a>}
                 </div>
               </article>
             ))}
@@ -538,7 +445,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
             ))}
             <div className="language-note">
               <span>Languages</span>
-              <p>English · Fluent <i /> Swahili · Fluent</p>
+            <p>{languages.map((language, index) => <span key={language}>{index > 0 && <i />}{language}</span>)}</p>
             </div>
           </div>
           <div className="certification-panel">

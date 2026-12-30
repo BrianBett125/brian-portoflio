@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
-import { Montserrat } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import PortfolioNav from "@/components/PortfolioNav";
 import PortfolioFooter from "@/components/PortfolioFooter";
@@ -14,14 +14,6 @@ import BackToTop from "@/components/BackToTop";
 import MotionEffects from "@/components/MotionEffects";
 import { getAllPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
-
-// Display font for the connected-platforms heading: matches the reference site's Montserrat 900.
-const displayFont = Montserrat({
-  subsets: ["latin"],
-  weight: ["900"],
-  display: "swap",
-  variable: "--font-display",
-});
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -142,8 +134,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`dark ${displayFont.variable}`} suppressHydrationWarning>
-      <body className={`${GeistSans.className} antialiased`}>
+    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark');d.dataset.theme='dark';d.style.colorScheme='dark';try{localStorage.setItem('theme','dark')}catch(e){}})();`}
         </Script>

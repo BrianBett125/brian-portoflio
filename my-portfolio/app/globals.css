@@ -46,6 +46,36 @@ html.dark {
   
   --bg-grid-color: rgba(126, 169, 224, 0.025);
   color-scheme: dark;
+
+  /* Shared visual tokens for the portfolio rebuild. */
+  --surface-1: #091727;
+  --surface-2: #0c1b2d;
+  --surface-3: rgba(255, 255, 255, 0.04);
+  --border-subtle: rgba(126, 169, 224, 0.18);
+  --border-strong: rgba(126, 169, 224, 0.4);
+  --radius-small: 8px;
+  --radius-large: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --layout-columns: 12;
+  --layout-max: 72rem;
+  --layout-gutter: clamp(16px, 4vw, 48px);
+  --type-display: clamp(44px, 6.2vw, 96px);
+  --type-heading-xl: clamp(32px, 4.2vw, 64px);
+  --type-heading: clamp(24px, 2.8vw, 40px);
+  --type-body: clamp(16px, 1.1vw, 18px);
+  --type-caption: 12px;
+  --motion-fast: 120ms;
+  --motion-standard: 200ms;
+  --motion-slow: 400ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.light {
@@ -252,8 +282,8 @@ body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: page-fade-out 180ms ease both; }
-  ::view-transition-new(root) { animation: page-fade-in 280ms cubic-bezier(0.2, 0.72, 0.22, 1) both; }
+  ::view-transition-old(root) { animation: page-fade-out var(--motion-fast) var(--motion-ease-out) both; }
+  ::view-transition-new(root) { animation: page-fade-in var(--motion-standard) var(--motion-ease-out) both; }
   @keyframes page-fade-out { to { opacity: 0.82; transform: translate3d(0, -4px, 0); } }
   @keyframes page-fade-in { from { opacity: 0.82; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 }
@@ -1151,7 +1181,6 @@ body::before {
 .platforms-title {
   margin: 1rem 0 0;
   color: #e7f0fa;
-  font-family: var(--font-display), "Montserrat", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -2644,13 +2673,8 @@ body::before {
 }
 
 /* One site-wide motion language: soft reveal, shallow depth, and blue ambient light. */
-:root {
-  --motion-ease: cubic-bezier(0.2, 0.72, 0.22, 1);
-  --motion-duration: 420ms;
-}
-
 body.motion-enhanced [data-motion-state] {
-  transition: opacity 560ms var(--motion-ease), transform 560ms var(--motion-ease);
+  transition: opacity var(--motion-slow) var(--motion-ease-out), transform var(--motion-slow) var(--motion-ease-out);
 }
 
 body.motion-enhanced [data-motion-state="waiting"] {
@@ -2672,10 +2696,10 @@ body.motion-enhanced [data-motion-surface] {
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition:
-    transform var(--motion-duration) var(--motion-ease),
-    box-shadow var(--motion-duration) var(--motion-ease),
-    border-color 280ms ease,
-    background-color 280ms ease;
+    transform var(--motion-slow) var(--motion-ease-out),
+    box-shadow var(--motion-slow) var(--motion-ease-out),
+    border-color var(--motion-standard) var(--motion-ease-out),
+    background-color var(--motion-standard) var(--motion-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2707,7 +2731,7 @@ body.motion-enhanced [data-motion-surface]::after {
   content: "";
   opacity: 0;
   pointer-events: none;
-  transition: opacity 300ms ease;
+  transition: opacity var(--motion-standard) var(--motion-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2722,7 +2746,7 @@ body.motion-enhanced [data-motion-surface]::after {
 }
 
 .portfolio-nav {
-  animation: motion-nav-enter 620ms var(--motion-ease) both;
+  animation: motion-nav-enter var(--motion-slow) var(--motion-ease-out) both;
 }
 
 .nav-links a,
@@ -2734,8 +2758,8 @@ a[class*="rounded-full"] {
     color 220ms ease,
     background-color 220ms ease,
     border-color 220ms ease,
-    box-shadow 260ms var(--motion-ease),
-    transform 260ms var(--motion-ease);
+    box-shadow var(--motion-standard) var(--motion-ease-out),
+    transform var(--motion-standard) var(--motion-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

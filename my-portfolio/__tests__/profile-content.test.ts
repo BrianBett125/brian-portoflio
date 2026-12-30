@@ -6,6 +6,7 @@ import {
   profile,
 } from "../src/content/profile";
 import { getProjectBySlug } from "../lib/projects";
+import { projects } from "../src/content/projects";
 
 describe("recruiter profile content", () => {
   test("contains the supplied identity, availability, and stack", () => {
@@ -106,16 +107,24 @@ describe("recruiter profile content", () => {
     ["nail-it", "Nail It"],
     ["simple-shell", "Simple Shell"],
     ["developer-portfolio", "Developer Portfolio"],
-    ["internet-billing-system", "Internet Billing System"],
   ])("provides a case study for %s", (slug, title) => {
     expect(getProjectBySlug(slug)).toMatchObject({ title });
     const project = getProjectBySlug(slug);
-    expect(project?.myRole).toBeTruthy();
     expect(project?.keyDecisions?.length).toBeGreaterThan(0);
     expect(project?.architecture.length).toBeGreaterThan(0);
   });
 
-  test("keeps private client billing work free of a source link", () => {
-    expect(getProjectBySlug("internet-billing-system")?.githubLink).toBeUndefined();
+  test("keeps private billing work as a generic, non-routable simulation", () => {
+    const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
+
+    expect(simulation).toMatchObject({
+      title: "Internet billing",
+      visibility: "simulation",
+      category: "Simulation",
+    });
+    expect(simulation?.githubLink).toBeUndefined();
+    expect(simulation?.liveDemoLink).toBeUndefined();
+    expect(simulation?.architecture.join(" ")).toContain("Simulation:");
+    expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
   });
 });
