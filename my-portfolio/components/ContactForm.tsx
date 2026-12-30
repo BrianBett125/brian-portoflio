@@ -133,14 +133,20 @@ export default function ContactForm() {
           <PaperAirplaneIcon className="h-4 w-4" aria-hidden="true" />
           {status === "loading" ? "Sending..." : "Send"}
         </button>
+        <div className={styles.signal} data-status={status} data-delivery={deliveryMode ?? "none"} aria-hidden="true">
+          <span>You</span>
+          <span className={styles.signalTrack}><span className={styles.signalPacket} /></span>
+          <span>{deliveryMode === "mailto" ? "Email draft" : "Brian"}</span>
+        </div>
+        {status === "loading" && <p className={styles.status} role="status">Sending your message…</p>}
         {status === "success" && (
-          <p className={styles.status}>
+          <p className={styles.status} role="status">
             {deliveryMode === "direct"
               ? "Message sent to brianbett756@gmail.com."
               : "Email draft prepared for brianbett756@gmail.com."}
           </p>
         )}
-        {status === "error" && <p className={styles.error}>{error}</p>}
+        {status === "error" && <p className={styles.error} role="alert">{error}</p>}
       </div>
     </form>
   );

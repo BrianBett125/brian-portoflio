@@ -118,3 +118,13 @@
 - Full-page captures: `/tmp/signal-home-sections/home-desktop-loaded.png` and `/tmp/signal-home-sections/home-mobile-loaded.png`. Measured document heights: 6,727px desktop and 9,759px mobile.
 - `npm test -- --runInBand`: 25 suites, 100 tests passed. Typecheck, lint, and production build passed; the build generated 34 routes.
 - Independent cold review passed after raising revealed toolbox link targets from 32px to the required 44px.
+
+## Signal route interactions checkpoint
+
+- The command palette now animates its backdrop in 120ms and panel in 200ms; the existing global reduced-motion rule disables both. Its keyboard and focus behavior remains covered by the palette suite.
+- The contact form now shows a message packet while the real API request is pending, at the endpoint after a confirmed 200 response, and stopped on network errors. A mailto fallback stops at the draft endpoint and continues to say that a draft was prepared. Loading and success use a polite live region; errors use an alert.
+- Added contact-form tests for the loading-to-API-success path and network-error path. The test suite now has 26 suites and 102 tests; all pass. Typecheck, lint, and production build pass; the build generated 34 routes.
+- Production preview captures at 1,440px and 390px show the contact idle state, a mocked successful API response, and the open command palette. Route responses were HTTP 200 with no horizontal overflow at either width. Captures: `/tmp/signal-route-preview/`.
+- The contact screenshots use a local mocked API response. Live email delivery was not attempted because it depends on the configured mail service and credentials.
+- Lighthouse identified low contrast on primary buttons and a trace-node accessible-name mismatch. Primary buttons now use the existing navy text token on the blue fill; offscreen reveals keep full text opacity; trace buttons use their visible text as their accessible name. The final accessibility, Best Practices, and SEO scores are each 100.
+- Three mobile Lighthouse runs on the final production build scored Performance 89, 97, and 95. The latest score is 95; LCP was 1.1s, CLS 0, and TBT 260ms. Local performance varied across runs (TBT range 190–430ms), so the single 89 score remains recorded as a variance. Reports: `/tmp/signal-lighthouse-mobile-final3.json`, `/tmp/signal-lighthouse-mobile-final4.json`, `/tmp/signal-lighthouse-mobile-final5.json`.

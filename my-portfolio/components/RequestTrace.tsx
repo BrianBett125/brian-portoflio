@@ -224,7 +224,7 @@ export default function RequestTrace() {
                   data-state={isCurrent ? state.status : index < state.activeIndex ? "complete" : "waiting"}
                   aria-pressed={isSelected}
                   aria-current={isCurrent ? "step" : undefined}
-                  aria-label={`${node.label}. ${currentState}. Select to read its role.`}
+                  aria-describedby="trace-node-instructions"
                   onClick={() => dispatch({ type: "select-node", node: node.id as PaymentTraceNodeId })}
                 >
                   <span className={styles.nodeIndex}>{String(index + 1).padStart(2, "0")}</span>
@@ -244,6 +244,7 @@ export default function RequestTrace() {
             );
           })}
         </ol>
+        <span id="trace-node-instructions" className="sr-only">Select a step to read its role.</span>
 
         <div className={styles.footer}>
           <div className={styles.explanation} aria-live="polite" aria-atomic="true">

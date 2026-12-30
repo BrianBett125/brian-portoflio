@@ -132,9 +132,9 @@
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .simulationLabel { display: inline-flex; width: fit-content; border: 1px solid var(--color-primary); border-radius: var(--radius-small); padding: 4px 8px; color: var(--color-primary-glow); font-size: 11px; font-weight: 650; }
 .signalReveal { min-width: 0; }
-.signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="calm"] { opacity: .88; transform: translate3d(0, 10px, 0); }
+.signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="calm"] { opacity: 1; transform: translate3d(0, 10px, 0); }
 .signalReveal[data-motion-ready="true"][data-visible="true"][data-variant="calm"] { opacity: 1; transform: none; transition: opacity 400ms ease-out, transform 400ms ease-out; }
-.signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="plane"] { opacity: .94; transform: perspective(1100px) rotateX(1.2deg) rotateY(-4deg) scale(.98); }
+.signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="plane"] { opacity: 1; transform: perspective(1100px) rotateX(1.2deg) rotateY(-4deg) scale(.98); }
 .signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="plane"][data-tilt="right"] { transform: perspective(1100px) rotateX(1.2deg) rotateY(4deg) scale(.98); }
 .signalReveal[data-motion-ready="true"][data-visible="true"][data-variant="plane"] { opacity: 1; transform: perspective(1100px) rotateX(0) rotateY(0) scale(1); transition: opacity 400ms ease-out, transform 400ms cubic-bezier(.2,.7,.2,1); }
 

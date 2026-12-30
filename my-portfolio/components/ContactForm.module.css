@@ -10,5 +10,18 @@
 .submit { display: inline-flex; min-width: 100px; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-primary); border-radius: var(--radius-small); background: var(--color-primary); padding: 12px 16px; color: var(--color-bg); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
 .submit:focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 2px; }
 .submit:disabled { cursor: wait; opacity: .65; }
+.signal { display: grid; width: min(100%, 220px); grid-template-columns: auto minmax(32px, 1fr) auto; align-items: center; gap: 8px; color: var(--foreground-secondary); font: 600 10px var(--font-geist-mono), monospace; }
+.signalTrack { position: relative; height: 1px; background: var(--color-border); }
+.signalTrack::before { position: absolute; inset: 0; background: var(--color-primary-glow); content: ""; transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-out; }
+.signalPacket { position: absolute; z-index: 1; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary-glow); opacity: .7; }
+.signal[data-status="loading"] .signalTrack::before { transform: scaleX(1); }
+.signal[data-status="loading"] .signalPacket { opacity: 1; animation: contact-packet-travel 800ms cubic-bezier(.16, 1, .3, 1) infinite alternate; }
+.signal[data-status="success"] .signalTrack::before { transform: scaleX(1); }
+.signal[data-status="success"] .signalPacket { left: calc(100% - 7px); opacity: 1; }
+.signal[data-status="success"][data-delivery="mailto"] .signalTrack::before { transform: scaleX(.58); }
+.signal[data-status="success"][data-delivery="mailto"] .signalPacket { left: 58%; }
+.signal[data-status="error"] .signalTrack::before { transform: scaleX(.58); }
+.signal[data-status="error"] .signalPacket { left: 58%; background: var(--status-error); opacity: 1; }
+@keyframes contact-packet-travel { from { left: 0; } to { left: calc(100% - 7px); } }
 .error { margin: 0; color: var(--status-error); font-size: 12px; line-height: 1.5; }
 .status { margin: 0; color: var(--foreground-secondary); font-size: 12px; line-height: 1.5; }
