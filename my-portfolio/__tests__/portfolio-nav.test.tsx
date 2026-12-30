@@ -78,4 +78,11 @@ describe("portfolio section navigation", () => {
 
     expect(screen.getAllByRole("link").every((link) => !link.hasAttribute("aria-current"))).toBe(true);
   });
+
+  test("makes the project index and contact form reachable from the primary navigation", () => {
+    render(<PortfolioNav />);
+
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+  });
 });

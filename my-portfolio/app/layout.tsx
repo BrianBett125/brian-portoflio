@@ -11,6 +11,7 @@ import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 import CursorGlow from "@/components/CursorGlow";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import MotionEffects from "@/components/MotionEffects";
 import { getAllPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 
@@ -157,6 +158,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers searchEntries={searchEntries}>
           <ScrollProgress />
           <CursorGlow />
+          <MotionEffects />
           <PortfolioNav />
           <main id="main-content" tabIndex={-1} className="flex flex-col items-center py-8 sm:py-12 lg:py-16">
             {children}
