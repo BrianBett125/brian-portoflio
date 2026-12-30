@@ -17,7 +17,7 @@ export default function StorySection() {
             alt={profile.name}
             width={800}
             height={800}
-            sizes="(max-width: 800px) min(100vw - 40px, 360px), 320px"
+            sizes="(max-width: 800px) min(100vw - 40px, 360px), 480px"
           />
         </div>
         <figcaption className={styles.caption}>{profile.name}</figcaption>
@@ -35,7 +35,7 @@ export default function StorySection() {
             alt="Brian working at a desk with several laptops and a terminal open."
             width={1448}
             height={1086}
-            sizes="(max-width: 800px) min(100vw - 40px, 480px), 320px"
+            sizes="(max-width: 800px) min(100vw - 40px, 480px), 480px"
           />
         </div>
         <figcaption className={styles.caption}>Workspace for building and testing software.</figcaption>

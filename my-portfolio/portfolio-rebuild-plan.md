@@ -55,3 +55,8 @@
 - Latest production Lighthouse runs were unstable: first Performance 93, Accessibility 100, Best Practices 100, SEO 100; LCP 1.1s, CLS 0, TBT 320ms. Repeat was Performance 74, 100, 100, 100; LCP 5.4s, CLS 0, TBT 290ms. The first run meets the LCP target and both runs meet the CLS, accessibility, best-practices, and SEO thresholds. Neither establishes the 95 Performance target. Reports: `/tmp/portfolio-lighthouse-final-audit.json` and `/tmp/portfolio-lighthouse-final-audit-repeat.json`.
 - HTTP checks returned 200 for the home, about, now, projects, project detail, blog, post, contact, RSS, sitemap, robots, and generated Open Graph routes. `/analytics` correctly redirects to sign-in (307). The local sign-in flow cannot complete because auth secrets and GitHub credentials are absent.
 - Latest production screenshots were captured and inspected. The public project apps load, but their off-palette UI and unverified sample claims keep those images out of the portfolio; their captures remain in `/tmp/portfolio-shots/` for review.
+
+## Image sizing follow-up
+
+- Expanded the Story portrait and workspace photo from four to five desktop grid columns, giving the adjacent copy seven columns. Increased the desktop `next/image` source hint from 320px to 480px so the browser requests an image suited to its larger rendered width. Mobile remains single-column with its existing 360px and 480px caps.
+- Lint, typecheck, and production build passed. Reviewed production captures at 1440px desktop and 390px mobile; both photos are visibly larger on desktop and remain contained on mobile. Captures: `/tmp/portfolio-story-full-height.png` and `/tmp/portfolio-story-mobile-full-height.png`.
