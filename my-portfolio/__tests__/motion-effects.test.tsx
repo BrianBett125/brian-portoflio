@@ -9,7 +9,7 @@ describe("site-wide motion effects", () => {
     window.matchMedia = originalMatchMedia;
   });
 
-  test("adds 3D pointer tilt to recognized surfaces and clears it on exit", () => {
+  test("adds shallow 3D pointer tilt to shared surfaces and clears it on exit", () => {
     window.matchMedia = jest.fn().mockReturnValue({ matches: false }) as typeof window.matchMedia;
     const { container, unmount } = render(
       <>
@@ -19,7 +19,8 @@ describe("site-wide motion effects", () => {
     );
     const surface = container.querySelector<HTMLElement>(".skill-card");
     expect(surface).not.toBeNull();
-    expect(surface).toHaveAttribute("data-motion-card", "true");
+    expect(surface).toHaveAttribute("data-motion-surface", "true");
+    expect(surface).toHaveAttribute("data-motion-state", "visible");
 
     surface!.getBoundingClientRect = () => ({
       x: 0,
@@ -41,13 +42,13 @@ describe("site-wide motion effects", () => {
     });
     fireEvent(surface!, pointerMove);
 
-    expect(surface!.style.getPropertyValue("--tilt-x")).toBe("1.75deg");
-    expect(surface!.style.getPropertyValue("--tilt-y")).toBe("1.75deg");
+    expect(surface!.style.getPropertyValue("--motion-tilt-x")).toBe("1.25deg");
+    expect(surface!.style.getPropertyValue("--motion-tilt-y")).toBe("1.25deg");
 
     const pointerOut = new Event("pointerout", { bubbles: true });
     Object.defineProperty(pointerOut, "relatedTarget", { value: document.body });
     fireEvent(surface!, pointerOut);
-    expect(surface!.style.getPropertyValue("--tilt-x")).toBe("");
+    expect(surface!.style.getPropertyValue("--motion-tilt-x")).toBe("");
 
     unmount();
     expect(document.body).not.toHaveClass("motion-enhanced");
@@ -62,7 +63,27 @@ describe("site-wide motion effects", () => {
       </>
     );
 
-    expect(container.querySelector(".skill-card")).not.toHaveAttribute("data-motion-card");
+    expect(container.querySelector(".skill-card")).not.toHaveAttribute("data-motion-surface");
     expect(document.body).not.toHaveClass("motion-enhanced");
+  });
+
+  test("recognizes content surfaces used across project, writing, and contact routes", () => {
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false }) as typeof window.matchMedia;
+    const { container } = render(
+      <>
+        <MotionEffects />
+        <main>
+          <section>
+            <article className="rounded-2xl border bg-ui-surface/[0.05]">Project detail</article>
+            <article className="rounded-2xl border bg-ui-surface/[0.05]">Writing detail</article>
+            <div className="rounded-lg bg-card">Analytics panel</div>
+          </section>
+        </main>
+      </>,
+    );
+
+    const surfaces = container.querySelectorAll("[data-motion-surface]");
+    expect(surfaces).toHaveLength(3);
+    expect(container.querySelector("main > section")).toHaveAttribute("data-motion-state", "visible");
   });
 });

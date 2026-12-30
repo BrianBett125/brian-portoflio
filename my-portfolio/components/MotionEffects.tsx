@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const motionTargets = [
+const surfaceSelector = [
   ".hero-portrait",
   ".story-practice",
   ".experience-card",
@@ -24,75 +24,80 @@ const motionTargets = [
   "main article > div[class*='grid'] > aside > div[class*='rounded-2xl']",
   "main section > div[class*='grid'] > div[class*='rounded-2xl']",
   "main section article[class*='rounded-2xl']",
+  "main [class*='rounded-2xl'][class*='bg-ui-surface']",
+  "main [class*='rounded-lg'][class*='bg-card']",
 ].join(",");
 
-/** Adds one shared, reduced-motion-aware 3D interaction layer to site surfaces. */
+const revealSelector = [
+  "main > section",
+  "main > article",
+  ".reveal-section",
+  surfaceSelector,
+].join(",");
+
+/** Applies one reduced-motion-aware reveal and pointer-depth system across routes. */
 export default function MotionEffects() {
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionPreference.matches) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
 
     const revealObserver = typeof IntersectionObserver === "undefined"
       ? null
       : new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            (entry.target as HTMLElement).dataset.revealed = "true";
+            (entry.target as HTMLElement).dataset.motionState = "visible";
             revealObserver?.unobserve(entry.target);
           });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
 
-    const observeSurfaces = (scope: ParentNode) => {
-      const surfaces = [
-        ...(scope instanceof HTMLElement && scope.matches(motionTargets) ? [scope] : []),
-        ...scope.querySelectorAll<HTMLElement>(motionTargets),
-      ];
-      surfaces.forEach((surface) => {
-        if (surface.dataset.motionCard) return;
-        surface.dataset.motionCard = "true";
-        surface.dataset.revealed = revealObserver ? "false" : "true";
-        revealObserver?.observe(surface);
+    const observeTargets = (scope: ParentNode) => {
+      const matches = (scope instanceof HTMLElement && scope.matches(revealSelector) ? [scope] : []);
+      const targets = [...matches, ...scope.querySelectorAll<HTMLElement>(revealSelector)];
+      targets.forEach((target) => {
+        if (target.dataset.motionState) return;
+        target.dataset.motionState = revealObserver ? "waiting" : "visible";
+        if (target.matches(surfaceSelector)) target.dataset.motionSurface = "true";
+        revealObserver?.observe(target);
       });
     };
 
     document.body.classList.add("motion-enhanced");
-    observeSurfaces(document);
+    observeTargets(document);
 
     const subtreeObserver = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         mutation.addedNodes.forEach((node) => {
-          if (node instanceof HTMLElement) observeSurfaces(node);
+          if (node instanceof HTMLElement) observeTargets(node);
         });
       });
     });
     subtreeObserver.observe(document.body, { childList: true, subtree: true });
 
     const clearTilt = (surface: HTMLElement) => {
-      surface.style.removeProperty("--tilt-x");
-      surface.style.removeProperty("--tilt-y");
-      surface.style.removeProperty("--glow-x");
-      surface.style.removeProperty("--glow-y");
+      surface.style.removeProperty("--motion-tilt-x");
+      surface.style.removeProperty("--motion-tilt-y");
+      surface.style.removeProperty("--motion-light-x");
+      surface.style.removeProperty("--motion-light-y");
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      const surface = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-motion-card]");
+      const surface = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-motion-surface]");
       if (!surface) return;
-
       const bounds = surface.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
-      const x = (event.clientX - bounds.left) / bounds.width;
-      const y = (event.clientY - bounds.top) / bounds.height;
-      surface.style.setProperty("--tilt-x", `${((0.5 - y) * 7).toFixed(2)}deg`);
-      surface.style.setProperty("--tilt-y", `${((x - 0.5) * 7).toFixed(2)}deg`);
-      surface.style.setProperty("--glow-x", `${(x * 100).toFixed(1)}%`);
-      surface.style.setProperty("--glow-y", `${(y * 100).toFixed(1)}%`);
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      surface.style.setProperty("--motion-tilt-x", `${((0.5 - y) * 5).toFixed(2)}deg`);
+      surface.style.setProperty("--motion-tilt-y", `${((x - 0.5) * 5).toFixed(2)}deg`);
+      surface.style.setProperty("--motion-light-x", `${(x * 100).toFixed(1)}%`);
+      surface.style.setProperty("--motion-light-y", `${(y * 100).toFixed(1)}%`);
     };
 
     const handlePointerOut = (event: PointerEvent) => {
-      const surface = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-motion-card]");
-      const next = event.relatedTarget;
-      if (surface && (!(next instanceof Node) || !surface.contains(next))) clearTilt(surface);
+      const surface = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-motion-surface]");
+      if (surface && (!(event.relatedTarget instanceof Node) || !surface.contains(event.relatedTarget))) clearTilt(surface);
     };
 
     document.addEventListener("pointermove", handlePointerMove, { passive: true });

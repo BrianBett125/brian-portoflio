@@ -245,20 +245,6 @@ body::before {
   contain-intrinsic-size: auto 650px;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-section {
-      animation: reveal-entry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 22%;
-    }
-    @keyframes reveal-entry {
-      from { opacity: 0.35; transform: translateY(1rem); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .page-enter { animation: page-enter 120ms ease-out both; }
   @keyframes page-enter { from { opacity: 0.85; } to { opacity: 1; } }
@@ -266,10 +252,10 @@ body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: page-fade-out 100ms ease both; }
-  ::view-transition-new(root) { animation: page-fade-in 150ms ease both; }
-  @keyframes page-fade-out { to { opacity: 0.75; } }
-  @keyframes page-fade-in { from { opacity: 0.75; } to { opacity: 1; } }
+  ::view-transition-old(root) { animation: page-fade-out 180ms ease both; }
+  ::view-transition-new(root) { animation: page-fade-in 280ms cubic-bezier(0.2, 0.72, 0.22, 1) both; }
+  @keyframes page-fade-out { to { opacity: 0.82; transform: translate3d(0, -4px, 0); } }
+  @keyframes page-fade-in { from { opacity: 0.82; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -685,13 +671,7 @@ body::before {
 }
 
 .portrait-frame {
-  animation: portrait-hover 7s ease-in-out infinite;
-}
-
-.hero-portrait:hover .portrait-frame {
-  transform: rotateY(-5deg) rotateX(2deg) translateY(-3px);
-  box-shadow: 0 32px 80px rgb(0 0 0 / 0.4), 0 0 42px var(--glow-intensity-sm);
-  animation-play-state: paused;
+  animation: none;
 }
 
 .portrait-frame::after {
@@ -1233,10 +1213,6 @@ body::before {
   transition: transform 200ms ease;
 }
 
-.platform-card:hover {
-  transform: translateY(-4px);
-}
-
 .platform-card:hover .platform-logo-img {
   transform: scale(1.05);
 }
@@ -1311,7 +1287,6 @@ body::before {
 .skill-card:hover,
 .capability-card:hover,
 .project-card:hover {
-  transform: perspective(900px) translateY(-5px) rotateX(1deg);
   border-color: rgba(124, 178, 237, 0.37);
   background: linear-gradient(145deg, rgba(23, 50, 80, 0.86), rgba(10, 25, 42, 0.88));
 }
@@ -2669,66 +2644,130 @@ body::before {
   }
 }
 
-/* Site-wide depth and reveal motion. The surface colors stay on the existing blue palette. */
-body.motion-enhanced [data-motion-card] {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --glow-x: 50%;
-  --glow-y: 50%;
+/* One site-wide motion language: soft reveal, shallow depth, and blue ambient light. */
+:root {
+  --motion-ease: cubic-bezier(0.2, 0.72, 0.22, 1);
+  --motion-duration: 420ms;
+}
+
+body.motion-enhanced [data-motion-state] {
+  transition: opacity 560ms var(--motion-ease), transform 560ms var(--motion-ease);
+}
+
+body.motion-enhanced [data-motion-state="waiting"] {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 18px, -16px) rotateX(2deg);
+}
+
+body.motion-enhanced [data-motion-state="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+body.motion-enhanced [data-motion-surface] {
+  --motion-tilt-x: 0deg;
+  --motion-tilt-y: 0deg;
+  --motion-light-x: 50%;
+  --motion-light-y: 50%;
+  position: relative;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition:
-    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 420ms ease,
-    border-color 300ms ease,
-    opacity 520ms ease;
+    transform var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    border-color 280ms ease,
+    background-color 280ms ease;
 }
 
-body.motion-enhanced [data-motion-card][data-revealed="false"] {
+@media (hover: hover) and (pointer: fine) {
+  body.motion-enhanced [data-motion-surface]:hover,
+  body.motion-enhanced [data-motion-surface]:focus-within {
+    z-index: 1;
+    border-color: color-mix(in srgb, var(--accent-secondary) 46%, transparent);
+    box-shadow:
+      0 22px 46px rgb(0 0 0 / 0.2),
+      0 0 30px color-mix(in srgb, var(--accent-primary) 14%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transform:
+      perspective(1050px)
+      rotateX(var(--motion-tilt-x))
+      rotateY(var(--motion-tilt-y))
+      translate3d(0, -3px, 8px);
+  }
+}
+
+body.motion-enhanced [data-motion-surface]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--motion-light-x) var(--motion-light-y),
+    rgb(194 223 255 / 0.12),
+    transparent 48%
+  );
+  content: "";
   opacity: 0;
-  transform: perspective(1100px) translateY(22px) rotateX(3deg);
-}
-
-body.motion-enhanced [data-motion-card][data-revealed="true"] {
-  animation: surface-enter 580ms cubic-bezier(0.18, 0.72, 0.2, 1) both;
-}
-
-body.motion-enhanced [data-motion-card]:hover,
-body.motion-enhanced [data-motion-card]:focus-within {
-  z-index: 1;
-  border-color: color-mix(in srgb, var(--accent-secondary) 46%, transparent);
-  box-shadow:
-    0 24px 48px rgb(0 0 0 / 0.2),
-    0 0 30px color-mix(in srgb, var(--accent-primary) 14%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
-  transform:
-    perspective(1100px)
-    rotateX(var(--tilt-x))
-    rotateY(var(--tilt-y))
-    translateY(-3px);
-}
-
-body.motion-enhanced [data-motion-card]::after {
   pointer-events: none;
+  transition: opacity 300ms ease;
 }
 
-.hero-portrait[data-motion-card]:hover .portrait-frame {
+@media (hover: hover) and (pointer: fine) {
+  body.motion-enhanced [data-motion-surface]:hover::after,
+  body.motion-enhanced [data-motion-surface]:focus-within::after {
+    opacity: 1;
+  }
+}
+
+.hero-portrait[data-motion-surface]:hover .portrait-frame {
   box-shadow: 0 34px 88px rgb(0 0 0 / 0.42), 0 0 44px var(--glow-intensity-sm);
 }
 
-@keyframes surface-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.portfolio-nav {
+  animation: motion-nav-enter 620ms var(--motion-ease) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.motion-enhanced [data-motion-card],
-  body.motion-enhanced [data-motion-card][data-revealed="false"],
-  body.motion-enhanced [data-motion-card][data-revealed="true"] {
-    animation: none;
+.nav-links a,
+.nav-menu-button,
+button:not(.nav-menu-button),
+a[class*="rounded-xl"],
+a[class*="rounded-full"] {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms var(--motion-ease),
+    transform 260ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover,
+  .nav-menu-button:hover,
+  button:not(.nav-menu-button):hover,
+  a[class*="rounded-xl"]:hover,
+  a[class*="rounded-full"]:hover {
+    transform: translateY(-2px);
+  }
+  button:active,
+  a[class*="rounded-xl"]:active,
+  a[class*="rounded-full"]:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes motion-nav-enter {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  body.motion-enhanced [data-motion-state] {
     opacity: 1;
     transform: none;
-    will-change: auto;
+    transition: none;
+  }
+  body.motion-enhanced [data-motion-surface] {
+    transform: none;
+    transition: none;
   }
 }
 
