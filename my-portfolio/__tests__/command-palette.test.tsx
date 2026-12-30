@@ -52,13 +52,16 @@ describe("command palette", () => {
   test("searches project and article content", () => {
     render(<CommandPalette searchEntries={[
       { label: "Maarifa", href: "/projects/maarifa", keywords: "Django study notes", type: "Project" },
-      { label: "Hello World", href: "/blog/hello-world", keywords: "engineering introduction", type: "Article" },
+      { label: "AI Will Not Kill Work. It Will Expose Weak Work.", href: "/blog/ai-will-not-kill-work-it-will-expose-weak-work", keywords: "AI systems quality", type: "Article" },
     ]} />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
-    fireEvent.change(screen.getByRole("textbox", { name: "Search pages and actions" }), { target: { value: "Django" } });
+    const search = screen.getByRole("textbox", { name: "Search pages and actions" });
+    fireEvent.change(search, { target: { value: "AI" } });
+    expect(screen.getByRole("option", { name: /AI Will Not Kill Work.*Article/i })).toBeInTheDocument();
+    fireEvent.change(search, { target: { value: "Django" } });
 
     expect(screen.getByRole("option", { name: /Maarifa.*Project/i })).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole("textbox", { name: "Search pages and actions" }), { key: "Enter" });
+    fireEvent.keyDown(search, { key: "Enter" });
     expect(mockPush).toHaveBeenCalledWith("/projects/maarifa");
   });
 });

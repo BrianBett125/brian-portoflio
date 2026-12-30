@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import PortfolioHome from "../components/PortfolioHome";
 import { profile } from "../src/content/profile";
+import { homeNavigation } from "../src/content/home-copy";
 
 describe("resume portfolio home", () => {
   test("renders the requested sections and content-backed experience", () => {
@@ -20,6 +21,15 @@ describe("resume portfolio home", () => {
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
     expect(container.querySelectorAll("#experience > div > details")).toHaveLength(profile.experience.length - 1);
     expect(container.querySelector("#experience article details")).not.toHaveAttribute("open");
+    expect(screen.getByText("Open to software engineering roles and collaborations.")).toBeInTheDocument();
+  });
+
+  test("provides an anchor target for every home navigation link", () => {
+    const { container } = render(<PortfolioHome />);
+
+    homeNavigation.forEach(({ sectionId }) => {
+      expect(container.querySelector(`#${sectionId}`)).not.toBeNull();
+    });
   });
 
   test("places five work items in the required order and links public projects", () => {

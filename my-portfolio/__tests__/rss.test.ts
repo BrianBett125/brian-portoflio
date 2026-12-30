@@ -14,6 +14,7 @@ describe("RSS feed", () => {
     expect(response.headers.get("Content-Type")).toContain("application/rss+xml");
     expect(xml).toContain("<rss version=\"2.0\">");
     expect(xml).toContain("<title>AI Will Not Kill Work. It Will Expose Weak Work.</title>");
+    expect(xml).not.toContain("/blog/hello-world");
     expect(xml).toContain("<category>AI</category>");
     expect(xml).not.toContain("<TODO");
   });

@@ -68,3 +68,11 @@
 
 - Expanded the Story portrait and workspace photo from four to five desktop grid columns, giving the adjacent copy seven columns. Increased the desktop `next/image` source hint from 320px to 480px so the browser requests an image suited to its larger rendered width. Mobile remains single-column with its existing 360px and 480px caps.
 - Lint, typecheck, and production build passed. Reviewed production captures at 1440px desktop and 390px mobile; both photos are visibly larger on desktop and remain contained on mobile. Captures: `/tmp/portfolio-story-full-height.png` and `/tmp/portfolio-story-mobile-full-height.png`.
+
+## Content and route follow-up
+
+- Confirmed `main` at `6ac734e` is deployed to Vercel. Live HTML contains one `id="about"` on the home page; `/projects`, `/blog`, and `/contact` each render two `/#about` links. Added a regression test that every home navigation target exists.
+- Removed `content/blog/hello-world.mdx` and removed the redundant home-page slug filter. Sitemap and RSS still derive from the shared published-post list; tests assert the removed slug is absent while current articles remain. Unknown blog slugs now return a real 404 instead of a 200 response with not-found content.
+- Shortened the contact page intro to “Use the form or email me directly.” and the home contact intro to “Open to software engineering roles and collaborations.” Changed SkillUp's project category to “Course marketplace.”
+- Content evidence audit: M-Pesa and MikroTik are referenced in current-role content and the payment trace. No supporting integration evidence appears elsewhere for Africa's Talking (SMS notifications), KRA iTax (tax APIs), PayPal, WhatsApp (business messaging), Microsoft (Azure and Power BI), or Google APIs. Google appears as a certificate issuer, which does not support the Google APIs claim. M-Pesa's “Daraja payments API” and MikroTik's “RouterOS” details are also not independently stated elsewhere.
+- Baseline before edits: 20 suites, 90 tests, and 35 generated routes (including Hello World). Final checks: 22 suites, 94 tests; lint, typecheck, and production build passed. The final build generated 34 routes.

@@ -100,7 +100,7 @@ export const projects: Project[] = [
       "Tailwind CSS styling.",
       "Course browsing, enrollment, assignments, and progress tracking.",
     ],
-    category: "Developer platform",
+    category: "Course marketplace",
     githubLink: "https://github.com/BrianBett125/skillup",
     liveDemoLink: "https://skillup-zeta.vercel.app",
   },

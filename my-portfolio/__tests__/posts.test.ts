@@ -1,4 +1,4 @@
-import { filterPublishedPosts, parsePost } from "../lib/posts";
+import { filterPublishedPosts, getAllPosts, getPostBySlug, parsePost } from "../lib/posts";
 
 describe("MDX post metadata", () => {
   test("parses tags, draft, canonical URL, headings, and reading time", () => {
@@ -36,5 +36,12 @@ ${"word ".repeat(450)}
     const published = parsePost("published.mdx", "---\ntitle: Published\n---\nText");
     expect(filterPublishedPosts([draft, published], "production").map((post) => post.title)).toEqual(["Published"]);
     expect(filterPublishedPosts([draft, published], "development")).toHaveLength(2);
+  });
+
+  test("does not expose the removed Hello World post", async () => {
+    const posts = await getAllPosts();
+
+    expect(posts.map((post) => post.slug)).not.toContain("hello-world");
+    await expect(getPostBySlug("hello-world")).resolves.toBeUndefined();
   });
 });

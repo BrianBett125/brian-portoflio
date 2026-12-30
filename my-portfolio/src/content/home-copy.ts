@@ -28,5 +28,5 @@ export const homeCopy = {
   writingDescription: "Notes on engineering judgment, systems, and useful work.",
   educationTitle: "Education & certificates",
   contactTitle: "Have a system to build or improve?",
-  contactDescription: "I’m open to backend and full-stack software engineering opportunities and thoughtful collaborations.",
+  contactDescription: "Open to software engineering roles and collaborations.",
 } as const;

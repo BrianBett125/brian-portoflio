@@ -49,6 +49,7 @@ describe("projects data", () => {
     });
     expect(getProjectBySlug("polling-app")?.solution).toMatch(/HMAC-signed voter cookies.*Row Level Security.*real Postgres/);
     expect(getProjectBySlug("skillup")).toMatchObject({
+      category: "Course marketplace",
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
       liveDemoLink: "https://skillup-zeta.vercel.app",
     });

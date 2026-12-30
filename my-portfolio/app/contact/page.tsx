@@ -25,7 +25,7 @@ export default function ContactPage() {
     <section className={styles.page} aria-labelledby="contact-title">
       <div className={styles.copy}>
         <h1 id="contact-title">Build the next useful system.</h1>
-        <p>Send a note to {profile.email}. The form sends directly when the mail service is available, with a prepared email as its fallback.</p>
+        <p>Use the form or email me directly.</p>
         <div className={styles.links}>
           <CopyEmail email={profile.email} />
           <a href={`mailto:${profile.email}`}>Open in mail app</a>

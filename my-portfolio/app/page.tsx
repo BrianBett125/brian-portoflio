@@ -25,7 +25,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 export default async function Home() {
   const allPosts = await getAllPosts();
-  const posts = allPosts.filter((post) => post.slug !== "hello-world").slice(0, 3);
+  const posts = allPosts.slice(0, 3);
 
   return <PortfolioHome posts={posts} />;
 }
