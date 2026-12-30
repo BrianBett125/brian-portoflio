@@ -23,18 +23,14 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="relative w-full overflow-hidden px-4 py-12 sm:px-6 lg:py-20">
-      <div className="absolute right-0 top-0 -z-10 h-96 w-96 rounded-full bg-accent-primary/20 blur-3xl" />
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-secondary">
-            About
-          </p>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Software engineering with backend discipline.
           </h1>
         </div>
 
-        <div className="space-y-5 rounded-2xl border border-ui-border/10 bg-ui-surface/[0.055] p-5 text-base leading-8 text-foreground-secondary backdrop-blur-xl sm:p-8 lg:text-lg">
+        <div className="space-y-5 rounded-2xl border border-foreground/10 bg-background-secondary p-5 text-base leading-8 text-foreground-secondary sm:p-8 lg:text-lg">
           <p>
             I am Brian Bett, a software engineer who builds backend systems,
             APIs, developer platforms, automation tools, and product workflows

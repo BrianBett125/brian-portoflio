@@ -18,7 +18,8 @@ describe("resume portfolio home", () => {
       expect(container).toHaveTextContent(company);
     });
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
-    expect(container.querySelectorAll("#experience details")).toHaveLength(profile.experience.length - 1);
+    expect(container.querySelectorAll("#experience > div > details")).toHaveLength(profile.experience.length - 1);
+    expect(container.querySelector("#experience article details")).not.toHaveAttribute("open");
   });
 
   test("places five work items in the required order and links public projects", () => {

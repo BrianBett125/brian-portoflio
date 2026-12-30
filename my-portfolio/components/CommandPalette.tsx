@@ -101,7 +101,7 @@ export default function CommandPalette({ searchEntries = [], initialOpen = false
           <input ref={inputRef} id="command-search" value={query} onChange={(event) => { setQuery(event.target.value); setSelected(0); }} placeholder="Search pages and actions…" className={styles.input} autoComplete="off" aria-activedescendant={commands[selected] ? `command-option-${selected}` : undefined} />
           <button type="button" onClick={close} className="min-h-11 rounded-lg px-3 text-sm text-foreground-secondary hover:bg-foreground/5" aria-label="Close command palette">Close</button>
         </div>
-        <p className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground-secondary">Navigate, projects, and articles</p>
+        <p className="px-4 py-2 text-xs font-bold text-foreground-secondary">Navigate, projects, and articles</p>
         <ul role="listbox" aria-label="Commands" className="max-h-[55vh] overflow-y-auto p-2">
           {commands.map((command, index) => <li key={command.href} role="presentation">
             <button id={`command-option-${index}`} type="button" role="option" tabIndex={-1} aria-selected={selected === index} onMouseEnter={() => setSelected(index)} onClick={() => { close(); command.action(); }} className={`min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm font-semibold ${selected === index ? "bg-accent-primary/15 text-foreground" : "text-foreground-secondary"}`}>

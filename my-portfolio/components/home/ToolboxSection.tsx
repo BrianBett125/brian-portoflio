@@ -20,8 +20,8 @@ export default function ToolboxSection({
       </header>
       <div className={styles.toolLayout}>
         {groups.map((group) => (
-          <section className={styles.toolGroup} key={group.title} aria-labelledby={`tool-group-${group.title}`}>
-            <h3 id={`tool-group-${group.title}`}>{group.title}</h3>
+          <details className={styles.toolGroup} key={group.title} open={group.expandedByDefault}>
+            <summary>{group.title}</summary>
             <div className={styles.toolList}>
               {group.tools.map((tool) => tool.projectSlugs.length > 0 ? (
                 <a
@@ -35,7 +35,7 @@ export default function ToolboxSection({
                 </a>
               ) : <span className={styles.toolStatic} key={tool.name}>{tool.name}</span>)}
             </div>
-          </section>
+          </details>
         ))}
       </div>
       <div className={styles.integrationBlock}>

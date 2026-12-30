@@ -1,8 +1,8 @@
 .page { width: min(100% - 40px, 1160px); margin: clamp(48px, 7vw, 88px) auto; }
 .inner { width: 100%; }
-.back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 18px; color: var(--color-primary-glow); font-size: 13px; text-decoration: none; }
+.back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 20px; color: var(--color-primary-glow); font-size: 13px; text-decoration: none; }
 .back:hover { text-decoration: underline; text-underline-offset: 4px; }
-.heading { max-width: 760px; margin-bottom: 30px; }
+.heading { max-width: 760px; margin-bottom: 32px; }
 .heading h1 { margin: 0; color: var(--foreground); font-size: clamp(40px, 6vw, 72px); font-weight: 720; letter-spacing: -.065em; line-height: 1; }
 .heading p { max-width: 620px; margin: 16px 0 0; color: var(--foreground-secondary); font-size: 16px; line-height: 1.7; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }

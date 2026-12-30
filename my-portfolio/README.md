@@ -29,7 +29,7 @@ Visit <http://localhost:3000>. The public portfolio works without email credenti
 | `RESEND_FROM_EMAIL` | Direct contact delivery | Verified sender, for example `Portfolio <hello@example.com>`. |
 | `NEXTAUTH_URL` | Private dashboard | Public origin used for authentication callbacks. |
 | `NEXTAUTH_SECRET` | Private dashboard | Long random secret used to sign sessions. |
-| `DATABASE_URL` | Prisma commands | SQLite URL for the current Prisma schema, for example `file:./prisma/dev.db`. The dashboard currently displays sample chart data. |
+| `DATABASE_URL` | Prisma commands | SQLite URL for the current Prisma schema, for example `file:./prisma/dev.db`. The private dashboard has no analytics data source connected and shows an empty state. |
 
 Vercel Web Analytics is enabled on Vercel deployments and does not use analytics cookies or need an additional key. Contact requests are limited per process in memory; use a shared store or edge limiter when deploying multiple instances.
 

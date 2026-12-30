@@ -39,6 +39,7 @@ export function getSelectedWork(): HomeWorkItem[] {
 
 export const toolboxGroups = skillGroups.map((group) => ({
   title: group.title,
+  expandedByDefault: group.title === "Backend" || group.title === "Frontend",
   tools: group.tools.map((tool) => ({
     name: tool,
     projectSlugs: getProjectSlugsUsingTool(tool).filter((slug) => selectedWorkSlugs.includes(slug as typeof selectedWorkSlugs[number])),

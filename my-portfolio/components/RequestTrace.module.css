@@ -1,6 +1,6 @@
 .trace { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(16px, 2vw, 24px); }
 .heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
-.heading h2 { max-width: 24rem; margin: 6px 0 0; color: var(--foreground); font-size: clamp(17px, 1.8vw, 23px); letter-spacing: -.035em; line-height: 1.25; }
+.heading h2 { max-width: 24rem; margin: 8px 0 0; color: var(--foreground); font-size: clamp(17px, 1.8vw, 23px); letter-spacing: -.035em; line-height: 1.25; }
 .label, .detailLabel { margin: 0; color: var(--accent-secondary); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
 .intro { max-width: 30rem; margin: 8px 0 0; color: var(--foreground-secondary); font-size: 12px; line-height: 1.55; }
 .disclosure { max-width: 168px; margin: 0; color: var(--foreground-secondary); font-size: 10px; line-height: 1.45; }
@@ -8,10 +8,10 @@
 .control { min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--surface-2); padding: 8px 12px; color: var(--foreground); font-size: 11px; font-weight: 650; cursor: pointer; }
 .control:hover { border-color: var(--color-border-hover); }
 .controlPrimary { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-bg); }
-.workspace { overflow-x: clip; margin-top: 18px; }
+.workspace { overflow-x: clip; margin-top: 20px; }
 .path { display: flex; margin: 0; padding: 0; list-style: none; }
-.pathItem { position: relative; flex: 1 1 0; min-width: 0; padding: 0 2px; }
-.node { position: relative; z-index: 1; display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--surface-2); padding: 7px; color: var(--foreground); text-align: left; cursor: pointer; }
+.pathItem { position: relative; flex: 1 1 0; min-width: 0; padding: 0 4px; }
+.node { position: relative; z-index: 1; display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--surface-2); padding: 8px; color: var(--foreground); text-align: left; cursor: pointer; }
 .node[data-state="running"], .node[data-state="success"], .node[data-state="duplicate"], .node[data-state="timeout"] { border-color: var(--color-primary); }
 .node[data-state="success"] { border-color: var(--status-success); }
 .node[data-state="duplicate"] { border-color: var(--status-warning); }
@@ -28,7 +28,7 @@
 .progress { stroke: var(--color-primary-glow); }
 .packet { fill: var(--color-primary-glow); filter: drop-shadow(0 0 3px var(--color-primary-glow)); }
 .footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 12px; }
-.explanation p { margin: 5px 0 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.45; }
+.explanation p { margin: 4px 0 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.45; }
 .outcome { align-self: center; max-width: 192px; margin: 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.4; }
 .outcomeSuccess { color: var(--status-success); }
 .outcomeDuplicate { color: var(--status-warning); }
@@ -40,7 +40,7 @@
   .disclosure { max-width: none; margin-top: 8px; }
   .path { display: block; }
   .pathItem { min-height: 68px; padding: 0 0 16px; }
-  .node { min-height: 54px; padding: 8px 10px; }
+  .node { min-height: 54px; padding: 8px 12px; }
   .nodeLabel { font-size: 12px; }
   .nodeState { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
   .connector { top: 54px; left: 24px; width: 16px; height: 28px; }

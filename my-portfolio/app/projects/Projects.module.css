@@ -1,5 +1,5 @@
 .page { width: min(100% - 40px, 1160px); margin: clamp(48px, 7vw, 88px) auto; }
-.heading { max-width: 760px; margin-bottom: 30px; }
+.heading { max-width: 760px; margin-bottom: 32px; }
 .heading h1 { margin: 0; color: var(--foreground); font-size: clamp(40px, 6vw, 72px); font-weight: 720; letter-spacing: -.065em; line-height: 1; }
 .heading p { max-width: 620px; margin: 16px 0 0; color: var(--foreground-secondary); font-size: 16px; line-height: 1.7; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }

@@ -25,10 +25,6 @@
   --accent-tertiary: var(--color-accent);
   --accent-primary-strong: var(--color-primary-glow);
   --accent-tertiary-strong: var(--color-accent);
-  --ui-surface: var(--color-text-primary);
-  --ui-border: var(--color-text-primary);
-  --ui-overlay-weak: rgba(255, 255, 255, .04);
-  --ui-overlay-strong: rgba(255, 255, 255, .08);
   --radius-small: 8px;
   --radius-large: 16px;
   --space-1: 4px;
@@ -58,8 +54,6 @@
   --color-accent-tertiary: var(--accent-tertiary);
   --color-accent-primary-strong: var(--accent-primary-strong);
   --color-accent-tertiary-strong: var(--accent-tertiary-strong);
-  --color-ui-surface: var(--ui-surface);
-  --color-ui-border: var(--ui-border);
   --color-status-success: var(--status-success);
   --color-status-warning: var(--status-warning);
   --color-status-error: var(--status-error);
@@ -76,7 +70,7 @@ img { max-width: 100%; }
 ::selection { background: var(--color-primary); color: var(--color-bg); }
 :focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 3px; }
 
-.skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; transform: translateY(-160%); border-radius: var(--radius-small); background: var(--foreground); padding: 10px 14px; color: var(--background); font-weight: 650; }
+.skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; transform: translateY(-160%); border-radius: var(--radius-small); background: var(--foreground); padding: 12px 16px; color: var(--background); font-weight: 650; }
 .skip-link:focus { transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
