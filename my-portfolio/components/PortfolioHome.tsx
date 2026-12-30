@@ -50,19 +50,19 @@ const capabilities = [
 const projects = [
   {
     title: "Polling App",
-    date: "Aug – Sep 2025",
-    description: "Create a poll, share it by link or QR code, and follow live results. Owners can set closing times, visibility rules, and export results.",
-    outcome: "Polls, QR sharing, live results, and exports in one flow.",
+    date: "2025",
+    description: "Create polls and share them by link or QR code. HMAC-signed voter cookies and Row Level Security protect voting, with tests against real Postgres.",
+    outcome: "Signed voting and database policies protect the poll workflow.",
     preview: "polling",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stack: ["Next.js 15", "React 19", "TypeScript", "Supabase"],
     href: "https://github.com/BrianBett125/Polling-App",
     liveHref: "https://polling-app-green.vercel.app",
   },
   {
     title: "SkillUp",
-    date: "Sep – Nov 2024",
-    description: "A course marketplace that brings discovery, instructor tools, assessments, progress, and learner feedback into one place.",
-    outcome: "Course discovery and learning workflows, connected end to end.",
+    date: "2024",
+    description: "An ALX team capstone course marketplace where learners browse, enroll, complete assignments, and track their progress.",
+    outcome: "Course discovery, assignments, and progress tracking in one place.",
     preview: "learning",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     href: "https://github.com/BrianBett125/skillup",
@@ -71,36 +71,36 @@ const projects = [
   {
     title: "Nail It",
     date: "2024",
-    description: "A construction inventory app for tracking materials and stock movement across sites, including searchable history and offline syncing.",
-    outcome: "Material history, low-stock alerts, and offline movement capture.",
+    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, and CSV reports.",
+    outcome: "Site stock records with role-based access and low-stock alerts.",
     preview: "inventory",
-    stack: ["JavaScript", "Firebase", "Vercel"],
+    stack: ["JavaScript", "HTML", "CSS", "Firebase"],
     href: "https://github.com/BrianBett125/Nail_It",
     liveHref: "https://nail-it-iota.vercel.app",
   },
   {
     title: "Maarifa",
     date: "2025 – present",
-    description: "Maarifa (Swahili for knowledge) is a learning platform for organizing topics and recording what you learn. Its configuration-first foundation stores settings, feature flags, roles, and workflows in the database; user-owned topics are protected server-side, with PostgreSQL, Redis, and Celery supporting the application.",
-    outcome: "A structured place to capture topics and return to what you learn.",
-    stack: ["Python", "Django", "PostgreSQL 17", "pgvector", "Redis"],
+    description: "An AI-powered learning platform with structured journals, personalized paths, rich-text notes, full-text search, progress analytics, and spaced repetition.",
+    outcome: "REST API, OAuth and MFA, plus a 95% test-coverage floor in CI.",
+    stack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
     href: "https://github.com/BrianBett125/Maarifa",
     liveHref: "https://maarifa-virid.vercel.app",
   },
   {
-    title: "Brian Bett Portfolio",
-    date: "2025 – present",
-    description: "This portfolio combines a responsive project showcase, case studies, MDX writing, analytics, and a validated contact flow. The Next.js application uses typed content, structured metadata, accessible navigation, and performance-conscious image and page rendering.",
-    outcome: "Case studies, writing, and contact in one accessible Next.js site.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    title: "Developer Portfolio",
+    date: "",
+    description: "A personal site with project case studies, an MDX blog, analytics, theme switching, and a contact form.",
+    outcome: "Portfolio, writing, analytics, and contact in one site.",
+    stack: ["Next.js 15", "React 19", "TypeScript"],
     href: "https://github.com/BrianBett125/brian-portoflio",
     liveHref: "https://brian-portoflio.vercel.app",
   },
   {
     title: "Simple Shell",
-    date: "2023",
-    description: "A team ALX project with Jeremy Muthoga: a basic command-line interface written in C for interacting with a UNIX-like system. This is a source-code project rather than a hosted web application.",
-    outcome: "A team-built C shell for working in a UNIX-like environment.",
+    date: "",
+    description: "An ALX team project: a UNIX command-line shell written in C, supporting command execution and built-in commands.",
+    outcome: "A C shell built from scratch with command execution and built-ins.",
     stack: ["C"],
     href: "https://github.com/BrianBett125/simple_shell",
   },
@@ -123,7 +123,7 @@ function ProjectPreview({ kind }: { kind: ProjectPreviewKind }) {
           </div>
           <div className="preview-qr"><span /><span /><span /><i /></div>
         </div>
-        <span className="preview-caption">ILLUSTRATIVE · ASK <i /> SHARE <i /> SEE RESULTS</span>
+        <span className="preview-caption">ILLUSTRATIVE · CREATE <i /> SHARE <i /> PROTECT</span>
       </div>
     );
   }
@@ -157,7 +157,7 @@ function ProjectPreview({ kind }: { kind: ProjectPreviewKind }) {
         <div className="preview-inventory-row"><b>Cement</b><i /><span>IN STOCK</span></div>
         <div className="preview-inventory-row"><b>Steel bars</b><i /><span>LOW STOCK</span></div>
         <div className="preview-inventory-row"><b>Timber</b><i /><span>RECORDED</span></div>
-        <div className="preview-inventory-footer"><span>Movement history</span><span>Offline ready</span></div>
+        <div className="preview-inventory-footer"><span>Quantity · unit · date</span><span>CSV reports</span></div>
       </div>
       <span className="preview-caption">ILLUSTRATIVE · RECEIVE <i /> TRACK <i /> RECONCILE</span>
     </div>
@@ -432,14 +432,37 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
         <div className="section-heading">
           <SectionLabel number="05">Selected work</SectionLabel>
           <h2>Things I&apos;ve built.</h2>
-          <p>Three illustrative product flows based on verified features, followed by more selected work.</p>
+          <p>Verified production work, followed by selected public projects and product flows.</p>
         </div>
+        <article className="current-system-card" aria-labelledby="current-system-title">
+          <div className="current-system-copy">
+            <p className="card-label">Current system · Private client work</p>
+            <h3 id="current-system-title">Internet Billing System</h3>
+            <p>{profile.experience[0].summary}</p>
+            <div className="tag-list" aria-label="Internet Billing System technology">
+              {["Java", "Spring Boot", "PostgreSQL", "FreeRADIUS", "MikroTik", "M-Pesa", "WireGuard"].map((tool) => (
+                <span className="tag" key={tool}>{tool}</span>
+              ))}
+            </div>
+          </div>
+          <div className="current-system-flow" aria-label="Billing system integrations">
+            <span className="system-flow-node">Subscriber</span>
+            <span className="system-flow-line" aria-hidden="true" />
+            <span className="system-flow-node">Network access</span>
+            <span className="system-flow-line" aria-hidden="true" />
+            <span className="system-flow-node">Billing &amp; payments</span>
+            <div className="system-flow-stat">
+              <strong>15</strong>
+              <span>modules covered by UAT</span>
+            </div>
+          </div>
+        </article>
         <div className="project-feature-grid">
           {projects.slice(0, 3).map((project, index) => (
             <article className={`project-card project-card-featured project-card-${index + 1}`} key={project.title}>
               <div className="project-card-top">
                 <span className="project-index">0{index + 1}</span>
-                <span className="project-date">{project.date}</span>
+                {project.date && <span className="project-date">{project.date}</span>}
               </div>
               <ProjectPreview kind={project.preview as ProjectPreviewKind} />
               <h3>{project.title}</h3>
@@ -510,6 +533,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
                 <h3>{item.institution}</h3>
                 <p>{item.qualification}</p>
                 <strong>{item.details}</strong>
+                <p className="education-summary">{item.summary}</p>
               </article>
             ))}
             <div className="language-note">
@@ -571,6 +595,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
           <p>I&apos;m open to backend and full-stack software engineering opportunities and thoughtful collaborations.</p>
           <div className="contact-links">
             <a className="button button-primary" href={`mailto:${profile.email}`}>Email Brian <ArrowRightIcon aria-hidden="true" /></a>
+            <Link className="button button-secondary" href="/contact">Open contact form <ArrowRightIcon aria-hidden="true" /></Link>
             <a href="tel:+254728085834"><PhoneIcon aria-hidden="true" /> {profile.phone}</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon aria-hidden="true" /></a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRightIcon aria-hidden="true" /></a>

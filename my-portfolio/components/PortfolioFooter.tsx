@@ -11,6 +11,9 @@ const pageLinks = [
   ["Education", "/#education"],
   ["Writing", "/#writing"],
   ["Contact", "/#contact"],
+  ["Contact form", "/contact"],
+  ["All projects", "/projects"],
+  ["All writing", "/blog"],
 ];
 
 export default function PortfolioFooter() {

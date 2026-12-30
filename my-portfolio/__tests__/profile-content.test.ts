@@ -33,10 +33,14 @@ describe("recruiter profile content", () => {
     const educationText = profile.education
       .map((item) => `${item.institution} ${item.qualification} ${item.details}`)
       .join(" ");
-    expect(educationText).toMatch(/ALX Africa.*95\/100/);
+    expect(educationText).toMatch(/ALX · AI for Developers II.*95\/100/);
     expect(educationText).toMatch(/Stanford University School of Medicine.*Distinction/);
     expect(educationText).toMatch(/Holberton School.*88\.41\/100/);
     expect(educationText).not.toMatch(/Bureti|KCPE|KCSE|diploma/i);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/automated testing/);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/multi-omics/);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/REST APIs/);
+    expect(profile.education.map((item) => item.summary).join(" ")).toMatch(/web fundamentals/);
   });
 
   test("gives every certification a complete issuer and a usable destination", () => {
@@ -101,6 +105,7 @@ describe("recruiter profile content", () => {
     ["maarifa", "Maarifa"],
     ["nail-it", "Nail It"],
     ["simple-shell", "Simple Shell"],
+    ["developer-portfolio", "Developer Portfolio"],
     ["internet-billing-system", "Internet Billing System"],
   ])("provides a case study for %s", (slug, title) => {
     expect(getProjectBySlug(slug)).toMatchObject({ title });
