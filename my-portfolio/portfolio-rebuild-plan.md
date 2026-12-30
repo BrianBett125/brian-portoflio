@@ -82,3 +82,21 @@
 - Kept Safaricom M-Pesa and MikroTik, whose payment and hotspot billing work is described in the current role.
 - Documented Africa's Talking as the configurable SMS alert provider in billing work, Google as an optional OAuth provider in Maarifa, and WhatsApp as a possible Nail It Web Share API target. Nail It does not integrate the WhatsApp Business API.
 - Removed KRA iTax, PayPal, and Microsoft because no corresponding implementation was found in the project code.
+
+## Signal Phase 0 audit
+
+- Existing request-trace hero, typed project/tool content, and real project screenshot assets are present. The homepage was still carrying education and certificates as a separate long section; those now live on `/about`. The measured homepage height went from 7,402px to 6,739px at 1440px wide, and from 10,732px to 9,720px at 390px wide.
+- MDX YAML frontmatter rendered as article text. Added a remark frontmatter parser and a stripping plugin; all three public articles now render without it. `Hello World` is absent from content and remains excluded from blog, sitemap, and RSS tests.
+- Project screenshot files are already optimized WebP assets. `next/image` serves them directly with fixed dimensions, alt text, and lazy loading, avoiding a second optimizer pass that failed to load one mobile capture in the local route audit.
+- Captured 24 public routes at 1440x900 and 390x844: 48 views, all HTTP 200, zero image failures, zero frontmatter matches, and zero horizontal overflow at those widths. Private `/analytics` was not captured; the local environment lacks `NEXTAUTH_SECRET` and GitHub OAuth credentials, and the unauthenticated route resolves into the unavailable sign-in flow.
+- `npm test -- --runInBand`: 25 suites, 100 tests passed. `npm run typecheck` passed. `npm run build` passed and generated 34 routes.
+- Connected-platform audit: current entries have content evidence. WhatsApp is only described as a possible target for Nail It's Web Share API; there is no WhatsApp Business API integration. GitHub OAuth is documented for Maarifa but is not listed in the connected-platform row.
+- Desktop and mobile route contact sheets: `/tmp/signal-phase0/final/desktop-contact-sheet.png` and `/tmp/signal-phase0/final/mobile-contact-sheet.png`. Full route captures and measurements are in `/tmp/signal-phase0/final/`.
+
+## Signal visual plan
+
+1. **Hero:** preserve the seven-step request-trace state machine and HTML controls; place one lazy 3D canvas behind them, with an SVG/CSS fallback and a simpler mobile trace.
+2. **Work:** retain the billing simulation and four public project screenshots; add restrained CSS 3D entry motion and reduce to flat planes when motion is reduced.
+3. **Experience and toolbox:** draw one SVG signal through the timeline and connect only tool-to-project relationships already present in typed content.
+4. **Story, writing, and contact:** share a quiet signal motif across these sections; keep reading surfaces calm and animate only the real contact request states.
+5. **System-wide:** use the existing navy and blue tokens, Geist and Geist Mono, 120/200/400ms interface feedback, keyboard-visible states, and route transitions without adding a loading screen or scroll takeover.

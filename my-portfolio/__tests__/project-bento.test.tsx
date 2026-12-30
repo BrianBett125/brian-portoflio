@@ -66,9 +66,10 @@ describe('ProjectBento', () => {
   });
 
   test('renders desktop and mobile screenshots with descriptive alt text', () => {
-    render(<ProjectBento projects={projects} />);
+    const { container } = render(<ProjectBento projects={projects} />);
     expect(screen.getAllByRole('img', { name: 'Maarifa learning homepage.' })).toHaveLength(2);
     expect(screen.getAllByRole('img', { name: 'Polling App homepage.' })).toHaveLength(2);
+    expect(container.querySelector('img[src="/screenshots/maarifa-mobile.webp"]')).toHaveAttribute('loading', 'lazy');
   });
 
   test('promotes the first card to the feature span when featured', () => {

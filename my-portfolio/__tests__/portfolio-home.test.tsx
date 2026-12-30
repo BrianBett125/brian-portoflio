@@ -13,7 +13,7 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("heading", { name: "Toolbox" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Writing" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Education & certificates" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Education & certificates" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Have a system to build or improve?" })).toBeInTheDocument();
     ["Ikonex Systems", "Genuity Communication Technology", "Jeenie Data Services"].forEach((company) => {
       expect(container).toHaveTextContent(company);
@@ -71,27 +71,6 @@ describe("resume portfolio home", () => {
     expect(within(about as HTMLElement).getByText("Understand the work.")).toBeInTheDocument();
     expect(within(about as HTMLElement).getByText("Verify what ships.")).toBeInTheDocument();
     expect(within(about as HTMLElement).getByText("Own the outcome.")).toBeInTheDocument();
-  });
-
-  test("shows three certificates and keeps earlier certificates collapsed", () => {
-    const { container } = render(<PortfolioHome />);
-    const details = container.querySelector("#education details");
-    expect(details).not.toHaveAttribute("open");
-    expect(screen.getAllByRole("link", { name: /Credential details:/i })).toHaveLength(profile.certifications.length);
-    expect(screen.getByText(`Earlier certificates (${profile.certifications.length - 3})`)).toBeInTheDocument();
-    expect(screen.getByText("Excellent · 95/100")).toBeInTheDocument();
-    expect(screen.getByText("Distinction · 88.41/100")).toBeInTheDocument();
-  });
-
-  test("links each certificate to its recorded credential destination", () => {
-    const { container } = render(<PortfolioHome />);
-    const links = screen.getAllByRole("link", { name: /Credential details:/i });
-    expect(links.map((link) => link.getAttribute("href"))).toEqual(profile.certifications.map((item) => item.url));
-    links.forEach((link) => {
-      expect(link).toHaveAttribute("target", "_blank");
-      expect(link.getAttribute("rel")).toMatch(/noopener|noreferrer/);
-    });
-    expect(container.querySelector('a[download]')).not.toBeInTheDocument();
   });
 
   test("keeps unsupported integration relations as plain text and publishes three writing rows", () => {

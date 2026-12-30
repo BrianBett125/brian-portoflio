@@ -20,6 +20,7 @@ export default function ProjectScreenshot({ screenshots, sizes, className }: Pro
         width={1440}
         height={900}
         sizes={sizes}
+        unoptimized
         loading="lazy"
       />
       <Image
@@ -29,6 +30,7 @@ export default function ProjectScreenshot({ screenshots, sizes, className }: Pro
         width={390}
         height={844}
         sizes={sizes}
+        unoptimized
         loading="lazy"
       />
     </span>
