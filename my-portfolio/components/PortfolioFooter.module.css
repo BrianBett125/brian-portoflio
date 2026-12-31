@@ -2,7 +2,7 @@
 .main, .bottom { width: min(calc(100% - 2 * var(--page-gutter)), var(--container-wide)); margin: 0 auto; }
 .main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-8) 0; }
 .summary { display: grid; align-content: start; justify-items: start; gap: var(--space-2); }
-.brand { display: inline-flex; min-height: 44px; align-items: center; color: var(--foreground); font-size: var(--font-size-sm); font-weight: 650; text-decoration: none; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-primary); font-size: var(--font-size-sm); font-weight: 650; text-decoration: none; }
 .summary p { max-width: 400px; margin: 0; color: var(--text-secondary); font-size: var(--font-size-xs); line-height: var(--line-height-body); }
 .summary > span, .summary > a:not(.brand) { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; }
 .summary svg, .column svg { width: 16px; height: 16px; }

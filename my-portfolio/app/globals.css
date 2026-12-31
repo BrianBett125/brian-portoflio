@@ -74,33 +74,6 @@
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-space: clamp(4rem, 8vw, 7rem);
 
-  /* Compatibility aliases retained while page modules migrate to semantic roles. */
-  --color-bg: var(--canvas);
-  --color-bg-secondary: var(--canvas-raised);
-  --color-surface: var(--surface);
-  --color-primary: var(--brand);
-  --color-primary-glow: var(--brand-bright);
-  --color-accent: var(--accent);
-  --color-action: var(--action);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-border: var(--border-subtle);
-  --color-border-hover: var(--border-strong);
-  --status-success: var(--success);
-  --status-warning: var(--warning);
-  --status-error: var(--error);
-  --background: var(--canvas);
-  --background-secondary: var(--canvas-raised);
-  --surface-2: var(--surface);
-  --foreground: var(--text-primary);
-  --foreground-secondary: var(--text-secondary);
-  --accent-primary: var(--brand);
-  --accent-secondary: var(--brand-bright);
-  --accent-tertiary: var(--accent);
-  --accent-primary-strong: var(--brand-bright);
-  --accent-tertiary-strong: var(--accent);
-  --radius-small: var(--radius-control);
-  --radius-large: var(--radius-card);
   color-scheme: dark;
 }
 
@@ -138,19 +111,19 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-background-secondary: var(--background-secondary);
-  --color-card: var(--surface-2);
-  --color-foreground: var(--foreground);
-  --color-foreground-secondary: var(--foreground-secondary);
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-tertiary: var(--accent-tertiary);
-  --color-accent-primary-strong: var(--accent-primary-strong);
-  --color-accent-tertiary-strong: var(--accent-tertiary-strong);
-  --color-status-success: var(--status-success);
-  --color-status-warning: var(--status-warning);
-  --color-status-error: var(--status-error);
+  --color-background: var(--canvas);
+  --color-background-secondary: var(--canvas-raised);
+  --color-card: var(--surface);
+  --color-foreground: var(--text-primary);
+  --color-foreground-secondary: var(--text-secondary);
+  --color-accent-primary: var(--brand);
+  --color-accent-secondary: var(--brand-bright);
+  --color-accent-tertiary: var(--accent);
+  --color-accent-primary-strong: var(--brand-bright);
+  --color-accent-tertiary-strong: var(--accent);
+  --color-status-success: var(--success);
+  --color-status-warning: var(--warning);
+  --color-status-error: var(--error);
   --color-action: var(--action);
   --color-action-foreground: var(--action-foreground);
   --font-sans: var(--font-geist-sans);

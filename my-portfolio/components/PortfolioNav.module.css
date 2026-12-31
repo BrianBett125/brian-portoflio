@@ -1,12 +1,12 @@
 .header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--canvas) 94%, transparent); backdrop-filter: blur(16px); }
 .inner { position: relative; display: flex; width: min(calc(100% - 2 * var(--page-gutter)), var(--container-wide)); min-height: 72px; align-items: center; justify-content: space-between; gap: var(--space-5); margin: 0 auto; }
-.brand { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; gap: var(--space-3); color: var(--foreground); font-size: 15px; font-weight: 680; letter-spacing: -.03em; line-height: 1.2; text-decoration: none; }
+.brand { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; gap: var(--space-3); color: var(--text-primary); font-size: 15px; font-weight: 680; letter-spacing: -.03em; line-height: 1.2; text-decoration: none; }
 .brandMark { width: 36px; height: 36px; border: 1px solid var(--border-strong); border-radius: 50%; object-fit: cover; }
 .brandCopy { display: grid; gap: var(--space-1); }
-.brandCopy small { color: var(--foreground-secondary); font-size: 9px; font-weight: 600; letter-spacing: .04em; }
+.brandCopy small { color: var(--text-secondary); font-size: 9px; font-weight: 600; letter-spacing: .04em; }
 .links { display: flex; align-items: center; gap: clamp(var(--space-3), 1.8vw, var(--space-6)); }
 .links a { position: relative; display: inline-flex; min-height: 44px; align-items: center; color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; transition: color var(--motion-fast) ease; }
-.links a:hover, .links a[aria-current="location"] { color: var(--foreground); }
+.links a:hover, .links a[aria-current="location"] { color: var(--text-primary); }
 .activeIndicator { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; border-radius: var(--radius-pill); background: var(--action); }
 .links a.contactCta { min-height: 36px; padding: 0 var(--space-3); border: 1px solid var(--action); border-radius: var(--radius-control); background: var(--action); color: var(--action-foreground); font-weight: 650; }
 .links a.contactCta:hover, .links a.contactCta[aria-current="location"] { border-color: var(--action-hover); background: var(--action-hover); color: var(--action-foreground); }

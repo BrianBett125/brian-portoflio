@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/contact-validation";
-import { contactRateLimiter } from "@/lib/rate-limit";
+import { checkContactRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
     const forwardedFor = request.headers?.get("x-forwarded-for");
     const clientKey = forwardedFor?.split(",")[0]?.trim() || request.headers?.get("x-real-ip") || "unknown";
-    const rateLimit = contactRateLimiter(clientKey);
+    const rateLimit = await checkContactRateLimit(clientKey);
     if (!rateLimit.allowed) {
       return NextResponse.json(
         { error: "Too many messages. Please try again in a minute." },

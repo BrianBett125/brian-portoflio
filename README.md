@@ -6,12 +6,14 @@ The application lives in [`my-portfolio/`](my-portfolio/README.md).
 
 ## Features
 
-- Dark-only editorial design system with semantic CSS tokens and Geist Sans / Geist Mono
+- Dark-first design system with semantic CSS tokens, Geist Sans / Geist Mono, and a persistent light/dark theme toggle
 - Interactive generic request-flow simulation (`Client → API → Authentication → Database → Background job → Response`)
-- Selected work and six-project archive with technology filtering and case-study pages
+- Selected work and six-project archive with technology filtering, case-study pages, and prev/next navigation
 - Experience timeline, education and certification credentials, categorized toolbox with project evidence links, and integration cards
-- MDX writing archive with tags, UTC dates, reading time, sticky table of contents, RSS feed, and prev/next navigation
-- Validated contact form with Resend delivery and `mailto:` fallback
+- MDX writing archive with tags, UTC dates, reading time, reading progress indicator, sticky table of contents, RSS feed, and prev/next navigation
+- Server-fetched GitHub activity widget showing public repositories from the GitHub API (with graceful fallback)
+- Read-only interactive quick terminal (`help`, `about`, `projects`, `stack`, `contact`, `clear`)
+- Validated contact form with Resend delivery, `mailto:` fallback, and optional Upstash Redis REST distributed rate limiting
 - Lazy-loaded `Cmd/Ctrl+K` command palette
 - SEO metadata, canonical URLs, dynamic Open Graph images, sitemap, robots.txt, and JSON-LD
 - Private NextAuth-gated `/analytics` route (shows an explicit empty state when no analytics source is connected)
