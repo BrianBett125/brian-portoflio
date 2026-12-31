@@ -39,6 +39,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className={`page-container ${styles.section}`} aria-labelledby="experience-title">
       <header className={styles.heading}>
+        <p className={styles.sectionEyebrow}>02 / Career</p>
         <h2 id="experience-title" className="section-title">{homeCopy.experienceTitle}</h2>
         <p>{homeCopy.experienceDescription}</p>
       </header>

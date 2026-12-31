@@ -6,10 +6,10 @@
 .heading p { max-width: 660px; margin: var(--space-5) 0 0; color: var(--text-secondary); font-size: clamp(var(--font-size-base), 1.7vw, 19px); line-height: 1.7; }
 .filterBar { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-4) 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 .filterControl { display: grid; gap: var(--space-2); color: var(--text-secondary); font-size: var(--font-size-xs); }
-.filterControl select { min-width: 240px; min-height: 44px; padding: 0 42px 0 var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-medium); background: var(--surface-elevated); color: var(--text-primary); font: inherit; font-size: var(--font-size-label); }
+.filterControl select { min-width: 240px; min-height: 44px; padding: 0 42px 0 var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--surface-elevated); color: var(--text-primary); font: inherit; font-size: var(--font-size-label); }
 .filterControl select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .resultCount { margin: 0 0 var(--space-1); color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--font-size-xs); }
-.emptyState { display: grid; justify-items: start; gap: var(--space-3); padding: clamp(var(--space-6), 7vw, var(--space-12)); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--surface-subtle); }
+.emptyState { display: grid; justify-items: start; gap: var(--space-3); padding: clamp(var(--space-6), 7vw, var(--space-12)); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--surface); }
 .emptyState h2, .emptyState p { margin: 0; }
 .emptyState h2 { color: var(--text-primary); font-size: clamp(20px, 3vw, 28px); letter-spacing: -.04em; }
 .emptyState p { color: var(--text-secondary); line-height: 1.6; }

@@ -110,6 +110,14 @@
   filter: invert(1);
 }
 
+:root[data-theme="light"] img[src="/logos/technologies/nextdotjs.svg"] {
+  filter: invert(1);
+}
+
+:root[data-theme="light"] img[src="/logos/technologies/github.svg"] {
+  filter: none;
+}
+
 @theme inline {
   --color-background: var(--canvas);
   --color-background-secondary: var(--canvas-raised);

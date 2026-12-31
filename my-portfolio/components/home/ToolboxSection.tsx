@@ -19,6 +19,7 @@ export default function ToolboxSection({
   return (
     <section id="toolbox" className={`page-container ${styles.section}`} aria-labelledby="toolbox-title">
       <header className={styles.heading}>
+        <p className={styles.sectionEyebrow}>04 / Capabilities</p>
         <h2 id="toolbox-title" className="section-title">{homeCopy.toolboxTitle}</h2>
         <p>{homeCopy.toolboxDescription}</p>
       </header>

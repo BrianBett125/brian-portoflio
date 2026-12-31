@@ -57,6 +57,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
   return (
     <section id="work" className={`page-container ${styles.section}`} aria-labelledby="work-title">
       <header className={styles.heading}>
+        <p className={styles.sectionEyebrow}>01 / Featured</p>
         <h2 id="work-title" className="section-title">{homeCopy.workTitle}</h2>
         <p>{homeCopy.workDescription}</p>
       </header>

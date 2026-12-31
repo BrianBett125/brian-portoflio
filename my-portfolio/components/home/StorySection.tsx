@@ -8,6 +8,7 @@ export default function StorySection() {
   return (
     <section id="about" className={`page-container ${styles.section} ${styles.storyGrid}`} aria-labelledby="about-title">
       <header className={styles.heading}>
+        <p className={styles.sectionEyebrow}>05 / Approach</p>
         <h2 id="about-title" className="section-title">{homeCopy.storyTitle}</h2>
         <p>{homeCopy.storyDescription}</p>
       </header>

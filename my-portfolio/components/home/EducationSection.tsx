@@ -27,6 +27,7 @@ export default function EducationSection({
   return (
     <section id="education" className={`page-container ${styles.section}`} aria-labelledby="education-title">
       <header className={styles.heading}>
+        <p className={styles.sectionEyebrow}>03 / Credentials</p>
         <h2 id="education-title" className="section-title">{title}</h2>
       </header>
       {layout === "experience" ? (
