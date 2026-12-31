@@ -5,7 +5,7 @@ export type SkillGroup = {
 
 export const skillGroups = [
   { title: "Languages", tools: ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL"] },
-  { title: "Backend", tools: ["Django", "Spring Boot", "Flask", "REST APIs", "Authentication", "M-Pesa", "RADIUS"] },
+  { title: "Backend", tools: ["Django", "Spring Boot", "Flask", "REST APIs", "Authentication"] },
   { title: "Frontend", tools: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
   { title: "Databases", tools: ["PostgreSQL", "MySQL", "SQLite", "Supabase"] },
   { title: "Cloud & DevOps", tools: ["Docker", "CI/CD", "AWS", "Linux", "Shell", "Vercel", "WireGuard"] },

@@ -59,15 +59,13 @@ describe("recruiter profile content", () => {
       "Safaricom M-Pesa",
       "Africa's Talking",
       "MikroTik",
-      "WhatsApp",
       "Google",
     ]);
     expect(profile.connectedPlatforms.map((platform) => platform.detail)).toEqual([
-      "Billing payments",
-      "SMS alerts",
-      "Hotspot billing",
-      "Device share sheet",
-      "OAuth sign-in",
+      "Ikonex Systems · payment integration",
+      "Ikonex Systems · configurable SMS alerts",
+      "Ikonex Systems · hotspot network access",
+      "Maarifa · OAuth sign-in",
     ]);
     profile.connectedPlatforms.forEach((platform) => {
       const hasLogo = Boolean(platform.logo);
@@ -78,7 +76,7 @@ describe("recruiter profile content", () => {
   test("documents the supported platform integrations in their project content", () => {
     expect(profile.experience[0].highlights.join(" ")).toMatch(/SMS alerts.*Africa's Talking/);
     expect(getProjectBySlug("maarifa")?.architecture.join(" ")).toMatch(/Optional Google and GitHub OAuth sign-in/);
-    expect(getProjectBySlug("nail-it")?.architecture.join(" ")).toMatch(/Web Share API.*WhatsApp or email/);
+    expect(getProjectBySlug("nail-it")?.architecture.join(" ")).toMatch(/Web Share API.*desktop falls back to copying/);
   });
 
   test("links every certification to its certificate document, not an issuer homepage", () => {
@@ -122,17 +120,8 @@ describe("recruiter profile content", () => {
     expect(project?.architecture.length).toBeGreaterThan(0);
   });
 
-  test("keeps private billing work as a generic, non-routable simulation", () => {
-    const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
-
-    expect(simulation).toMatchObject({
-      title: "Internet billing system",
-      visibility: "simulation",
-      category: "Simulation",
-    });
-    expect(simulation?.githubLink).toBeUndefined();
-    expect(simulation?.liveDemoLink).toBeUndefined();
-    expect(simulation?.architecture.join(" ")).toContain("Simulation:");
+  test("keeps Ikonex billing work out of project content", () => {
+    expect(projects.some((project) => project.slug.includes("billing"))).toBe(false);
     expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
   });
 });

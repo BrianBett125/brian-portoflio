@@ -4,21 +4,19 @@ import { useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
+import { requestTraceNodes } from "@/src/content/request-trace";
 
-type Outcome = "idle" | "running" | "success" | "duplicate" | "timeout";
-type Palette = { primary: string; glow: string; border: string };
+type Palette = { glow: string; border: string; action: string };
 
 function TraceGeometry({
   activeIndex,
   runId,
   running,
-  outcome,
   palette,
 }: {
   activeIndex: number;
   runId: number;
   running: boolean;
-  outcome: Outcome;
   palette: Palette;
 }) {
   const packet = useRef<THREE.Group>(null);
@@ -26,8 +24,8 @@ function TraceGeometry({
   const runRef = useRef(runId);
   const stepRef = useRef(activeIndex);
   const { viewport } = useThree();
-  const stagePoints = Array.from({ length: 7 }, (_, index) => new THREE.Vector3(
-    (index / 6 - 0.5) * viewport.width * 0.86,
+  const stagePoints = Array.from({ length: requestTraceNodes.length }, (_, index) => new THREE.Vector3(
+    (index / (requestTraceNodes.length - 1) - 0.5) * viewport.width * 0.86,
     viewport.height * 0.42 + Math.sin(index * 1.12) * viewport.height * 0.018,
     Math.sin(index * 0.8) * 0.14,
   ));
@@ -53,18 +51,18 @@ function TraceGeometry({
     packet.current.scale.setScalar(running ? 1 + Math.sin(state.clock.elapsedTime * 7) * 0.12 : 1);
   });
 
-  const finishColor = outcome === "success" ? palette.primary : palette.glow;
+  const finishColor = palette.action;
 
   return (
     <>
       {stagePoints.slice(0, -1).map((point, index) => {
-        const completed = index < activeIndex || outcome === "success";
+        const completed = index < activeIndex;
         const active = running && index === activeIndex;
         return (
           <Line
             key={index}
             points={[point, stagePoints[index + 1]]}
-            color={completed || active ? palette.glow : palette.border}
+            color={active ? palette.action : completed ? palette.glow : palette.border}
             lineWidth={active ? 1.8 : 1.1}
             transparent
             opacity={active ? 0.95 : completed ? 0.78 : 0.52}
@@ -77,7 +75,7 @@ function TraceGeometry({
           <mesh position={nodePoints[index]}>
             <torusGeometry args={[index <= activeIndex ? nodeRadius * 1.08 : nodeRadius * 0.92, nodeRadius * 0.07, 5, 32]} />
             <meshBasicMaterial
-              color={index <= activeIndex ? palette.glow : palette.border}
+              color={index === activeIndex ? palette.action : index < activeIndex ? palette.glow : palette.border}
               transparent
               opacity={index <= activeIndex ? 0.82 : 0.6}
             />
@@ -102,13 +100,11 @@ export default function SignalScene({
   activeIndex,
   runId,
   running,
-  outcome,
   palette,
 }: {
   activeIndex: number;
   runId: number;
   running: boolean;
-  outcome: Outcome;
   palette: Palette;
 }) {
   return (
@@ -124,7 +120,6 @@ export default function SignalScene({
         activeIndex={activeIndex}
         runId={runId}
         running={running}
-        outcome={outcome}
         palette={palette}
       />
     </Canvas>

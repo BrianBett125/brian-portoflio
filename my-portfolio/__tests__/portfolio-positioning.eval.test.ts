@@ -29,15 +29,19 @@ describe("portfolio positioning eval", () => {
     ]);
   });
 
-  test("the portfolio presents billing work as a client-safe generic simulation", () => {
+  test("the portfolio keeps Ikonex billing contribution under the Ikonex role", () => {
     const { container } = render(createElement(PortfolioHome));
-    const simulation = screen.getByRole("heading", { name: "Internet billing system" }).closest("[data-project-slug]");
+    const work = container.querySelector("#work");
+    const ikonex = container.querySelector("#experience article");
 
-    expect(simulation).toHaveTextContent("Simulation");
-    expect(simulation).toHaveTextContent("No client data");
-    expect(simulation).not.toHaveTextContent(profile.experience[0].summary);
-    expect(simulation).not.toHaveTextContent(/FreeRADIUS|MikroTik|M-Pesa|WireGuard|UAT/);
-    expect(simulation).not.toHaveTextContent(/TODO|\[TODO:/i);
-    expect(container.querySelector("#work")).toHaveTextContent("Polling App");
+    expect(work).toHaveTextContent("Polling App");
+    expect(work?.querySelectorAll("[data-project-slug]")).toHaveLength(4);
+    expect(work).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik/i);
+    expect(ikonex).toHaveTextContent("Ikonex Systems");
+    expect(ikonex).toHaveTextContent(profile.experience[0].summary);
+    expect(container.querySelector("#about")).not.toHaveTextContent(/billing/i);
+    expect(container.querySelector("#toolbox")).not.toHaveTextContent("WhatsApp");
+    expect(profile.valueStatement).not.toMatch(/billing/i);
+    expect(profile.now.currentFocus).not.toMatch(/billing/i);
   });
 });

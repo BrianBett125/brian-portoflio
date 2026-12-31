@@ -1,7 +1,6 @@
 export type Project = {
   slug: string;
   title: string;
-  visibility?: "public" | "simulation";
   homeOrder?: number;
   homeYear?: string;
   description: string;
@@ -124,7 +123,7 @@ export const projects: Project[] = [
     title: "Nail It",
     homeOrder: 4,
     homeYear: "2024",
-    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, CSV reports, and a share sheet for WhatsApp or email.",
+    description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, CSV reports, and device-based stock-summary sharing.",
     problem: "Construction teams need to record material quantities, units, and dates by site and spot low stock.",
     keyDecisions: ["Record materials by site, quantity, unit, and date, then surface low-stock alerts."],
     engineeringDecision: "Record materials by site, quantity, unit, and date, then surface low-stock alerts.",
@@ -155,7 +154,7 @@ export const projects: Project[] = [
       "JavaScript, HTML, and CSS application with Firebase.",
       "Material records include site, quantity, unit, and date.",
       "Role-based access, low-stock alerts, and CSV reports.",
-      "Stock summaries use the Web Share API on supported devices, where WhatsApp or email can be selected as a share target; desktop falls back to copying the summary.",
+      "Stock summaries use the Web Share API on supported devices; desktop falls back to copying the summary.",
     ],
     category: "Operations tool",
     githubLink: "https://github.com/BrianBett125/Nail_It",
@@ -263,22 +262,6 @@ export const projects: Project[] = [
       alt: "Brian Bett's live software-engineering portfolio homepage.",
     },
   },
-  {
-    slug: "internet-billing-simulation",
-    title: "Internet billing system",
-    visibility: "simulation",
-    homeOrder: 0,
-    description: "Simulation of a generic hotspot purchase and access flow.",
-    problem: "Show the shape of a payment-to-access workflow without representing a client system.",
-    keyDecisions: ["A duplicate payment callback is a no-op.", "A payment timeout grants no access."],
-    engineeringDecision: "Grant access only after confirmed payment; treat duplicate callbacks as no-ops.",
-    techStack: [],
-    whyThisStack: [],
-    solution: "A generic diagram moves from subscriber and payment through billing and network access.",
-    impact: "The simulation demonstrates successful, duplicate-callback, and timeout outcomes.",
-    architecture: ["Simulation: Subscriber → M-Pesa STK push → Payment callback → Billing service → FreeRADIUS → MikroTik → Online."],
-    category: "Simulation",
-  },
 ];
 
 const TODO_MARKER = "[TODO:";
@@ -293,7 +276,7 @@ function hasUnverifiedValue(value: string | string[] | undefined): boolean {
  * their descriptions, technology choices, and outcomes are verified.
  */
 export function isPublishedProject(project: Project): boolean {
-  return project.visibility !== "simulation" && ![
+  return ![
     project.problem,
     project.solution,
     project.impact,

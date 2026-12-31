@@ -3,16 +3,17 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { motionTokens } from "@/src/content/design-system";
 import {
-  initialPaymentTraceState,
-  paymentTraceCopy,
-  paymentTraceExplanations,
-  paymentTraceNodes,
-  paymentTraceReducer,
-  type PaymentTraceNodeId,
-  type PaymentTraceScenario,
-} from "@/src/content/payment-trace";
+  initialRequestTraceState,
+  requestTraceCopy,
+  requestTraceExplanations,
+  requestTraceNodes,
+  requestTraceReducer,
+  type RequestTraceNodeId,
+  type RequestTraceScenario,
+} from "@/src/content/request-trace";
 import styles from "./RequestTrace.module.css";
 
 const SignalScene = dynamic(() => import("./SignalScene"), { ssr: false });
@@ -75,31 +76,33 @@ function stateLabel(
   index: number,
   activeIndex: number,
   status: string,
+  scenario: RequestTraceScenario | null,
 ): string {
+  if (scenario === "duplicate" && index === 4) return "Skipped";
   if (index < activeIndex) return "Done";
   if (index > activeIndex || activeIndex < 0) return "Waiting";
-  if (status === "success") return "Approved";
-  if (status === "duplicate") return "Duplicate no-op";
+  if (status === "success") return "Returned";
+  if (status === "duplicate") return "Reused";
   if (status === "timeout") return "Timed out";
-  return "Current step";
+  return "In progress";
 }
 
-function outcomeText(status: string): string {
-  if (status === "success") return "Confirmed · access shown online in this simulation.";
-  if (status === "duplicate") return "Duplicate callback · no second grant is issued.";
-  if (status === "timeout") return "Payment timeout · no access is granted.";
-  if (status === "running") return "Simulation in progress.";
-  return "Ready · generic simulation, no client system or live data.";
+function outcomeText(status: string): { icon: string; message: string } {
+  if (status === "success") return { icon: "✓", message: "Request completed · response returned in this simulation." };
+  if (status === "duplicate") return { icon: "↻", message: "Duplicate request · existing response returned; background job skipped." };
+  if (status === "timeout") return { icon: "!", message: "Request timed out · no response returned." };
+  if (status === "running") return { icon: "→", message: "Request in progress." };
+  return { icon: "·", message: "Ready · generic request simulation, no live system or data." };
 }
 
 export default function RequestTrace() {
-  const [state, dispatch] = useReducer(paymentTraceReducer, initialPaymentTraceState);
+  const [state, dispatch] = useReducer(requestTraceReducer, initialRequestTraceState);
   const traceRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
   const [wideViewport, setWideViewport] = useState(false);
   const [webglAvailable, setWebglAvailable] = useState(false);
-  const [scenePalette, setScenePalette] = useState<{ primary: string; glow: string; border: string } | null>(null);
+  const [scenePalette, setScenePalette] = useState<{ glow: string; border: string; action: string } | null>(null);
   const reducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
@@ -142,15 +145,15 @@ export default function RequestTrace() {
     if (!target) return;
     const styles = getComputedStyle(target);
     setScenePalette({
-      primary: styles.getPropertyValue("--color-primary").trim(),
       glow: styles.getPropertyValue("--color-primary-glow").trim(),
       border: styles.getPropertyValue("--color-border").trim(),
+      action: styles.getPropertyValue("--color-action").trim(),
     });
   }, []);
 
   useEffect(() => {
     if (!inView || state.autoplayStarted) return;
-    dispatch({ type: "start", scenario: "payment", autoplay: true, reducedMotion });
+    dispatch({ type: "start", scenario: "request", autoplay: true, reducedMotion });
   }, [inView, reducedMotion, state.autoplayStarted]);
 
   useEffect(() => {
@@ -160,16 +163,16 @@ export default function RequestTrace() {
       return;
     }
     if (!inView) return;
-    const timer = window.setTimeout(() => dispatch({ type: "tick" }), motionTokens.duration.slow);
+    const timer = window.setTimeout(() => dispatch({ type: "tick" }), 720);
     return () => window.clearTimeout(timer);
   }, [inView, reducedMotion, state.activeIndex, state.status]);
 
-  const selectedNode = paymentTraceExplanations[state.selectedNode];
+  const selectedNode = requestTraceExplanations[state.selectedNode];
   const device = typeof navigator === "undefined" ? null : navigator as Navigator & { deviceMemory?: number };
   const canRenderScene = !reducedMotion && inView && pageVisible && wideViewport && webglAvailable && scenePalette !== null &&
     (device?.deviceMemory === undefined || device.deviceMemory >= 4) &&
     (device?.hardwareConcurrency === undefined || device.hardwareConcurrency >= 4);
-  const run = (scenario: PaymentTraceScenario) => {
+  const run = (scenario: RequestTraceScenario) => {
     dispatch({ type: "start", scenario, reducedMotion });
   };
 
@@ -177,15 +180,15 @@ export default function RequestTrace() {
     <section className={styles.trace} aria-labelledby="request-trace-title">
       <div className={styles.heading}>
         <div>
-          <p className={styles.label}>{paymentTraceCopy.label}</p>
-          <h2 id="request-trace-title">{paymentTraceCopy.title}</h2>
-          <p className={styles.intro}>{paymentTraceCopy.intro}</p>
+          <p className={styles.label}>{requestTraceCopy.label}</p>
+          <h2 id="request-trace-title">{requestTraceCopy.title}</h2>
+          <p className={styles.intro}>{requestTraceCopy.intro}</p>
         </div>
-        <p className={styles.disclosure}>{paymentTraceCopy.disclosure}</p>
+        <p className={styles.disclosure}>{requestTraceCopy.disclosure}</p>
       </div>
 
-      <div className={styles.controls} role="group" aria-label="Payment simulation scenarios">
-        {paymentTraceCopy.controls.map((control, index) => (
+      <div className={styles.controls} role="group" aria-label="Request simulation scenarios">
+        {requestTraceCopy.controls.map((control, index) => (
           <button
             key={control.scenario}
             type="button"
@@ -204,34 +207,34 @@ export default function RequestTrace() {
               activeIndex={state.activeIndex}
               runId={state.runId}
               running={state.status === "running"}
-              outcome={state.status}
               palette={scenePalette}
             />
           </div>
         )}
-        <ol className={styles.path} aria-label="Subscriber to online access simulation">
-          {paymentTraceNodes.map((node, index) => {
-            const currentState = stateLabel(index, state.activeIndex, state.status);
+        <ol className={styles.path} aria-label="Client request path simulation">
+          {requestTraceNodes.map((node, index) => {
+            const currentState = stateLabel(index, state.activeIndex, state.status, state.scenario);
             const isCurrent = index === state.activeIndex;
+            const isSkipped = state.scenario === "duplicate" && index === 4;
             const isSelected = node.id === state.selectedNode;
             const edgeComplete = index < state.activeIndex;
-            const edgeActive = index === state.activeIndex && index < paymentTraceNodes.length - 1 && state.runId > 0 && state.status === "running";
+            const edgeActive = index === state.activeIndex && index < requestTraceNodes.length - 1 && state.runId > 0 && state.status === "running";
             return (
               <li className={styles.pathItem} key={node.id}>
                 <button
                   type="button"
                   className={styles.node}
-                  data-state={isCurrent ? state.status : index < state.activeIndex ? "complete" : "waiting"}
+                  data-state={isSkipped ? "skipped" : isCurrent ? state.status : index < state.activeIndex ? "complete" : "waiting"}
                   aria-pressed={isSelected}
                   aria-current={isCurrent ? "step" : undefined}
                   aria-describedby="trace-node-instructions"
-                  onClick={() => dispatch({ type: "select-node", node: node.id as PaymentTraceNodeId })}
+                  onClick={() => dispatch({ type: "select-node", node: node.id as RequestTraceNodeId })}
                 >
                   <span className={styles.nodeIndex}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.nodeLabel}>{node.label}</span>
                   <span className={styles.nodeState}>{currentState}</span>
                 </button>
-                {index < paymentTraceNodes.length - 1 && (
+                {index < requestTraceNodes.length - 1 && (
                   <TraceConnector
                     index={index}
                     completed={edgeComplete}
@@ -248,10 +251,13 @@ export default function RequestTrace() {
 
         <div className={styles.footer}>
           <div className={styles.explanation} aria-live="polite" aria-atomic="true">
-            <span className={styles.detailLabel}>Selected step · {paymentTraceNodes.find((node) => node.id === state.selectedNode)?.label}</span>
+            <span className={styles.detailLabel}>Selected step · {requestTraceNodes.find((node) => node.id === state.selectedNode)?.label}</span>
             <p>{selectedNode.job} {selectedNode.protects}</p>
           </div>
-          <p className={`${styles.outcome} ${state.status === "success" ? styles.outcomeSuccess : state.status === "duplicate" ? styles.outcomeDuplicate : state.status === "timeout" ? styles.outcomeTimeout : ""}`} role="status">{outcomeText(state.status)}</p>
+          <p className={`${styles.outcome} ${state.status === "success" ? styles.outcomeSuccess : state.status === "duplicate" ? styles.outcomeDuplicate : state.status === "timeout" ? styles.outcomeTimeout : ""}`} role="status">
+            {state.status === "timeout" ? <ExclamationTriangleIcon aria-hidden="true" className={styles.warningIcon} /> : <span className={styles.outcomeIcon} aria-hidden="true">{outcomeText(state.status).icon}</span>}
+            {outcomeText(state.status).message}
+          </p>
         </div>
 
         <ol className={styles.log} aria-label="Simulation event log" aria-live="polite" aria-relevant="additions text">

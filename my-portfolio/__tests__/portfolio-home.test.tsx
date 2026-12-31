@@ -7,7 +7,7 @@ describe("resume portfolio home", () => {
   test("renders the requested sections and content-backed experience", () => {
     const { container } = render(<PortfolioHome />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Software that keeps work moving." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Backend systems that keep work moving." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Selected work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Toolbox" })).toBeInTheDocument();
@@ -32,17 +32,13 @@ describe("resume portfolio home", () => {
     });
   });
 
-  test("places five work items in the required order and links public projects", () => {
+  test("places the four selected projects in the required order and links their case studies", () => {
     const { container } = render(<PortfolioHome />);
     const items = Array.from(container.querySelectorAll<HTMLElement>("[data-project-slug]"));
     expect(items.map((item) => item.dataset.projectSlug)).toEqual([
-      "internet-billing-simulation", "polling-app", "maarifa", "skillup", "nail-it",
+      "polling-app", "maarifa", "skillup", "nail-it",
     ]);
-    expect(items[0]).toHaveTextContent("Simulation");
-    expect(items[0]).toHaveTextContent("No client data");
-    expect(items[0]).not.toHaveTextContent("15 modules covered by UAT");
-    expect(items[0]).not.toHaveTextContent("Ikonex");
-    items.slice(1).forEach((item) => {
+    items.forEach((item) => {
       expect(within(item).getByRole("link", { name: "Case study" })).toHaveAttribute(
         "href",
         `/projects/${item.dataset.projectSlug}`,
@@ -73,7 +69,7 @@ describe("resume portfolio home", () => {
     expect(within(about as HTMLElement).getByText("Own the outcome.")).toBeInTheDocument();
   });
 
-  test("keeps unsupported integrations as plain text and publishes three writing rows", () => {
+  test("lists supported integrations and publishes three writing rows", () => {
     const { container } = render(
       <PortfolioHome posts={[
         { slug: "one", title: "One", description: "First note.", date: "2026-01-01", tags: [], draft: false, readingTime: 4, toc: [] },
@@ -86,6 +82,7 @@ describe("resume portfolio home", () => {
     expect(container.querySelectorAll("#toolbox .toolButton").length).toBeGreaterThan(0);
     expect(container.querySelectorAll("#toolbox .toolStatic").length).toBeGreaterThan(0);
     profile.connectedPlatforms.forEach((platform) => expect(container.querySelector("#toolbox")?.textContent).toContain(platform.name));
+    expect(profile.connectedPlatforms.map((platform) => platform.name)).not.toContain("WhatsApp");
   });
 
   test("links each visible writing row to its article", () => {
@@ -111,13 +108,16 @@ describe("resume portfolio home", () => {
     expect(container.querySelectorAll('.workRow[data-project-slug="portfolio"]')).toHaveLength(0);
   });
 
-  test("renders a keyboard-operable payment simulation and contact paths", () => {
+  test("renders a keyboard-operable backend request simulation and contact paths", () => {
     render(<PortfolioHome />);
 
-    expect(screen.getByRole("heading", { name: "Follow a purchase to network access." })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Run payment" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Duplicate callback" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Payment timeout" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A request, from client to response." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send request" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send duplicate" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cause timeout" })).toBeInTheDocument();
+    ["Client", "API", "Authentication", "Database", "Background job", "Response"].forEach((label) => {
+      expect(screen.getByRole("button", { name: new RegExp(label) })).toBeInTheDocument();
+    });
     expect(screen.getByRole("list", { name: "Simulation event log" })).toHaveAttribute("aria-live", "polite");
     expect(screen.getAllByRole("link", { name: "Email me" })).toHaveLength(2);
     screen.getAllByRole("link", { name: "Email me" }).forEach((link) => expect(link).toHaveAttribute("href", `mailto:${profile.email}`));

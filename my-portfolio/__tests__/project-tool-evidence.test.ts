@@ -20,7 +20,7 @@ describe("shared portfolio content", () => {
     expect(projectToolEvidence.some((evidence) => evidence.projectSlug === "internet-billing-simulation")).toBe(false);
   });
 
-  test("does not route a generic billing simulation as a client case study", async () => {
+  test("does not route Ikonex billing work as a portfolio case study", async () => {
     expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
     expect((await getProjects()).some((project) => project.slug.includes("billing"))).toBe(false);
   });
