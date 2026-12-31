@@ -288,11 +288,13 @@ Status: Complete
 - `my-portfolio/components/ContactForm.tsx`, `PortfolioNav.tsx`, `CommandPalette.tsx`, and `PortfolioFooter.tsx` — accurate fallback state, route-change behavior, search semantics, and landmark names.
 - `my-portfolio/lib/contact-mailto.ts` — pure encoded contact draft URL helper.
 - Contact, navigation, command palette, and footer tests — updated regression coverage.
+- `my-portfolio/__tests__/contact-navigation.eval.test.tsx` — evaluates truthful fallback messaging, direct contact/footer destinations, and keyboard command navigation.
 - `docs/REDESIGN_PROGRESS.md` — resumable Phase 6 status.
 
 ### Verification
 - Commands/checks run:
   - `npm test -- --runInBand`
+  - `npm test -- --runInBand __tests__/contact-navigation.eval.test.tsx`
   - `npm run lint`
   - `npm run typecheck`
   - `npm run build`
@@ -303,7 +305,7 @@ Status: Complete
   - `git diff --check`
   - Independent cold Phase 6 review.
 - Results:
-  - Jest passed: 28 suites, 132 tests. Lint passed without diagnostics (Next reports the `next lint` deprecation notice). Typecheck passed. Production build passed and generated all 34 route entries.
+  - Jest passed: 29 suites, 135 tests, including the new 3-test contact/navigation evaluation. Lint passed without diagnostics (Next reports the `next lint` deprecation notice), and typecheck passed. The production build passed before the test-only evaluation was added; the application source did not change afterward.
   - All 22 checked routes returned below 400. The three responsive pages × nine widths (27 checks) had no horizontal overflow. Mobile navigation opened, and command-palette navigation to `/projects` closed the menu after the route change. No browser errors were observed.
   - With `RESEND_API_KEY` and `RESEND_FROM_EMAIL` empty, the production contact endpoint returned `503` with `fallback: "mailto"`; no email was sent. Contact form validation, pending, provider-confirmed success, API-directed mailto fallback, and network-error states are covered by tests.
   - All checked GitHub and live project destinations returned HTTP 200 with page titles matching their expected destinations. The SkillUp source and live site retain their known mismatch and the portfolio labels that repository as related. LinkedIn returned HTTP 200 but served a reCAPTCHA page, so profile identity could not be verified.
