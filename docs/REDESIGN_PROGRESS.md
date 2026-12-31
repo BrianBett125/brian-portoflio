@@ -441,3 +441,19 @@ Status: Complete
 ### Outstanding issues
 - Google Drive credential landing pages returned 200 with matching titles, but anonymous access is inconclusive because sign-in markup was present. The 12 user-supplied URLs remain unchanged.
 - The six service integrations are Brian-supplied and are listed at a high level without project/employer attribution; the claims were not independently verified.
+
+## Phase 8 follow-up — experience presentation and live content verification
+Status: Complete
+
+### Findings
+- Compared Ikonex with the other five work entries. It already shares the same date column, role/company hierarchy, row spacing, and `ExperienceDetails` renderer; as the current position it also keeps its existing current-role badge and expanded presentation.
+- The Ikonex achievement items used custom checkmark markers while the other roles used standard list bullets. Normalized the markers to the shared experience list style, preserving the requested heading and all responsibility/achievement wording.
+- The three Education records, their exact values and placement, and all 12 certification URLs were already present in source and in the live portfolio.
+
+### Verification
+- Focused homepage/content checks passed: 3 suites, 30 tests before the marker change; after the change, the homepage and extension evaluation suites passed, 2 suites and 15 tests.
+- `npm run lint` passed with no diagnostics; Next displayed its existing `next lint` deprecation notice.
+- `npm run typecheck` passed.
+- Live homepage returned HTTP 200. Server-rendered HTML contains Education between Professional Experience and Toolbox and all three requested education titles and results.
+- Live `/about` returned HTTP 200 and contains all 12 exact supplied Google Drive URLs.
+- Anonymous Google Drive view/download access remains inconclusive; the prior audit observed sign-in markup. No supplied URL was changed.

@@ -51,6 +51,18 @@ describe("portfolio extension evaluation", () => {
     expect(profile.certifications).toHaveLength(12);
   });
 
+  test("formats Ikonex achievements with the same list markers as other experience entries", () => {
+    const { container } = render(<PortfolioHome />);
+    const role = container.querySelector("#experience-ikonex-systems");
+    const list = role?.querySelector(".experienceBody ul");
+
+    expect(role).toHaveTextContent("Key Achievements:");
+    expect(list).toBeInTheDocument();
+    expect(list).not.toHaveClass("experienceAchievements");
+    expect(list?.querySelector("span[aria-hidden='true']")).toBeNull();
+    expect(list?.querySelectorAll("li")).toHaveLength(8);
+  });
+
   test("shows every requested integration category without assigning private work to Ikonex", () => {
     const { container } = render(<PortfolioHome />);
     const cards = Array.from(container.querySelectorAll<HTMLElement>("#integrations [data-integration-name]"));

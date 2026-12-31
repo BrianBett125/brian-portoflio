@@ -24,12 +24,9 @@ function ExperienceDetails({
       {additionalSummary && <p>{additionalSummary}</p>}
       {highlightsTitle && <h4 className={styles.experienceHighlightsTitle}>{highlightsTitle}</h4>}
       {highlights.length > 0 && (
-        <ul className={highlightsTitle ? styles.experienceAchievements : undefined}>
+        <ul>
           {highlights.map((highlight) => (
-            <li key={highlight}>
-              {highlightsTitle && <span aria-hidden="true">✓</span>}
-              {highlight}
-            </li>
+            <li key={highlight}>{highlight}</li>
           ))}
         </ul>
       )}
