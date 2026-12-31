@@ -60,6 +60,23 @@
 .heroCopy { grid-column: span 5; min-width: 0; }
 .hero > :last-child { grid-column: span 7; }
 
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.heroEnter1 { animation: heroRise 420ms var(--motion-ease-out) 0ms both; }
+.heroEnter2 { animation: heroRise 480ms var(--motion-ease-out) 70ms both; }
+.heroEnter3 { animation: heroRise 480ms var(--motion-ease-out) 140ms both; }
+.heroEnter4 { animation: heroRise 480ms var(--motion-ease-out) 210ms both; }
+.heroEnter5 { animation: heroRise 480ms var(--motion-ease-out) 280ms both; }
+
 .heroIdentity { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
 .heroPortrait {
   width: 52px;
@@ -128,7 +145,8 @@
 .heroSocialLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .heroSocialLink img { display: block; flex: 0 0 auto; object-fit: contain; }
 .githubMark { filter: invert(1); }
-.heroSocialLink svg { width: 14px; height: 14px; color: var(--text-muted); }
+.heroSocialLink svg { width: 14px; height: 14px; color: var(--text-muted); transition: transform var(--motion-fast) ease, color var(--motion-fast) ease; }
+.heroSocialLink:hover svg { color: var(--brand-bright); transform: translate(2px, -2px); }
 .workList { display: grid; gap: 0; }
 .workRow {
   display: grid;
@@ -159,7 +177,9 @@
   padding: clamp(var(--space-5), 3vw, 28px);
 }
 .workScreenshotPlane { grid-column: span 5; min-width: 0; perspective: 1100px; transform-style: preserve-3d; }
-.workScreenshotLink { display: block; border-radius: var(--radius-card); text-decoration: none; }
+.workScreenshotLink { display: block; overflow: hidden; border-radius: var(--radius-card); text-decoration: none; }
+.workScreenshotLink img { transition: transform var(--motion-slow) var(--motion-ease-out); }
+.workScreenshotLink:hover img { transform: scale(1.03); }
 .workScreenshotLink:focus-visible { outline: 2px solid var(--canvas); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-ring); }
 .workScreenshotLink > .workScreenshot { display: block; min-height: 0; padding: 0; }
 .visualTop { display: flex; justify-content: space-between; gap: var(--space-3); color: var(--text-secondary); font-size: var(--font-size-xs); }
@@ -183,7 +203,8 @@
 .links { gap: var(--space-4); margin-top: var(--space-4); }
 .workList + .links { justify-content: flex-end; }
 .links a { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); color: var(--brand-bright); font-size: var(--font-size-xs); font-weight: 650; text-decoration: none; white-space: nowrap; }
-.links a svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.links a svg { width: 16px; height: 16px; flex: 0 0 auto; transition: transform var(--motion-fast) ease; }
+.links a:hover svg { transform: translate(2px, -1px); }
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .simulationLabel { display: inline-flex; width: fit-content; border: 1px solid var(--brand); border-radius: var(--radius-control); padding: var(--space-1) var(--space-2); color: var(--brand-bright); font-size: var(--font-size-caption); font-weight: 650; }
 .signalReveal { min-width: 0; }
@@ -367,7 +388,8 @@ details.experienceItem { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .signalReveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .workRow, .toolButton { transition: none; }
+  .heroEnter1, .heroEnter2, .heroEnter3, .heroEnter4, .heroEnter5 { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .workRow, .toolButton, .workScreenshotLink img, .links a svg, .heroSocialLink svg { transition: none; }
 }
 
 @media (max-width: 560px) {

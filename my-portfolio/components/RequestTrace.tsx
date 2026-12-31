@@ -138,7 +138,11 @@ export default function RequestTrace() {
   };
 
   return (
-    <section className={`ui-card ${styles.trace}`} aria-labelledby="request-trace-title">
+    <section
+      className={`ui-card ${styles.trace}`}
+      data-status={state.status}
+      aria-labelledby="request-trace-title"
+    >
       <div className={styles.heading}>
         <div>
           <p className={styles.label}>{requestTraceCopy.label}</p>
@@ -187,6 +191,14 @@ export default function RequestTrace() {
                   <span className={styles.nodeIndex}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.nodeLabel}>{node.label}</span>
                   <span className={styles.nodeState}>{currentState}</span>
+                  {isCurrent && !reducedMotion && (
+                    <motion.span
+                      layoutId="trace-active-ring"
+                      className={styles.activeRing}
+                      transition={motionTokens.spring}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
                 {index < requestTraceNodes.length - 1 && (
                   <TraceConnector
