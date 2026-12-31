@@ -29,7 +29,7 @@ describe("portfolio positioning eval", () => {
     ]);
   });
 
-  test("the portfolio keeps Ikonex billing contribution under the Ikonex role", () => {
+  test("the portfolio keeps Ikonex wording high-level and excludes implementation details", () => {
     const { container } = render(createElement(PortfolioHome));
     const work = container.querySelector("#work");
     const ikonex = container.querySelector("#experience article");
@@ -39,8 +39,10 @@ describe("portfolio positioning eval", () => {
     expect(work).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik/i);
     expect(ikonex).toHaveTextContent("Ikonex Systems");
     expect(ikonex).toHaveTextContent(profile.experience[0].summary);
+    expect(ikonex).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik|WireGuard|thousands|15 modules/i);
     expect(container.querySelector("#about")).not.toHaveTextContent(/billing/i);
-    expect(container.querySelector("#toolbox")).not.toHaveTextContent("WhatsApp");
+    expect(container.querySelector("#toolbox")).not.toHaveTextContent(/WhatsApp|FreeRADIUS|M-Pesa|MikroTik|WireGuard|AWS/i);
+    expect(container.querySelector("#integrations")).not.toHaveTextContent(/Ikonex|M-Pesa|MikroTik|Africa's Talking/i);
     expect(profile.valueStatement).not.toMatch(/billing/i);
     expect(profile.now.currentFocus).not.toMatch(/billing/i);
   });

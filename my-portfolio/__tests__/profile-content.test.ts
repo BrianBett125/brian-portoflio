@@ -7,6 +7,7 @@ import {
 } from "../src/content/profile";
 import { getProjectBySlug } from "../lib/projects";
 import { projects } from "../src/content/projects";
+import { skillGroups } from "../src/content/portfolio";
 
 describe("recruiter profile content", () => {
   test("contains the supplied identity, availability, and stack", () => {
@@ -54,29 +55,21 @@ describe("recruiter profile content", () => {
     expect(profile.certifications.filter((item) => item.url?.startsWith("/"))).toHaveLength(1);
   });
 
-  test("lists the connected platforms in the reference order", () => {
+  test("lists only project-verified integration services and avoids endorsement language", () => {
     expect(profile.connectedPlatforms.map((platform) => platform.name)).toEqual([
-      "Safaricom M-Pesa",
-      "Africa's Talking",
-      "MikroTik",
       "Google",
+      "GitHub",
     ]);
     expect(profile.connectedPlatforms.map((platform) => platform.detail)).toEqual([
-      "Payment integration",
-      "Configurable SMS alerts",
-      "Hotspot network access",
+      "OAuth sign-in",
       "OAuth sign-in",
     ]);
     expect(profile.connectedPlatforms.map((platform) => platform.context)).toEqual([
-      "Ikonex Systems · Software Engineer",
-      "Ikonex Systems · Software Engineer",
-      "Ikonex Systems · Software Engineer",
+      "Maarifa · project",
       "Maarifa · project",
     ]);
     expect(profile.connectedPlatforms.map((platform) => platform.contextHref)).toEqual([
-      "/#experience-ikonex-systems",
-      "/#experience-ikonex-systems",
-      "/#experience-ikonex-systems",
+      "/projects/maarifa",
       "/projects/maarifa",
     ]);
     profile.connectedPlatforms.forEach((platform) => {
@@ -85,8 +78,33 @@ describe("recruiter profile content", () => {
     });
   });
 
-  test("documents the supported platform integrations in their project content", () => {
-    expect(profile.experience[0].highlights.join(" ")).toMatch(/SMS alerts.*Africa's Talking/);
+  test("keeps Ikonex content at a high level and removes implementation associations", () => {
+    const currentRole = profile.experience[0];
+    const publicRoleText = [currentRole.summary, ...currentRole.highlights, ...(currentRole.tools ?? [])].join(" ");
+
+    expect(currentRole).toMatchObject({
+      company: "Ikonex Systems",
+      role: "Software Engineer",
+      location: "Nairobi, Kenya",
+      startDate: "Feb 2026",
+      endDate: "Present",
+    });
+    expect(currentRole.tools).toBeUndefined();
+    expect(publicRoleText).not.toMatch(/billing|FreeRADIUS|PostgreSQL|MikroTik|M-Pesa|Africa's Talking|WireGuard|Docker|CI\/CD|thousands|15 modules|latency|throughput|UAT/i);
+    expect(profile.connectedPlatforms.some((platform) => platform.context?.includes("Ikonex"))).toBe(false);
+  });
+
+  test("keeps every toolbox item backed by a project, the profile stack, or a role record", () => {
+    const projectTools = projects.flatMap((project) => project.techStack);
+    const roleTools = profile.experience.flatMap((role) => role.tools ?? []);
+    const supportedTools = new Set([...profile.stack, ...projectTools, ...roleTools].map((tool) => tool.toLowerCase()));
+    const toolboxTools = skillGroups.flatMap((group) => group.tools);
+
+    toolboxTools.forEach((tool) => expect(supportedTools.has(tool.toLowerCase())).toBe(true));
+    expect(toolboxTools).not.toContain("AWS");
+  });
+
+  test("documents public project integrations without employer attribution", () => {
     expect(getProjectBySlug("maarifa")?.architecture.join(" ")).toMatch(/Optional Google and GitHub OAuth sign-in/);
     expect(getProjectBySlug("nail-it")?.architecture.join(" ")).toMatch(/Web Share API.*desktop falls back to copying/);
   });

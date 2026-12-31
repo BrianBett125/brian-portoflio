@@ -37,7 +37,6 @@ export const toolboxGroups = skillGroups.map((group) => ({
   tools: group.tools.map((tool) => ({
     name: tool,
     projects: getProjectSlugsUsingTool(tool)
-      .filter((slug) => selectedWorkSlugs.includes(slug as typeof selectedWorkSlugs[number]))
       .flatMap((slug) => {
         const project = projects.find((item) => item.slug === slug);
         return project ? [{ slug: project.slug, title: project.title }] : [];

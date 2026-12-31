@@ -176,29 +176,27 @@
 .signalReveal[data-motion-ready="true"][data-visible="false"][data-variant="plane"][data-tilt="right"] { transform: perspective(1100px) rotateX(1.2deg) rotateY(4deg) scale(.98); }
 .signalReveal[data-motion-ready="true"][data-visible="true"][data-variant="plane"] { opacity: 1; transform: perspective(1100px) rotateX(0) rotateY(0) scale(1); transition: opacity var(--motion-slow) ease-out, transform var(--motion-slow) cubic-bezier(.2,.7,.2,1); }
 
-.experienceList { position: relative; display: grid; border-top: 1px solid var(--color-border); padding-left: var(--space-4); }
-.experienceList::before { position: absolute; top: 8px; bottom: 8px; left: 5px; width: 1px; background: var(--color-border); content: ""; }
-.experienceEntry { position: relative; }
-.experienceEntry::before { position: absolute; z-index: 2; top: 28px; left: -14px; width: 8px; height: 8px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--background); content: ""; transition: border-color var(--motion-standard) ease, background-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease; }
-.experienceEntry::after { position: absolute; z-index: 1; top: 32px; bottom: 0; left: -10px; width: 1px; background: var(--color-action); content: ""; opacity: 0; transform: scaleY(0); transform-origin: top; transition: opacity var(--motion-standard) ease, transform var(--motion-slow) ease-out; }
-.experienceEntry[data-visible="true"]::before { border-color: var(--color-action); background: var(--color-action); box-shadow: 0 0 12px color-mix(in srgb, var(--color-action) 42%, transparent); }
-.experienceEntry[data-visible="true"]::after { opacity: 1; transform: scaleY(1); box-shadow: 0 0 8px color-mix(in srgb, var(--color-action) 35%, transparent); }
-.experienceItem { border-bottom: 1px solid var(--color-border); padding: var(--space-5) 0; }
-.experienceSummary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4); align-items: start; cursor: pointer; list-style: none; }
+.experienceList { display: grid; border-top: 1px solid var(--color-border); }
+.experienceEntry { min-width: 0; border-bottom: 1px solid var(--color-border); }
+.experienceItem { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-10)); padding: clamp(var(--space-5), 3vw, var(--space-8)) 0; }
+details.experienceItem { display: block; }
+.experienceDateColumn { display: flex; align-items: flex-start; flex-direction: column; gap: var(--space-2); }
+.experienceDate { margin: 0; color: var(--foreground-secondary); font-family: var(--font-geist-mono), monospace; font-size: var(--font-size-xs); line-height: 1.6; }
+.experienceMain { min-width: 0; }
+.experienceHeader { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.experienceSummary { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-10)); cursor: pointer; list-style: none; }
 .experienceSummary::-webkit-details-marker { display: none; }
-.experienceSummary::after { content: "+"; grid-column: 2; grid-row: 1 / span 3; color: var(--color-primary-glow); font-size: 22px; }
-.experienceItem[open] .experienceSummary::after { content: "−"; }
-.experienceRole { margin: 0; color: var(--foreground); font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
-.experienceMeta { display: flex; min-width: 0; flex-wrap: wrap; grid-column: 1; gap: var(--space-1) var(--space-3); }
-.experienceCompany, .experienceDates { margin: 0; color: var(--foreground-secondary); font-size: var(--font-size-xs); }
-.experienceBody { max-width: 760px; padding: var(--space-4) var(--space-10) 0 0; }
+.experienceSummary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 5px; }
+.experienceRole { margin: 0; color: var(--foreground); font-size: clamp(18px, 2vw, 22px); font-weight: 660; letter-spacing: -.035em; }
+.experienceCompany { margin: 0; color: var(--foreground-secondary); font-size: var(--font-size-xs); }
+.experienceToggle { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-primary-glow); font-size: var(--font-size-xs); }
+.experienceToggle::after { margin-left: var(--space-2); color: var(--foreground-secondary); content: "+"; font-size: 18px; }
+.experienceItem[open] .experienceToggle::after { content: "−"; }
+.experienceExpanded { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-10)); }
+.experienceBody { grid-column: 2; max-width: 760px; padding-top: var(--space-3); }
 .experienceBody p { margin: 0; color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.65; }
 .experienceBody ul { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding-left: var(--space-5); color: var(--foreground-secondary); font-size: var(--font-size-label); line-height: 1.55; }
-.currentRole { border-left: 2px solid var(--status-success); padding-left: var(--space-4); }
-.currentBadge { display: inline-flex; width: fit-content; margin-top: var(--space-2); border: 1px solid color-mix(in srgb, var(--status-success) 50%, transparent); border-radius: var(--radius-small); padding: var(--space-1) var(--space-2); color: var(--status-success); font-size: var(--font-size-caption); }
-.moreExperience { margin-top: var(--space-2); }
-.moreExperience summary { min-height: 44px; align-content: center; color: var(--color-primary-glow); font-size: var(--font-size-xs); cursor: pointer; }
-.moreExperience ul { margin-top: var(--space-1); }
+.currentBadge { display: inline-flex; width: fit-content; min-height: 24px; align-items: center; border: 1px solid color-mix(in srgb, var(--status-success) 50%, transparent); border-radius: var(--radius-small); padding: var(--space-1) var(--space-2); color: var(--status-success); font-size: var(--font-size-caption); }
 
 .toolLayout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .toolGroup { min-width: 0; border-top: 1px solid var(--color-border); padding-top: var(--space-1); }
@@ -222,14 +220,16 @@
 .integrationHeading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
 .integrationBlock h2 { margin: 0; color: var(--foreground); font-size: clamp(20px, 2vw, var(--font-size-xl)); font-weight: 650; letter-spacing: -.035em; }
 .integrationBlock p { margin: 6px 0 0; color: var(--foreground-secondary); font-size: var(--font-size-label); line-height: 1.7; }
-.integrationGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 184px; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.integrationCard { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; flex-direction: column; align-items: flex-start; padding: var(--space-4); }
-.integrationLogo { width: auto; max-width: 140px; height: 42px; object-fit: contain; object-position: left center; }
-.googleIntegrationLogo { width: 42px; max-width: 42px; height: 42px; border-radius: var(--radius-control); background: var(--text-primary); padding: var(--space-1); object-fit: contain; object-position: center; }
-.integrationWordmark { display: flex; height: 42px; align-items: center; color: var(--foreground); font-size: var(--font-size-lg); font-weight: 650; letter-spacing: -.035em; }
-.integrationName { margin-top: var(--space-3); color: var(--foreground); font-size: 15px; font-weight: 650; letter-spacing: -.02em; }
-.integrationDetail { margin-top: var(--space-1); color: var(--foreground-secondary); font-size: var(--font-size-xs); line-height: 1.45; }
+.integrationGrid { display: grid; width: min(100%, 780px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.integrationCard { display: flex; min-width: 0; min-height: 180px; flex-direction: column; align-items: flex-start; padding: clamp(var(--space-4), 2.5vw, var(--space-6)); }
+.integrationIdentity { display: flex; min-height: 44px; align-items: center; gap: var(--space-3); }
+.integrationLogo { width: 34px; height: 34px; object-fit: contain; object-position: center; }
+.googleIntegrationLogo { border-radius: var(--radius-control); background: var(--text-primary); padding: var(--space-1); }
+.githubIntegrationLogo { filter: brightness(0) invert(1); }
+.integrationName { color: var(--foreground); font-size: var(--font-size-lg); font-weight: 650; letter-spacing: -.025em; }
+.integrationDetail { margin-top: var(--space-3); color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.5; }
 .integrationContext { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; padding-top: var(--space-2); color: var(--color-primary-glow); font-size: var(--font-size-caption); font-weight: 600; line-height: 1.4; text-decoration: none; }
+.integrationNote { max-width: 780px; margin: 0 0 var(--space-4) !important; font-size: var(--font-size-xs) !important; }
 .integrationContext:hover { text-decoration: underline; text-underline-offset: 3px; }
 .integrationContext:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
@@ -310,7 +310,7 @@
   .storyPortrait { max-width: 360px; }
   .workspace { max-width: 480px; }
   .learningGrid { grid-template-columns: minmax(0, 1fr); }
-  .integrationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 210px; }
+  .integrationGrid { width: 100%; }
 }
 
 @media (max-width: 560px) {
@@ -336,5 +336,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .signalReveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .experienceEntry::before, .experienceEntry::after, .workRow, .toolButton { transition: none; }
+  .workRow, .toolButton { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .experienceItem, .experienceSummary, .experienceExpanded { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .experienceDateColumn { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .experienceExpanded .experienceBody { grid-column: 1; padding-top: 0; }
+  .experienceHeader { align-items: flex-start; flex-direction: column; gap: var(--space-1); }
+  .integrationGrid { grid-template-columns: minmax(0, 1fr); }
+  .integrationCard { min-height: 150px; }
 }

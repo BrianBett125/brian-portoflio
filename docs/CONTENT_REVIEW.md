@@ -10,16 +10,9 @@ The site identifies Brian Bett Kipkoech as a Nairobi-based software engineer foc
 
 The contact page and home section expose email, phone, LinkedIn, and GitHub. These rendered links were inventoried; the profile URL and all project/certificate URLs except LinkedIn could be inspected directly. LinkedIn returned a reCAPTCHA check, so its destination was not confirmed beyond the HTTP response.
 
-## Employer and client confidentiality: required review
+## Employer and client confidentiality
 
-The current Ikonex entry is attributed to the Software Engineer role and currently reveals:
-
-- The named product area and specific backend technologies.
-- Named payment, messaging, and network providers/protocols.
-- Authentication, device-registration, deployment, performance, and operational workflows.
-- Scale and testing-volume claims, plus documentation responsibilities.
-
-The home timeline shows the role summary and first two highlights without expansion; the remaining highlights are in a disclosure. The toolbox can associate role technologies with the employer, and three integration cards explicitly name Ikonex. Hiding a detail in a disclosure does not remove the confidentiality exposure. The implementation specification allows the employer, role, dates, and only a high-level responsibility description until authorization is provided. Generalize/remove the implementation, provider, infrastructure, and quantitative details before those sections are redesigned or published. Do not build a case study or architecture diagram from this work.
+Phase 4 now presents the Ikonex Systems entry with the employer, title, location, dates, and a general responsibility summary. Product names, architecture and infrastructure technologies, providers, security and deployment workflows, operational metrics, and testing-volume claims have been removed from the public profile. The role no longer supplies tool-to-employer associations, and there is no Ikonex logo, integration card, case study, or architecture diagram. No explicit authorization for extra details is on record, so keep this limit in place.
 
 ## Project content and evidence
 
@@ -52,9 +45,9 @@ Titles, dates, descriptions, tags, and body text come from the MDX frontmatter/c
 
 ## Integrations, skills, and placeholder material
 
-The typed skills list includes technologies grouped by language, backend, frontend, data, infrastructure, and integrations. Home tool/project relationships derive from recorded public project stacks; role relationships also draw from profile experience and therefore require the Ikonex confidentiality review. Do not turn unverified skills into proficiency levels or years.
+The public toolbox groups supported technologies by language, backend, frontend, data, infrastructure/delivery, and engineering practice. Each entry must be present in the core profile stack, a public project stack, or a role record. Project relationships derive from public project stacks; role relationships use explicit role-tool records and exclude Ikonex. Do not add proficiency levels or years without source evidence.
 
-Integration records include current-role vendor cards and a project OAuth entry. Current-role integration context must be reviewed as described above, and no card should imply a vendor partnership or endorsement.
+Integration cards are limited to Google and GitHub OAuth sign-in documented for the Maarifa project. Each card links to that case study and states that names identify services and do not imply partnership or endorsement. No employer-owned provider integration appears in the cards.
 
 `profile.testimonials` is empty. `lib/testimonialsData.ts` contains placeholder people/companies and invented quotes and refers to missing avatar files; it is unused. Do not publish those testimonials or use the missing avatars.
 
@@ -65,9 +58,8 @@ Client validation requires a valid email and a 10–5,000 character message. The
 ## Open content questions for later phases
 
 1. Is there a correct source repository for the live SkillUp football-training product? The currently linked repository contains a course marketplace and remains labeled as related, not as the confirmed deployment source.
-2. Has Ikonex approved any public implementation detail beyond employer, role, dates, and high-level responsibilities? Until explicit authorization, assume no.
-3. Are the current `/now` statements and “open to opportunities” wording still accurate when the final redesign is ready?
-4. Is a current CV available? No CV PDF is present in `public/cv/` and no download action is currently shown.
+2. Are the current `/now` statements and “open to opportunities” wording still accurate when the final redesign is ready?
+3. Is a current CV available? No CV PDF is present in `public/cv/` and no download action is currently shown.
 
 ## External link check
 

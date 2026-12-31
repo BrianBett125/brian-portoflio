@@ -24,12 +24,17 @@ const iconPaths: Record<string, string> = {
   Express: "express",
   Sequelize: "sequelize",
   "Tailwind CSS": "tailwindcss",
+  "Spring Boot": "springboot",
+  MySQL: "mysql",
+  Linux: "linux",
+  Git: "git",
+  GitHub: "github",
 };
 
-export default function TechnologyBadge({ name }: { name: string }) {
+export default function TechnologyBadge({ name, plain = false }: { name: string; plain?: boolean }) {
   const icon = iconPaths[name];
   return (
-    <span className="ui-chip technology-badge">
+    <span className={plain ? "technology-badge-inline" : "ui-chip technology-badge"}>
       {icon && <Image src={`/logos/technologies/${icon}.svg`} alt="" width={15} height={15} aria-hidden="true" />}
       {name}
     </span>

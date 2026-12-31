@@ -4,11 +4,10 @@ export type SkillGroup = {
 };
 
 export const skillGroups = [
-  { title: "Languages", tools: ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL"] },
-  { title: "Backend", tools: ["Django", "Spring Boot", "Flask", "REST APIs", "Authentication"] },
-  { title: "Frontend", tools: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
-  { title: "Databases", tools: ["PostgreSQL", "MySQL", "SQLite", "Supabase"] },
-  { title: "Cloud & DevOps", tools: ["Docker", "CI/CD", "AWS", "Linux", "Shell", "Vercel", "WireGuard"] },
-  { title: "Integrations & networks", tools: ["FreeRADIUS", "M-Pesa", "Africa's Talking", "MikroTik", "Google"] },
-  { title: "Tools & practices", tools: ["Git", "GitHub", "Postman", "Agile/Kanban", "SDLC", "UAT", "Documentation", "AI-assisted development"] },
+  { title: "Languages", tools: ["Python", "Java", "JavaScript", "TypeScript", "C"] },
+  { title: "Backend", tools: ["Django", "Spring Boot", "REST APIs"] },
+  { title: "Frontend", tools: ["React", "Next.js", "HTML", "CSS"] },
+  { title: "Data & storage", tools: ["PostgreSQL", "MySQL", "Redis", "Supabase"] },
+  { title: "Infrastructure & delivery", tools: ["Docker", "Linux", "CI/CD", "GitHub Actions"] },
+  { title: "Engineering practice", tools: ["Automated testing", "Technical documentation"] },
 ] as const satisfies readonly SkillGroup[];

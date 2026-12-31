@@ -3,6 +3,19 @@ import { homeCopy } from "@/src/content/home";
 import SignalReveal from "./SignalReveal";
 import styles from "./HomeSections.module.css";
 
+function ExperienceDate({ startDate, endDate }: { startDate: string; endDate: string }) {
+  return <p className={styles.experienceDate}>{startDate}<span aria-hidden="true"> — </span>{endDate}</p>;
+}
+
+function ExperienceDetails({ summary, highlights }: { summary: string; highlights: readonly string[] }) {
+  return (
+    <div className={styles.experienceBody}>
+      <p>{summary}</p>
+      {highlights.length > 0 && <ul>{highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
+    </div>
+  );
+}
+
 export default function ExperienceSection() {
   return (
     <section id="experience" className={`page-container ${styles.section}`} aria-labelledby="experience-title">
@@ -10,46 +23,44 @@ export default function ExperienceSection() {
         <h2 id="experience-title" className="section-title">{homeCopy.experienceTitle}</h2>
         <p>{homeCopy.experienceDescription}</p>
       </header>
-      <div className={styles.experienceList}>
-        {profile.experience.map((role, index) => {
-          const metadata = <div className={styles.experienceMeta}>
-            <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
-            <p className={styles.experienceDates}>{role.startDate} – {role.endDate}</p>
-          </div>;
-          const content = <div className={styles.experienceBody}>
-            <p>{role.summary}</p>
-            <ul>{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-          </div>;
-          return (
-            <SignalReveal className={styles.experienceEntry} key={`${role.company}-${role.role}`}>
-              {index === 0 ? (
-                <article id={role.anchorId} className={`${styles.experienceItem} ${styles.currentRole}`}>
-                  <div className={styles.experienceSummary}>
-                    <h3 className={styles.experienceRole}>{role.role}</h3>
-                    {metadata}
-                  </div>
+      <div className={styles.experienceList} role="list" aria-label="Professional experience">
+        {profile.experience.map((role, index) => (
+          <SignalReveal className={styles.experienceEntry} key={`${role.company}-${role.role}`}>
+            {index === 0 ? (
+              <article id={role.anchorId} className={`${styles.experienceItem} ${styles.currentRole}`} role="listitem">
+                <div className={styles.experienceDateColumn}>
+                  <ExperienceDate startDate={role.startDate} endDate={role.endDate} />
                   <span className={styles.currentBadge}>Current role</span>
-                  <div className={styles.experienceBody}>
-                    <p>{role.summary}</p>
-                    <ul>{role.highlights.slice(0, 2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                    {role.highlights.length > 2 && <details className={styles.moreExperience}>
-                      <summary>More responsibilities</summary>
-                      <ul>{role.highlights.slice(2).map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                    </details>}
-                  </div>
-                </article>
-              ) : (
-                <details id={role.anchorId} className={styles.experienceItem}>
-                  <summary className={styles.experienceSummary}>
+                </div>
+                <div className={styles.experienceMain}>
+                  <div className={styles.experienceHeader}>
                     <h3 className={styles.experienceRole}>{role.role}</h3>
-                    {metadata}
-                  </summary>
-                  {content}
-                </details>
-              )}
-            </SignalReveal>
-          );
-        })}
+                    <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
+                  </div>
+                  <ExperienceDetails summary={role.summary} highlights={role.highlights} />
+                </div>
+              </article>
+            ) : (
+              <details id={role.anchorId} className={styles.experienceItem} role="listitem">
+                <summary className={styles.experienceSummary}>
+                  <div className={styles.experienceDateColumn}>
+                    <ExperienceDate startDate={role.startDate} endDate={role.endDate} />
+                  </div>
+                  <div className={styles.experienceMain}>
+                    <div className={styles.experienceHeader}>
+                      <h3 className={styles.experienceRole}>{role.role}</h3>
+                      <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
+                    </div>
+                    <span className={styles.experienceToggle}>Role details</span>
+                  </div>
+                </summary>
+                <div className={styles.experienceExpanded}>
+                  <ExperienceDetails summary={role.summary} highlights={role.highlights} />
+                </div>
+              </details>
+            )}
+          </SignalReveal>
+        ))}
       </div>
     </section>
   );

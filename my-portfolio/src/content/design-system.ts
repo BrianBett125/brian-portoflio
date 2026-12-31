@@ -37,7 +37,7 @@ export const iconTokens = {
   },
   technologyMarks: {
     source: "Simple Icons",
-    assets: "Self-hosted SVG marks in public/logos/technologies; curated from Simple Icons v16 (CSS v15)",
+    assets: "Self-hosted SVG marks in public/logos/technologies; downloaded from the official Simple Icons CDN and paired with visible labels",
     use: "Decorative marks are paired with visible technology names",
   },
   sizes: {

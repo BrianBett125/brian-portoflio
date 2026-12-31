@@ -18,9 +18,18 @@ describe("resume portfolio home", () => {
     ["Ikonex Systems", "Genuity Communication Technology", "Jeenie Data Services"].forEach((company) => {
       expect(container).toHaveTextContent(company);
     });
+    expect(container.querySelectorAll('#experience [role="listitem"]')).toHaveLength(profile.experience.length);
+    const experienceItems = Array.from(container.querySelectorAll<HTMLElement>('#experience [role="listitem"]'));
+    profile.experience.forEach((role) => {
+      const item = experienceItems.find((entry) => entry.textContent?.includes(role.role));
+      expect(item).toBeDefined();
+      expect(item).toHaveTextContent(role.company);
+      expect(item).toHaveTextContent(`${role.startDate} — ${role.endDate}`);
+    });
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
     expect(container.querySelectorAll("#experience .experienceEntry > details")).toHaveLength(profile.experience.length - 1);
-    expect(container.querySelector("#experience article details")).not.toHaveAttribute("open");
+    expect(container.querySelector("#experience article")).toHaveTextContent("Contribute to planning, implementation, testing, and support for production software.");
+    expect(container.querySelector("#experience article")).not.toHaveTextContent(/billing|FreeRADIUS|M-Pesa|MikroTik|WireGuard/i);
     expect(screen.getByText("Open to software engineering roles and collaborations.")).toBeInTheDocument();
   });
 
@@ -87,10 +96,10 @@ describe("resume portfolio home", () => {
     );
     expect(container.querySelectorAll("#writing article")).toHaveLength(3);
     expect(container.querySelectorAll("#toolbox .toolButton").length).toBeGreaterThan(0);
-    expect(container.querySelectorAll("#toolbox .toolStatic").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll("#toolbox .toolStatic").length).toBe(0);
     profile.connectedPlatforms.forEach((platform) => expect(container.querySelector("#toolbox")?.textContent).toContain(platform.name));
     const integrationCards = Array.from(container.querySelectorAll<HTMLElement>("[data-integration-name]"));
-    expect(integrationCards).toHaveLength(4);
+    expect(integrationCards).toHaveLength(2);
     profile.connectedPlatforms.forEach((platform) => {
       const card = integrationCards.find((entry) => entry.dataset.integrationName === platform.name);
       expect(card).toBeDefined();
@@ -98,6 +107,7 @@ describe("resume portfolio home", () => {
       expect(card).toHaveTextContent(platform.context ?? "");
       expect(card?.querySelector("img")?.getAttribute("src")?.replaceAll("%2F", "/")).toContain(platform.logo ?? "");
     });
+    expect(container.querySelector("#integrations")).toHaveTextContent("no partnership or endorsement is implied");
     expect(profile.connectedPlatforms.map((platform) => platform.name)).not.toContain("WhatsApp");
   });
 
@@ -114,38 +124,50 @@ describe("resume portfolio home", () => {
 
   test("connects each tool only to public projects that record it in their stack", () => {
     const { container } = render(<PortfolioHome />);
-    const next = screen.getByText("Next.js", { selector: "summary" });
-    const relationship = next.closest("details");
+    const getToolRelationship = (name: string) => Array.from(container.querySelectorAll(".toolButton"))
+      .find((summary) => summary.textContent?.includes(name))?.closest("details");
+    const relationship = getToolRelationship("Next.js");
     expect(relationship).not.toBeNull();
     (relationship as HTMLDetailsElement).open = true;
     expect(within(relationship as HTMLElement).getByRole("link", { name: "Polling App" })).toHaveAttribute("href", "/projects/polling-app");
     expect(within(relationship as HTMLElement).getByRole("link", { name: "SkillUp" })).toHaveAttribute("href", "/projects/skillup");
+    expect(within(relationship as HTMLElement).getByRole("link", { name: "Developer Portfolio" })).toHaveAttribute("href", "/projects/developer-portfolio");
 
-    const react = screen.getByText("React", { selector: "summary" }).closest("details");
+    const react = getToolRelationship("React");
     expect(react).not.toBeNull();
     (react as HTMLDetailsElement).open = true;
     expect(within(react as HTMLElement).queryByRole("link", { name: "SkillUp" })).not.toBeInTheDocument();
+    expect(within(react as HTMLElement).getByRole("link", { name: "Developer Portfolio" })).toHaveAttribute("href", "/projects/developer-portfolio");
     expect(container.querySelectorAll('.workRow[data-project-slug="simple-shell"]')).toHaveLength(0);
     expect(container.querySelectorAll('.workRow[data-project-slug="portfolio"]')).toHaveLength(0);
   });
 
+  test("links the C tool to its documented Simple Shell case study", () => {
+    const { container } = render(<PortfolioHome />);
+    const languages = container.querySelector("#toolbox details");
+    expect(languages).not.toBeNull();
+    (languages as HTMLDetailsElement).open = true;
+    const c = Array.from(container.querySelectorAll("#toolbox .toolButton"))
+      .find((summary) => summary.textContent?.trim() === "C")?.closest("details");
+    expect(c).not.toBeNull();
+    (c as HTMLDetailsElement).open = true;
+    expect(within(c as HTMLElement).getByRole("link", { name: "Simple Shell" })).toHaveAttribute("href", "/projects/simple-shell");
+  });
+
   test("connects role tools to only the matching experience entries", () => {
     const { container } = render(<PortfolioHome />);
-    const springBoot = screen.getByText("Spring Boot", { selector: "summary" }).closest("details");
+    const getToolRelationship = (name: string) => Array.from(container.querySelectorAll(".toolButton"))
+      .find((summary) => summary.textContent?.includes(name))?.closest("details");
+    const springBoot = getToolRelationship("Spring Boot");
     expect(springBoot).not.toBeNull();
     (springBoot as HTMLDetailsElement).open = true;
-    expect(within(springBoot as HTMLElement).getByRole("link", { name: "Software Engineer · Ikonex Systems" })).toHaveAttribute(
-      "href",
-      "/#experience-ikonex-systems",
-    );
+    expect(within(springBoot as HTMLElement).queryByRole("link", { name: "Software Engineer · Ikonex Systems" })).not.toBeInTheDocument();
     expect(within(springBoot as HTMLElement).getByRole("link", { name: "Software Engineer (Contract & Consulting) · Upwork · Self-employed" })).toHaveAttribute(
       "href",
       "/#experience-upwork",
     );
-    const google = screen.getByText("Google", { selector: "summary" }).closest("details");
-    expect(google).not.toBeNull();
-    (google as HTMLDetailsElement).open = true;
-    expect(within(google as HTMLElement).getByRole("link", { name: "Maarifa" })).toHaveAttribute("href", "/projects/maarifa");
+    const googleIntegration = container.querySelector('[data-integration-name="Google"] .integrationContext');
+    expect(googleIntegration).toHaveAttribute("href", "/projects/maarifa");
     expect(container.querySelector("#experience-ikonex-systems")).toHaveTextContent("Ikonex Systems");
   });
 

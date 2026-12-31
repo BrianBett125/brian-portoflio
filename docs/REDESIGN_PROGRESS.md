@@ -186,3 +186,47 @@ Status: Complete
 
 ### Next phase
 - Phase 4 — Experience, toolbox, integrations, and About. Begin from the updated `main` after the Phase 3 merge.
+
+## Phase 4 — Experience, toolbox, integrations, and About
+Status: Complete
+
+### Implemented
+- Preserved all six experience records and presented them as a responsive career ledger with native disclosures for older roles.
+- Generalized Ikonex to employer, role, dates, and high-level responsibilities. Removed its tool associations and implementation details from public profile content.
+- Curated toolbox items against documented project stacks and explicit role tools, added authentic self-hosted technology marks, and retained project evidence links for every toolbox item.
+- Limited integrations to Google and GitHub OAuth used by Maarifa, with visible service names and a clear no-endorsement statement.
+- Rebuilt About around Brian's existing portrait, verified projects and stack, work principles, education, and preserved work/experience/contact links.
+- Updated content documentation and regression/evaluation coverage for experience preservation, confidentiality, skill provenance, integrations, and About claims.
+
+### Files changed
+- `my-portfolio/components/home/ExperienceSection.tsx`, `ToolboxSection.tsx`, `HomeSections.module.css`, and `TechnologyBadge.tsx` — experience, toolbox, integration presentation, and marks.
+- `my-portfolio/src/content/profile.ts`, `portfolio.ts`, `home.ts`, `home-copy.ts`, and `design-system.ts` — grounded content, evidence relationships, and icon metadata.
+- `my-portfolio/app/about/page.tsx`, `About.module.css`, and `globals.css` — responsive About presentation and motion behavior.
+- `my-portfolio/public/logos/technologies/` — Spring Boot, MySQL, Linux, Git, and GitHub SVG marks.
+- `my-portfolio/__tests__/` — About, homepage, profile-content, and positioning coverage.
+- `docs/CONTENT_REVIEW.md` and `docs/REDESIGN_PROGRESS.md` — content provenance and resumable phase record.
+
+### Verification
+- Commands/checks run:
+  - `npm test -- --runInBand`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run build`
+  - Production browser checks at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px; native disclosure keyboard checks; project-link, image, reduced-motion, and anchor-scroll checks.
+  - `git diff --check`
+  - Three independent read-only content/source/visual review passes.
+- Results:
+  - Jest passed: 26 suites, 118 tests. Lint passed with no diagnostics (Next reports the `next lint` deprecation notice); typecheck passed; production build passed and generated all 34 route entries.
+  - Home and About passed 18 viewport-width checks with no horizontal overflow. Role/toolbox disclosures, evidence links, project navigation, integration links, portrait loading, reduced motion, and anchor scrolling were exercised successfully.
+  - All six roles and dates remain present. Ikonex has no tool association or employer-specific implementation detail in rendered public content. Every toolbox item maps to documented public project or role evidence; no active item leaks an Ikonex association.
+  - Independent cold content and source reviewers passed. Visual review found no material layout/interaction blocker after the disclosure-row fix. Screenshots: `/tmp/brian-portfolio-phase4/{home,about}-{desktop,mobile}.png`.
+  - `git diff --check` passed.
+  - CLAUDE.md requested a parallel variant tournament for large work, but the available collaboration interface did not expose isolated worktree launch for parallel writers. No overlapping writers were used; three independent read-only reviews were completed instead.
+- Self-rating: 9/10, proud yes. The experience and About content are grounded and responsive, with clear provenance for skills and sensitive employer content removed. The remaining visual gap is that the About page uses existing project/portrait imagery instead of a bespoke personal illustration.
+
+### Outstanding issues
+- No Phase 4 acceptance blockers remain.
+- The Phase 3 SkillUp related repository remains a course-marketplace codebase; it is labeled as related and explicitly not verified as the live football-training product's source.
+
+### Next phase
+- Phase 5 — Writing and editorial system.

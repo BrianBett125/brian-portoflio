@@ -104,17 +104,8 @@ export const profile = {
       location: "Nairobi, Kenya",
       startDate: "Feb 2026",
       endDate: "Present",
-      summary: "Building a production Internet Billing System using Java, Spring Boot, and PostgreSQL.",
-      highlights: [
-        "Design backend services for a billing system built to support thousands of concurrent users.",
-        "Integrate FreeRADIUS, PostgreSQL, MikroTik hotspot infrastructure, and M-Pesa payments.",
-        "Build configurable SMS alerts with Africa's Talking as a delivery provider.",
-        "Implement secure authentication and VPN-gated device registration over WireGuard.",
-        "Lead Docker and CI/CD deployments, and optimize latency and throughput.",
-        "Built UAT coverage across 15 modules and authored API documentation and a user manual.",
-        "Collaborate with frontend, DevOps, and product teams; mentor fellow engineers.",
-      ],
-      tools: ["Java", "Spring Boot", "PostgreSQL", "FreeRADIUS", "MikroTik", "M-Pesa", "Africa's Talking", "WireGuard", "Docker", "CI/CD"],
+      summary: "Contribute to planning, implementation, testing, and support for production software.",
+      highlights: ["Work with product and engineering teammates to plan features, carry delivery through, and support software in use."],
     },
     {
       company: "Upwork · Self-employed",
@@ -131,7 +122,7 @@ export const profile = {
         "Write automated tests, debug production issues, and provide API documentation and handover guides.",
         "Translate business requirements into technical plans and communicate progress across the SDLC.",
       ],
-      tools: ["Python", "Django", "Java", "Spring Boot", "PostgreSQL", "MySQL", "Docker", "Linux", "CI/CD"],
+      tools: ["Python", "Django", "Java", "Spring Boot", "REST APIs", "PostgreSQL", "MySQL", "Docker", "Linux", "CI/CD", "Automated testing", "Technical documentation"],
     },
     {
       company: "Jeenie Data Services",
@@ -263,10 +254,8 @@ export const profile = {
     },
   ] as Certification[],
   connectedPlatforms: [
-    { name: "Safaricom M-Pesa", detail: "Payment integration", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/mpesa.png" },
-    { name: "Africa's Talking", detail: "Configurable SMS alerts", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/africastalking.png" },
-    { name: "MikroTik", detail: "Hotspot network access", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/mikrotik.svg" },
     { name: "Google", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/google-g.png" },
+    { name: "GitHub", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/technologies/github.svg" },
   ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

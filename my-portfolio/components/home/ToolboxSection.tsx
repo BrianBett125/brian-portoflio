@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { homeCopy } from "@/src/content/home-copy";
 import type { toolboxGroups, toolboxIntegrations } from "@/src/content/home";
+import TechnologyBadge from "@/components/TechnologyBadge";
 import styles from "./HomeSections.module.css";
 
 type ToolboxGroups = typeof toolboxGroups;
@@ -27,8 +28,8 @@ export default function ToolboxSection({
             <div className={styles.toolList}>
               {group.tools.map((tool) => tool.projects.length > 0 || tool.roles.length > 0 ? (
                 <details className={styles.toolRelationship} key={tool.name}>
-                  <summary className={styles.toolButton} aria-label={`${tool.name}, documented work using this tool`}>
-                    {tool.name}
+                  <summary className={styles.toolButton} aria-label={`${tool.name}, see documented work using this tool`}>
+                    <TechnologyBadge name={tool.name} plain />
                   </summary>
                   <div className={styles.toolRelatedProjects} aria-label={`Documented work using ${tool.name}`}>
                     <span className={styles.toolRelationLabel}>Recorded in</span>
@@ -40,7 +41,7 @@ export default function ToolboxSection({
                     ))}
                   </div>
                 </details>
-              ) : <span className={styles.toolStatic} key={tool.name}>{tool.name}</span>)}
+              ) : <span className={styles.toolStatic} key={tool.name}><TechnologyBadge name={tool.name} plain /></span>)}
             </div>
           </details>
         ))}
@@ -49,24 +50,24 @@ export default function ToolboxSection({
         <div className={styles.integrationHeading}>
           <div>
             <h2 id="integrations-title" className="section-title">Integrations</h2>
-            <p>Services connected in my current role and project work.</p>
+            <p className={styles.integrationNote}>Third-party services documented in public project work. Names identify the service; no partnership or endorsement is implied.</p>
           </div>
         </div>
-        <ul className={styles.integrationGrid} aria-label="Integrations used in documented work">
+        <ul className={styles.integrationGrid} aria-label="Third-party services documented in project work">
           {integrations.map((integration) => (
             <li className={`ui-card ${styles.integrationCard}`} data-integration-name={integration.name} key={integration.name}>
-              {integration.logo ? (
-                <Image
-                  className={`${styles.integrationLogo}${integration.name === "Google" ? ` ${styles.googleIntegrationLogo}` : ""}`}
-                  src={integration.logo}
-                  alt=""
-                  width={160}
-                  height={56}
-                />
-              ) : (
-                <span className={styles.integrationWordmark}>{integration.name}</span>
-              )}
-              <span className={styles.integrationName}>{integration.name}</span>
+              <div className={styles.integrationIdentity}>
+                {integration.logo ? (
+                  <Image
+                    className={`${styles.integrationLogo}${integration.name === "Google" ? ` ${styles.googleIntegrationLogo}` : ""}${integration.name === "GitHub" ? ` ${styles.githubIntegrationLogo}` : ""}`}
+                    src={integration.logo}
+                    alt=""
+                    width={40}
+                    height={40}
+                  />
+                ) : null}
+                <span className={styles.integrationName}>{integration.name}</span>
+              </div>
               <span className={styles.integrationDetail}>{integration.detail}</span>
               {integration.contextHref && integration.context ? (
                 <Link className={styles.integrationContext} href={integration.contextHref}>{integration.context}</Link>
