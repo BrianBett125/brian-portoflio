@@ -1,0 +1,132 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.heading {
+  margin-bottom: var(--space-6);
+}
+
+.heading h2 {
+  margin-top: var(--space-2);
+}
+
+.intro {
+  max-width: 40rem;
+  margin: var(--space-3) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.terminal {
+  overflow: hidden;
+  border-color: var(--border-strong);
+  background: var(--canvas-raised);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+  padding: var(--space-3) var(--space-4);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.title {
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-size-xs);
+}
+
+.quickBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-3) var(--space-4);
+}
+
+.quickButton {
+  font-family: var(--font-geist-mono), monospace;
+  cursor: pointer;
+}
+
+.output {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--space-4);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-size-xs);
+  line-height: 1.65;
+}
+
+.entry + .entry {
+  margin-top: var(--space-4);
+}
+
+.promptLine {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.prompt {
+  color: var(--action);
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 700;
+}
+
+.line {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-geist-mono), monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--canvas);
+  padding: var(--space-2) var(--space-3);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-size-xs);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+.runButton {
+  flex: 0 0 auto;
+}

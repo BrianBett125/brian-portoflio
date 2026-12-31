@@ -1,4 +1,4 @@
-.header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--border-subtle); background: rgb(7 17 31 / 94%); backdrop-filter: blur(16px); }
+.header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--canvas) 94%, transparent); backdrop-filter: blur(16px); }
 .inner { position: relative; display: flex; width: min(calc(100% - 2 * var(--page-gutter)), var(--container-wide)); min-height: 72px; align-items: center; justify-content: space-between; gap: var(--space-5); margin: 0 auto; }
 .brand { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; gap: var(--space-3); color: var(--foreground); font-size: 15px; font-weight: 680; letter-spacing: -.03em; line-height: 1.2; text-decoration: none; }
 .brandMark { width: 36px; height: 36px; border: 1px solid var(--border-strong); border-radius: 50%; object-fit: cover; }
@@ -17,6 +17,9 @@
 .socialLink:hover { border-color: var(--border-strong); background: var(--surface); }
 .socialLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .githubMark { filter: invert(1); }
+.themeButton { display: inline-flex; width: 44px; height: 44px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text-primary); cursor: pointer; transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.themeButton:hover { border-color: var(--brand-bright); background: var(--surface-elevated); }
+.themeButton:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .commandButton { display: inline-flex; min-width: 48px; min-height: 44px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text-primary); font: 600 var(--font-size-xs) var(--font-geist-mono), monospace; cursor: pointer; transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
 .commandButton:hover { border-color: var(--brand-bright); background: var(--surface-elevated); }
 .commandButton:focus-visible, .menuButton:focus-visible, .links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

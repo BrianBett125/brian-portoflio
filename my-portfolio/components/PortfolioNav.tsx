@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { homeCopy, homeNavigation } from "@/src/content/home-copy";
 import { profile } from "@/src/content/profile";
 import { motionTokens } from "@/src/content/design-system";
+import ThemeToggle from "@/components/ThemeToggle";
 import styles from "./PortfolioNav.module.css";
 
 export default function PortfolioNav() {
@@ -131,6 +132,7 @@ export default function PortfolioNav() {
               <Image src="/icons/linkedin-in-white.png" alt="" width={16} height={15} aria-hidden="true" />
             </a>
           </div>
+          <ThemeToggle className={styles.themeButton} />
           <button
             type="button"
             className={styles.commandButton}

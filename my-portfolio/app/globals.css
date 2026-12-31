@@ -104,6 +104,39 @@
   color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  --canvas: #f5f8fc;
+  --canvas-raised: #ebf1f8;
+  --surface: #ffffff;
+  --surface-elevated: #f0f5fb;
+  --text-primary: #0f1d30;
+  --text-secondary: #3b4f69;
+  --text-muted: #52657e;
+  --brand: #1c5fb8;
+  --brand-bright: #164f9c;
+  --accent: #1d6fd6;
+  --action: #c96a00;
+  --action-hover: #a85600;
+  --action-foreground: #ffffff;
+  --success: #0f6b54;
+  --warning: #8f5b00;
+  --error: #a62c37;
+  --border-subtle: rgb(15 29 48 / 14%);
+  --border-strong: rgb(15 29 48 / 32%);
+  --focus-ring: #164f9c;
+  --shadow-surface: 0 10px 28px rgb(15 29 48 / 8%);
+  --shadow-overlay: 0 24px 64px rgb(15 29 48 / 18%);
+  color-scheme: light;
+}
+
+:root[data-theme="light"] img[src="/icons/github.svg"] {
+  filter: none;
+}
+
+:root[data-theme="light"] img[src="/icons/linkedin-in-white.png"] {
+  filter: invert(1);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-background-secondary: var(--background-secondary);

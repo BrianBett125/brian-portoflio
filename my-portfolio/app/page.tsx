@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { getAllPosts } from "@/lib/posts";
+import { getPublicGitHubRepos } from "@/lib/github";
 import { profile } from "@/src/content/profile";
 import PortfolioHome from "@/components/PortfolioHome";
 
@@ -24,8 +25,11 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 export default async function Home() {
-  const allPosts = await getAllPosts();
+  const [allPosts, githubRepos] = await Promise.all([
+    getAllPosts(),
+    getPublicGitHubRepos(4),
+  ]);
   const posts = allPosts.slice(0, 3);
 
-  return <PortfolioHome posts={posts} />;
+  return <PortfolioHome posts={posts} githubRepos={githubRepos} />;
 }

@@ -5,12 +5,21 @@ import EducationSection from "@/components/home/EducationSection";
 import ToolboxSection from "@/components/home/ToolboxSection";
 import StorySection from "@/components/home/StorySection";
 import WritingSection from "@/components/home/WritingSection";
+import GitHubActivity from "@/components/GitHubActivity";
+import InteractiveTerminal from "@/components/InteractiveTerminal";
 import ContactSection from "@/components/home/ContactSection";
 import { getSelectedWork, toolboxGroups, toolboxIntegrations } from "@/src/content/home";
 import type { Post } from "@/lib/posts";
+import type { GitHubRepoSummary } from "@/lib/github";
 import styles from "@/components/home/HomeSections.module.css";
 
-export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
+export default function PortfolioHome({
+  posts = [],
+  githubRepos = [],
+}: {
+  posts?: Post[];
+  githubRepos?: GitHubRepoSummary[];
+}) {
   return (
     <div className={`${styles.portfolioPage} w-full`}>
       <HeroSection />
@@ -20,6 +29,8 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
       <ToolboxSection groups={toolboxGroups} integrations={toolboxIntegrations} />
       <StorySection />
       <WritingSection posts={posts} />
+      <GitHubActivity repos={githubRepos} />
+      <InteractiveTerminal />
       <ContactSection />
     </div>
   );
