@@ -10,12 +10,14 @@ function WorkVisual({ item, index }: { item: HomeWorkItem; index: number }) {
   if (project.screenshots) {
     return (
       <SignalReveal variant="plane" tilt={index % 2 === 0 ? "left" : "right"} className={styles.workScreenshotPlane}>
-        <ProjectScreenshot
-          screenshots={project.screenshots}
-          className={styles.workScreenshot}
-          sizes="(max-width: 700px) calc(100vw - 74px), 40vw"
-          viewTransitionName={`project-image-${project.slug}`}
-        />
+        <Link className={styles.workScreenshotLink} href={`/projects/${project.slug}`} aria-label={`Open ${project.title} case study`}>
+          <ProjectScreenshot
+            screenshots={project.screenshots}
+            className={styles.workScreenshot}
+            sizes="(max-width: 700px) calc(100vw - 74px), 40vw"
+            viewTransitionName={`project-image-${project.slug}`}
+          />
+        </Link>
       </SignalReveal>
     );
   }
@@ -68,7 +70,10 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
                 <h3 className={styles.workTitle}>
                   <Link href={`/projects/${project.slug}`} style={{ viewTransitionName: `project-title-${project.slug}` }}>{project.title}</Link>
                 </h3>
-                {project.homeYear && <span className={styles.workYear}>{project.homeYear}</span>}
+                <div className={styles.workMeta}>
+                  {project.homeYear && <span className={styles.workYear}>{project.homeYear}</span>}
+                  {project.teamProject && <span className={styles.teamProjectLabel}>Team project</span>}
+                </div>
                 <p className={styles.workProblem}><strong>Problem</strong>{project.problem}</p>
                 <p className={styles.workDecision}><strong>Engineering decision</strong>{decision}</p>
                 <div className={styles.tags} aria-label={`${project.title} stack`}>

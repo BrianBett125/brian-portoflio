@@ -83,13 +83,13 @@ describe("portfolio section navigation", () => {
     expect(screen.getAllByRole("link").every((link) => !link.hasAttribute("aria-current"))).toBe(true);
   });
 
-  test("exposes the five home sections and visible command palette button", () => {
+  test("exposes home sections and a visible command palette button", () => {
     render(<PortfolioNav />);
 
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
     expect(screen.getByRole("button", { name: "Open command palette, Command K" })).toHaveTextContent("⌘K");
-    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(5);
+    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(7);
   });
 
   test("opens the existing command palette from its visible button", () => {

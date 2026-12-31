@@ -51,7 +51,7 @@ describe("projects data", () => {
 
   test("keeps featured projects aligned with the supplied CV", () => {
     expect(getProjectBySlug("maarifa")).toMatchObject({
-      techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
+      techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions", "Google"],
       liveDemoLink: "https://maarifa-virid.vercel.app",
     });
     expect(getProjectBySlug("polling-app")?.solution).toMatch(/HMAC-signed voter cookies.*Row Level Security.*real Postgres/);

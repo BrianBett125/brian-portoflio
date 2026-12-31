@@ -36,17 +36,22 @@ export const toolboxGroups = skillGroups.map((group) => ({
   expandedByDefault: group.title === "Backend" || group.title === "Frontend",
   tools: group.tools.map((tool) => ({
     name: tool,
-    projectSlugs: getProjectSlugsUsingTool(tool).filter((slug) => selectedWorkSlugs.includes(slug as typeof selectedWorkSlugs[number])),
-    projectTitles: getProjectSlugsUsingTool(tool)
+    projects: getProjectSlugsUsingTool(tool)
       .filter((slug) => selectedWorkSlugs.includes(slug as typeof selectedWorkSlugs[number]))
       .flatMap((slug) => {
         const project = projects.find((item) => item.slug === slug);
-        return project ? [project.title] : [];
+        return project ? [{ slug: project.slug, title: project.title }] : [];
       }),
+    roles: profile.experience
+      .filter((role) => role.tools?.includes(tool))
+      .map((role) => ({ company: role.company, role: role.role, href: `/#${role.anchorId ?? "experience"}` })),
   })),
 }));
 
 export const toolboxIntegrations = profile.connectedPlatforms.map((platform) => ({
   name: platform.name,
   detail: platform.detail,
+  context: platform.context,
+  contextHref: platform.contextHref,
+  logo: platform.logo,
 }));

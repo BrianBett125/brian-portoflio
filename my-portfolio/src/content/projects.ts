@@ -3,6 +3,7 @@ export type Project = {
   title: string;
   homeOrder?: number;
   homeYear?: string;
+  teamProject?: boolean;
   description: string;
   problem: string;
   myRole?: string;
@@ -36,11 +37,15 @@ export const projects: Project[] = [
     problem: "Learners need a structured place for notes, personalized paths, search, progress review, and repeated practice.",
     keyDecisions: ["Support Google and GitHub OAuth sign-in with multi-factor authentication.", "Keep a 95% test-coverage floor in CI."],
     engineeringDecision: "Support Google and GitHub OAuth sign-in with multi-factor authentication.",
-    techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions"],
+    techStack: ["Python", "Django", "PostgreSQL", "Redis", "Celery", "Docker", "GitHub Actions", "Google"],
     whyThisStack: [
       {
         tech: "Django",
         reason: "Django supports the platform's learning workflows and REST API.",
+      },
+      {
+        tech: "Google",
+        reason: "The project supports Google OAuth sign-in.",
       },
       {
         tech: "PostgreSQL",
@@ -78,6 +83,7 @@ export const projects: Project[] = [
   {
     slug: "skillup",
     title: "SkillUp",
+    teamProject: true,
     homeOrder: 3,
     homeYear: "2024",
     description: "An ALX team capstone course marketplace where learners browse, enroll, complete assignments, and track their progress.",
@@ -121,6 +127,7 @@ export const projects: Project[] = [
   {
     slug: "nail-it",
     title: "Nail It",
+    teamProject: true,
     homeOrder: 4,
     homeYear: "2024",
     description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, CSV reports, and device-based stock-summary sharing.",

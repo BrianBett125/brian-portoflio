@@ -39,6 +39,10 @@ describe("resume portfolio home", () => {
       "polling-app", "maarifa", "skillup", "nail-it",
     ]);
     items.forEach((item) => {
+      expect(within(item).getByRole("link", { name: `Open ${item.dataset.projectSlug === "polling-app" ? "Polling App" : item.dataset.projectSlug === "nail-it" ? "Nail It" : item.dataset.projectSlug === "skillup" ? "SkillUp" : "Maarifa"} case study` })).toHaveAttribute(
+        "href",
+        `/projects/${item.dataset.projectSlug}`,
+      );
       expect(within(item).getByRole("link", { name: "Case study" })).toHaveAttribute(
         "href",
         `/projects/${item.dataset.projectSlug}`,
@@ -52,6 +56,9 @@ describe("resume portfolio home", () => {
         expect(image).toHaveAttribute("loading", "lazy");
       });
     });
+    expect(container.querySelectorAll('.workRow[data-project-slug="skillup"] .teamProjectLabel')).toHaveLength(1);
+    expect(container.querySelectorAll('.workRow[data-project-slug="nail-it"] .teamProjectLabel')).toHaveLength(1);
+    expect(container.querySelectorAll('.workRow[data-project-slug="polling-app"] .teamProjectLabel')).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects");
   });
 
@@ -82,6 +89,15 @@ describe("resume portfolio home", () => {
     expect(container.querySelectorAll("#toolbox .toolButton").length).toBeGreaterThan(0);
     expect(container.querySelectorAll("#toolbox .toolStatic").length).toBeGreaterThan(0);
     profile.connectedPlatforms.forEach((platform) => expect(container.querySelector("#toolbox")?.textContent).toContain(platform.name));
+    const integrationCards = Array.from(container.querySelectorAll<HTMLElement>("[data-integration-name]"));
+    expect(integrationCards).toHaveLength(4);
+    profile.connectedPlatforms.forEach((platform) => {
+      const card = integrationCards.find((entry) => entry.dataset.integrationName === platform.name);
+      expect(card).toBeDefined();
+      expect(card).toHaveTextContent(platform.detail);
+      expect(card).toHaveTextContent(platform.context ?? "");
+      expect(card?.querySelector("img")?.getAttribute("src")?.replaceAll("%2F", "/")).toContain(platform.logo ?? "");
+    });
     expect(profile.connectedPlatforms.map((platform) => platform.name)).not.toContain("WhatsApp");
   });
 
@@ -106,6 +122,26 @@ describe("resume portfolio home", () => {
     expect(within(relationship as HTMLElement).getByRole("link", { name: "Polling App" })).toHaveAttribute("href", "/projects/polling-app");
     expect(container.querySelectorAll('.workRow[data-project-slug="simple-shell"]')).toHaveLength(0);
     expect(container.querySelectorAll('.workRow[data-project-slug="portfolio"]')).toHaveLength(0);
+  });
+
+  test("connects role tools to only the matching experience entries", () => {
+    const { container } = render(<PortfolioHome />);
+    const springBoot = screen.getByText("Spring Boot", { selector: "summary" }).closest("details");
+    expect(springBoot).not.toBeNull();
+    (springBoot as HTMLDetailsElement).open = true;
+    expect(within(springBoot as HTMLElement).getByRole("link", { name: "Software Engineer · Ikonex Systems" })).toHaveAttribute(
+      "href",
+      "/#experience-ikonex-systems",
+    );
+    expect(within(springBoot as HTMLElement).getByRole("link", { name: "Software Engineer (Contract & Consulting) · Upwork · Self-employed" })).toHaveAttribute(
+      "href",
+      "/#experience-upwork",
+    );
+    const google = screen.getByText("Google", { selector: "summary" }).closest("details");
+    expect(google).not.toBeNull();
+    (google as HTMLDetailsElement).open = true;
+    expect(within(google as HTMLElement).getByRole("link", { name: "Maarifa" })).toHaveAttribute("href", "/projects/maarifa");
+    expect(container.querySelector("#experience-ikonex-systems")).toHaveTextContent("Ikonex Systems");
   });
 
   test("renders a keyboard-operable backend request simulation and contact paths", () => {

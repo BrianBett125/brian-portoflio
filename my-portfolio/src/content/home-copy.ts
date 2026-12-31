@@ -1,6 +1,8 @@
 export const homeNavigation = [
   { label: "Work", href: "/#work", sectionId: "work" },
   { label: "Experience", href: "/#experience", sectionId: "experience" },
+  { label: "Toolbox", href: "/#toolbox", sectionId: "toolbox" },
+  { label: "Integrations", href: "/#integrations", sectionId: "integrations" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Writing", href: "/#writing", sectionId: "writing" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },

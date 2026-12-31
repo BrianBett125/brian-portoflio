@@ -1,4 +1,5 @@
 export type Experience = {
+  anchorId?: string;
   company: string;
   role: string;
   location: string;
@@ -6,6 +7,7 @@ export type Experience = {
   endDate: string;
   summary: string;
   highlights: string[];
+  tools?: string[];
 };
 
 export type Education = {
@@ -28,6 +30,8 @@ export type ConnectedPlatform = {
   name: string;
   detail: string;
   logo?: string;
+  context?: string;
+  contextHref?: string;
   mark?: string;
   markColor?: string;
 };
@@ -95,6 +99,7 @@ export const profile = {
   experience: [
     {
       company: "Ikonex Systems",
+      anchorId: "experience-ikonex-systems",
       role: "Software Engineer",
       location: "Nairobi, Kenya",
       startDate: "Feb 2026",
@@ -109,9 +114,11 @@ export const profile = {
         "Built UAT coverage across 15 modules and authored API documentation and a user manual.",
         "Collaborate with frontend, DevOps, and product teams; mentor fellow engineers.",
       ],
+      tools: ["Java", "Spring Boot", "PostgreSQL", "FreeRADIUS", "MikroTik", "M-Pesa", "Africa's Talking", "WireGuard", "Docker", "CI/CD"],
     },
     {
       company: "Upwork · Self-employed",
+      anchorId: "experience-upwork",
       role: "Software Engineer (Contract & Consulting)",
       location: "Remote",
       startDate: "2022",
@@ -124,6 +131,7 @@ export const profile = {
         "Write automated tests, debug production issues, and provide API documentation and handover guides.",
         "Translate business requirements into technical plans and communicate progress across the SDLC.",
       ],
+      tools: ["Python", "Django", "Java", "Spring Boot", "PostgreSQL", "MySQL", "Docker", "Linux", "CI/CD"],
     },
     {
       company: "Jeenie Data Services",
@@ -255,10 +263,10 @@ export const profile = {
     },
   ] as Certification[],
   connectedPlatforms: [
-    { name: "Safaricom M-Pesa", detail: "Ikonex Systems · payment integration", logo: "/logos/mpesa.svg" },
-    { name: "Africa's Talking", detail: "Ikonex Systems · configurable SMS alerts", logo: "/logos/africastalking.png" },
-    { name: "MikroTik", detail: "Ikonex Systems · hotspot network access", logo: "/logos/mikrotik.svg" },
-    { name: "Google", detail: "Maarifa · OAuth sign-in", logo: "/logos/google.svg" },
+    { name: "Safaricom M-Pesa", detail: "Payment integration", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/mpesa.png" },
+    { name: "Africa's Talking", detail: "Configurable SMS alerts", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/africastalking.png" },
+    { name: "MikroTik", detail: "Hotspot network access", context: "Ikonex Systems · Software Engineer", contextHref: "/#experience-ikonex-systems", logo: "/logos/mikrotik.svg" },
+    { name: "Google", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/google-g.png" },
   ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

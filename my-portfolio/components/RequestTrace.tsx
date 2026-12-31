@@ -152,20 +152,19 @@ export default function RequestTrace() {
   }, []);
 
   useEffect(() => {
-    if (!inView || state.autoplayStarted) return;
+    if (!inView || !pageVisible || state.autoplayStarted) return;
     dispatch({ type: "start", scenario: "request", autoplay: true, reducedMotion });
-  }, [inView, reducedMotion, state.autoplayStarted]);
+  }, [inView, pageVisible, reducedMotion, state.autoplayStarted]);
 
   useEffect(() => {
-    if (state.status !== "running") return;
+    if (state.status !== "running" || !inView || !pageVisible) return;
     if (reducedMotion) {
       dispatch({ type: "finish" });
       return;
     }
-    if (!inView) return;
     const timer = window.setTimeout(() => dispatch({ type: "tick" }), 720);
     return () => window.clearTimeout(timer);
-  }, [inView, reducedMotion, state.activeIndex, state.status]);
+  }, [inView, pageVisible, reducedMotion, state.activeIndex, state.status]);
 
   const selectedNode = requestTraceExplanations[state.selectedNode];
   const device = typeof navigator === "undefined" ? null : navigator as Navigator & { deviceMemory?: number };
