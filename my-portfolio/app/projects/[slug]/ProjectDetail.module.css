@@ -36,6 +36,13 @@
 .links { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
 .links a { justify-content: space-between; }
 .linkNote { margin: var(--space-3) 0 0; color: var(--foreground-secondary); font-size: var(--font-size-xs); line-height: 1.6; }
+.projectNavigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: clamp(var(--space-10), 6vw, var(--space-16)); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+.projectNavigation a { display: grid; gap: var(--space-1); min-height: 44px; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--surface); text-decoration: none; transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.projectNavigation a:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
+.projectNavigation a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.projectNavigation span { color: var(--foreground-secondary); font-family: var(--font-mono); font-size: var(--font-size-xs); letter-spacing: .04em; text-transform: uppercase; }
+.projectNavigation strong { color: var(--foreground); font-size: var(--font-size-base); }
+.nextProject { text-align: right; }
 
 @media (max-width: 740px) {
   .header { margin-top: var(--space-8); }
@@ -46,5 +53,7 @@
   .narrative { grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); }
   .choices { grid-template-columns: 1fr; }
   .aside { grid-template-columns: 1fr; }
+  .projectNavigation { grid-template-columns: 1fr; }
+  .nextProject { text-align: left; }
   .unavailablePreview { min-height: 300px; padding: var(--space-5); }
 }

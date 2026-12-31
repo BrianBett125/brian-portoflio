@@ -58,4 +58,16 @@ describe('project detail GitHub link', () => {
     render(ui);
     expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', expect.stringContaining(encodeURIComponent('/screenshots/maarifa-mobile.webp')));
   });
+
+  test('renders previous and next project navigation between case studies', async () => {
+    const ui = await ProjectPage({ params: Promise.resolve({ slug: 'skillup' }) });
+    render(ui);
+    const nav = screen.getByRole('navigation', { name: 'Project navigation' });
+    expect(nav).toHaveTextContent('Previous project');
+    expect(nav).toHaveTextContent('Maarifa');
+    expect(nav).toHaveTextContent('Next project');
+    expect(nav).toHaveTextContent('Nail It');
+    expect(screen.getByRole('link', { name: /Previous project.*Maarifa/i })).toHaveAttribute('href', '/projects/maarifa');
+    expect(screen.getByRole('link', { name: /Next project.*Nail It/i })).toHaveAttribute('href', '/projects/nail-it');
+  });
 });

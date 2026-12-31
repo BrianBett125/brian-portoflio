@@ -32,8 +32,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const allProjects = await getProjects();
+  const projectIndex = allProjects.findIndex((item) => item.slug === slug);
+  const project = projectIndex >= 0 ? allProjects[projectIndex] : undefined;
   if (!project || !isPublishedProject(project)) notFound();
+  const previousProject = projectIndex > 0 ? allProjects[projectIndex - 1] : undefined;
+  const nextProject = projectIndex < allProjects.length - 1 ? allProjects[projectIndex + 1] : undefined;
 
   const hasVerifiedValue = (value: string | undefined) => Boolean(value && !value.includes("[TODO:"));
   const keyDecisions = (project.keyDecisions ?? []).filter(hasVerifiedValue);
@@ -124,6 +128,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         </aside>
       </div>
+
+      {(previousProject || nextProject) && (
+        <nav aria-label="Project navigation" className={styles.projectNavigation}>
+          {previousProject ? (
+            <Link href={`/projects/${previousProject.slug}`}>
+              <span>Previous project</span>
+              <strong>{previousProject.title}</strong>
+            </Link>
+          ) : <span />}
+          {nextProject ? (
+            <Link className={styles.nextProject} href={`/projects/${nextProject.slug}`}>
+              <span>Next project</span>
+              <strong>{nextProject.title}</strong>
+            </Link>
+          ) : <span />}
+        </nav>
+      )}
     </article>
   );
 }

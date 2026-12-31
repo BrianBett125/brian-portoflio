@@ -11,7 +11,11 @@
 .column a { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; transition: color var(--motion-fast) ease; }
 .column a:hover, .summary > a:hover { color: var(--text-primary); }
 .brand:focus-visible, .summary a:focus-visible, .column a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-.bottom { display: flex; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--border-subtle); padding: var(--space-3) 0; color: var(--text-secondary); font-size: var(--font-size-xs); }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--border-subtle); padding: var(--space-3) 0; color: var(--text-secondary); font-size: var(--font-size-xs); }
+.backToTop { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); color: var(--text-secondary); text-decoration: none; transition: color var(--motion-fast) ease; }
+.backToTop:hover { color: var(--text-primary); }
+.backToTop:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.backToTop svg { width: 14px; height: 14px; }
 @media (max-width: 760px) {
   .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .summary { grid-column: 1 / -1; }

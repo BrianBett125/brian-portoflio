@@ -6,5 +6,6 @@
 .links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
 .links a, .links span { gap: var(--space-2); font-size: var(--font-size-xs); }
 .links svg { width: 15px; height: 15px; }
+.githubMark { filter: invert(1); }
 .formPanel { border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(var(--space-5), 4vw, var(--space-8)); }
 @media (max-width: 760px) { .copy, .formPanel { grid-column: 1 / -1; } }

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import { ArrowUpIcon, ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { profile } from "@/src/content/profile";
 import { footerNavigation } from "@/src/content/home";
@@ -26,6 +26,7 @@ export default function PortfolioFooter() {
       </div>
       <div className={styles.bottom}>
         <span>© {new Date().getFullYear()} Brian Bett Kipkoech</span>
+        <a className={styles.backToTop} href="#top">Back to top <ArrowUpIcon aria-hidden="true" /></a>
         <span>Built with care</span>
       </div>
     </footer>

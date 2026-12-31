@@ -18,6 +18,8 @@ describe("contact page", () => {
     expect(screen.getByRole("link", { name: profile.phone })).toHaveAttribute("href", `tel:${profile.phone.replaceAll(" ", "")}`);
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", profile.github);
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profile.linkedin);
+    expect(screen.getByRole("link", { name: "GitHub" }).querySelector("img")).toHaveAttribute("src", "/icons/github.svg");
+    expect(screen.getByRole("link", { name: "LinkedIn" }).querySelector("img")).toHaveAttribute("src", expect.stringContaining(encodeURIComponent("/icons/linkedin-in-white.png")));
     expect(screen.getByText(profile.location)).toBeInTheDocument();
   });
 });

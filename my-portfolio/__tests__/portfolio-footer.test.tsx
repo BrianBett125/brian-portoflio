@@ -27,5 +27,6 @@ describe("portfolio footer navigation and contact links", () => {
     expect(within(connect).getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profile.linkedin);
     expect(within(connect).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", profile.github);
     expect(within(connect).getByRole("link", { name: profile.phone })).toHaveAttribute("href", "tel:+254728085834");
+    expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: "Back to top" })).toHaveAttribute("href", "#top");
   });
 });

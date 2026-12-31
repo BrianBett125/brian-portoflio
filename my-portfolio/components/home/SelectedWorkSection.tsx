@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { homeCopy, type HomeWorkItem } from "@/src/content/home";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
+import TechnologyBadge from "@/components/TechnologyBadge";
 import SignalReveal from "./SignalReveal";
 import styles from "./HomeSections.module.css";
 
@@ -77,7 +78,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
                 <p className={styles.workProblem}><strong>Problem</strong>{project.problem}</p>
                 <p className={styles.workDecision}><strong>Engineering decision</strong>{decision}</p>
                 <div className={styles.tags} aria-label={`${project.title} stack`}>
-                  {project.techStack.map((tool) => <span className={styles.tag} key={tool}>{tool}</span>)}
+                  {project.techStack.map((tool) => <TechnologyBadge name={tool} key={tool} />)}
                 </div>
                 <ProjectLinks item={item} />
                 {project.liveDemoNote && <p className={styles.deploymentNote}>{project.liveDemoNote}</p>}
