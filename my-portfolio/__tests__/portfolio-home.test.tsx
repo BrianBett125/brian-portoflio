@@ -10,15 +10,18 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Backend systems that keep work moving." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Selected work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Education" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Toolbox" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Writing" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Education & certificates" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Have a system to build or improve?" })).toBeInTheDocument();
     ["Ikonex Systems", "Genuity Communication Technology", "Jeenie Data Services"].forEach((company) => {
       expect(container).toHaveTextContent(company);
     });
     expect(container.querySelectorAll('#experience [role="listitem"]')).toHaveLength(profile.experience.length);
+    expect(container.querySelectorAll('#education [role="listitem"]')).toHaveLength(3);
+    expect(container.querySelector("#experience")?.compareDocumentPosition(container.querySelector("#education")!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(container.querySelector("#education")?.compareDocumentPosition(container.querySelector("#toolbox")!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     const experienceItems = Array.from(container.querySelectorAll<HTMLElement>('#experience [role="listitem"]'));
     profile.experience.forEach((role) => {
       const item = experienceItems.find((entry) => entry.textContent?.includes(role.role));
@@ -104,12 +107,13 @@ describe("resume portfolio home", () => {
     expect(container.querySelectorAll("#toolbox .toolStatic").length).toBe(0);
     profile.connectedPlatforms.forEach((platform) => expect(container.querySelector("#toolbox")?.textContent).toContain(platform.name));
     const integrationCards = Array.from(container.querySelectorAll<HTMLElement>("[data-integration-name]"));
-    expect(integrationCards).toHaveLength(2);
+    expect(integrationCards).toHaveLength(8);
     profile.connectedPlatforms.forEach((platform) => {
       const card = integrationCards.find((entry) => entry.dataset.integrationName === platform.name);
       expect(card).toBeDefined();
       expect(card).toHaveTextContent(platform.detail);
-      expect(card).toHaveTextContent(platform.context ?? "");
+      expect(card).toHaveTextContent(platform.category);
+      if (platform.context) expect(card).toHaveTextContent(platform.context);
       expect(card?.querySelector("img")?.getAttribute("src")?.replaceAll("%2F", "/")).toContain(platform.logo ?? "");
     });
     expect(container.querySelector("#integrations")).toHaveTextContent("no partnership or endorsement is implied");
@@ -173,7 +177,7 @@ describe("resume portfolio home", () => {
       "href",
       "/#experience-upwork",
     );
-    const googleIntegration = container.querySelector('[data-integration-name="Google"] .integrationContext');
+    const googleIntegration = container.querySelector('[data-integration-name="Google OAuth"] .integrationContext');
     expect(googleIntegration).toHaveAttribute("href", "/projects/maarifa");
     expect(container.querySelector("#experience-ikonex-systems")).toHaveTextContent("Ikonex Systems");
   });

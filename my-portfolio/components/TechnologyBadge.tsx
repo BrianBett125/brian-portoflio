@@ -2,6 +2,7 @@ import Image from "next/image";
 
 const iconPaths: Record<string, string> = {
   Python: "python",
+  Java: "java",
   Django: "django",
   PostgreSQL: "postgresql",
   Redis: "redis",

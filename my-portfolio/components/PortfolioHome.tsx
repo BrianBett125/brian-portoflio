@@ -1,6 +1,7 @@
 import HeroSection from "@/components/home/HeroSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
 import ExperienceSection from "@/components/home/ExperienceSection";
+import EducationSection from "@/components/home/EducationSection";
 import ToolboxSection from "@/components/home/ToolboxSection";
 import StorySection from "@/components/home/StorySection";
 import WritingSection from "@/components/home/WritingSection";
@@ -15,6 +16,7 @@ export default function PortfolioHome({ posts = [] }: { posts?: Post[] }) {
       <HeroSection />
       <SelectedWorkSection items={getSelectedWork()} />
       <ExperienceSection />
+      <EducationSection layout="experience" title="Education" />
       <ToolboxSection groups={toolboxGroups} integrations={toolboxIntegrations} />
       <StorySection />
       <WritingSection posts={posts} />

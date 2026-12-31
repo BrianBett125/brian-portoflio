@@ -202,6 +202,10 @@ details.experienceItem { display: block; }
 .experienceAchievements li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: var(--space-2); }
 .experienceAchievements li span { color: var(--status-success); font-weight: 750; }
 .currentBadge { display: inline-flex; width: fit-content; min-height: 24px; align-items: center; border: 1px solid color-mix(in srgb, var(--status-success) 50%, transparent); border-radius: var(--radius-small); padding: var(--space-1) var(--space-2); color: var(--status-success); font-size: var(--font-size-caption); }
+.experienceBody p.educationResult { color: var(--color-primary-glow); font-weight: 600; }
+.educationCredential { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); margin-top: var(--space-2); color: var(--color-primary-glow); font-size: var(--font-size-xs); font-weight: 600; text-decoration: none; }
+.educationCredential:hover { text-decoration: underline; text-underline-offset: 3px; }
+.educationCredential:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .toolLayout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .toolGroup { min-width: 0; border-top: 1px solid var(--color-border); padding-top: var(--space-1); }
@@ -231,7 +235,12 @@ details.experienceItem { display: block; }
 .integrationLogo { width: 34px; height: 34px; object-fit: contain; object-position: center; }
 .googleIntegrationLogo { border-radius: var(--radius-control); background: var(--text-primary); padding: var(--space-1); }
 .githubIntegrationLogo { filter: brightness(0) invert(1); }
+.mpesaIntegrationLogo { width: 64px; height: 34px; }
+.kraIntegrationLogo { width: 88px; height: 34px; border-radius: var(--radius-small); background: var(--text-primary); padding: 4px; }
+.mikroTikIntegrationLogo { width: 96px; height: 34px; }
+.freeRadiusIntegrationLogo { width: 96px; height: 34px; }
 .integrationName { color: var(--foreground); font-size: var(--font-size-lg); font-weight: 650; letter-spacing: -.025em; }
+.integrationCategory { margin-top: var(--space-3); color: var(--color-primary-glow); font-size: var(--font-size-xs); font-weight: 600; }
 .integrationDetail { margin-top: var(--space-3); color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.5; }
 .integrationContext { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; padding-top: var(--space-2); color: var(--color-primary-glow); font-size: var(--font-size-caption); font-weight: 600; line-height: 1.4; text-decoration: none; }
 .integrationNote { max-width: 780px; margin: 0 0 var(--space-4) !important; font-size: var(--font-size-xs) !important; }

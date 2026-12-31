@@ -49,6 +49,7 @@ export const toolboxGroups = skillGroups.map((group) => ({
 
 export const toolboxIntegrations = profile.connectedPlatforms.map((platform) => ({
   name: platform.name,
+  category: platform.category,
   detail: platform.detail,
   context: platform.context,
   contextHref: platform.contextHref,

@@ -31,7 +31,7 @@ All six projects are present in the archive. Four are featured on the home page:
 
 Six experience records are present: Ikonex Systems, Upwork, Jeenie Data Services, Genuity Communication Technology, Winners Chapel, and Muhoroni Sugar Factory. Preserve existing employers, titles, locations, and dates unless Brian corrects them; avoid inventing progression, outcomes, or responsibilities.
 
-Three education records and eight certificates are present. The first three certificates are featured; five are in the “Earlier certificates” disclosure. Seven certificate links point to Google Drive and returned 200 with recognizable file titles. The ALX Software Engineering certificate is a local PDF and exists. “View” is the visible link text for certificates; component aria labels add the credential name.
+Phase 0 snapshot: three education records and eight certificates were present. The first three certificates were featured; five were in the “Earlier certificates” disclosure. See the Phase 8 update below for the current user-supplied education and credential links.
 
 ## Writing
 
@@ -47,7 +47,7 @@ Titles, dates, descriptions, tags, and body text come from the MDX frontmatter/c
 
 The public toolbox groups supported technologies by language, backend, frontend, data, infrastructure/delivery, and engineering practice. Each entry must be present in the core profile stack, a public project stack, or a role record. Project relationships derive from public project stacks; role relationships use explicit role-tool records and exclude Ikonex. Do not add proficiency levels or years without source evidence.
 
-Integration cards are limited to Google and GitHub OAuth sign-in documented for the Maarifa project. Each card links to that case study and states that names identify services and do not imply partnership or endorsement. No employer-owned provider integration appears in the cards.
+At the end of Phase 4, integration cards showed Google and GitHub OAuth sign-in documented for the Maarifa project. See the Phase 8 update below for the current list. No integration card associates the newly supplied services with an employer.
 
 `profile.testimonials` is empty. `lib/testimonialsData.ts` contains placeholder people/companies and invented quotes and refers to missing avatar files; it is unused. Do not publish those testimonials or use the missing avatars.
 
@@ -64,3 +64,13 @@ Client validation requires a valid email and a 10–5,000 character message. The
 ## External link check
 
 The 20 rendered HTTP(S) destinations returned 200. All six source repositories, five live deployments, seven certificate files, and GitHub profile exposed readable destinations; LinkedIn returned a reCAPTCHA page and remains unverified. This was a status/title check, not a full content/legal review of each external service.
+
+## Phase 8 — Brian-supplied education, credential links, and integrations
+
+On 2026-12-31 Brian supplied the three education records and all 12 exact Google Drive credential/transcript destinations now present in `profile.ts`. The homepage renders exactly those three records between Professional Experience and Toolbox; `/about` keeps its existing education-and-certificates section. The Diploma in Information Communication Technology and any bachelor's degree claim are excluded.
+
+All 12 supplied credential URLs were requested and returned HTTP 200 with page titles matching the expected credential/transcript names. Google Drive pages included sign-in-related markup, so anonymous view/download access is inconclusive; the user-provided URLs are preserved exactly, including `?usp=sharing`.
+
+Brian also authorized listing M-Pesa, PayPal, Africa's Talking, KRA, MikroTik, and FreeRADIUS as services he personally integrated in other projects, including private repositories. The cards use the requested categories, concise high-level descriptions, and locally hosted brand marks. They do not associate those six entries with an employer or project. Google OAuth and GitHub OAuth remain linked to their documented Maarifa project. No credentials, private repository URLs, implementation details, customer data, or proprietary workflows were added.
+
+Professional Experience uses consistent date, role, organization, and details presentation. No correction was needed; all six existing records and the user's current Ikonex wording remain unchanged.

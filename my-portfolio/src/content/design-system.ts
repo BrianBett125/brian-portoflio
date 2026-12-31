@@ -36,8 +36,8 @@ export const iconTokens = {
     linkedin: "LinkedIn approved [in] logo",
   },
   technologyMarks: {
-    source: "Simple Icons",
-    assets: "Self-hosted SVG marks in public/logos/technologies; downloaded from the official Simple Icons CDN and paired with visible labels",
+    source: "Simple Icons and Devicon",
+    assets: "Self-hosted brand-colour SVG marks in public/logos/technologies, sourced from the official Simple Icons CDN and Devicon",
     use: "Decorative marks are paired with visible technology names",
   },
   sizes: {

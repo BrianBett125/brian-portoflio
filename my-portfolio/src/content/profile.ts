@@ -15,10 +15,10 @@ export type Experience = {
 export type Education = {
   institution: string;
   qualification: string;
-  startDate: string;
-  endDate: string;
+  dateRange: string;
   details: string;
   summary: string;
+  url: string;
 };
 
 export type Certification = {
@@ -30,6 +30,7 @@ export type Certification = {
 
 export type ConnectedPlatform = {
   name: string;
+  category: string;
   detail: string;
   logo?: string;
   context?: string;
@@ -67,7 +68,7 @@ export function isVerifiedExperience(entry: Readonly<Experience>): boolean {
 }
 
 export function isVerifiedEducation(entry: Readonly<Education>): boolean {
-  return [entry.institution, entry.qualification, entry.startDate, entry.endDate, entry.details, entry.summary]
+  return [entry.institution, entry.qualification, entry.dateRange, entry.details, entry.summary, entry.url]
     .every(isVerifiedProfileText);
 }
 
@@ -201,83 +202,113 @@ export const profile = {
   ] satisfies Experience[],
   education: [
     {
-      institution: "ALX · AI for Developers II",
-      qualification: "Artificial Intelligence for Developers",
-      startDate: "Aug 2025",
-      endDate: "Sep 2025",
-      details: "Excellent · 95/100",
+      institution: "ALX",
+      qualification: "AI for Developers II",
+      dateRange: "August–September 2025",
+      details: "95/100 (Excellent)",
       summary: "AI-native workflows in code generation, refactoring, debugging, automated testing, and deployment pipelines.",
+      url: "https://drive.google.com/file/d/1trTX3xnu8pVv36RqYz3FcrYn4odt23c-/view?usp=sharing",
     },
     {
       institution: "Stanford University School of Medicine",
       qualification: "Fundamentals of Data Science in Precision Medicine and Cloud Computing",
-      startDate: "May 2025",
-      endDate: "Jul 2025",
+      dateRange: "May–July 2025",
       details: "Distinction",
       summary: "Applied Python, R, cloud computing, and AI/ML to biomedical, clinical, multi-omics, and wearable-device data; participated in Stanford Data Ocean study groups.",
+      url: "https://drive.google.com/file/d/11-gx3o1oJwGk-hlCF65kyY74BMkCnAMi/view?usp=sharing",
     },
     {
-      institution: "Holberton School of Computer Science · ALX",
-      qualification: "Software Engineering · Back-End Specialization",
-      startDate: "Nov 2023",
-      endDate: "Jan 2025",
-      details: "Distinction · 88.41/100",
+      institution: "ALX (Holberton School of Computer Science)",
+      qualification: "Software Engineering, Back-End Specialization",
+      dateRange: "November 2023–January 2025",
+      details: "Distinction, 88.41/100",
       summary: "Intensive, peer-driven study of C, Python, Linux, algorithms, systems engineering, DevOps, web fundamentals, Flask, Django, REST APIs, databases, and architecture.",
+      url: "https://drive.google.com/file/d/1s8vYQh7B4Xcab0EntE67f-lUE4OIUBJK/view?usp=sharing",
     },
   ] satisfies Education[],
   certifications: [
     {
-      name: "AI for Developers II · 95/100",
+      name: "AI for Developers II",
       issuer: "ALX",
       date: "",
-      url: "https://drive.google.com/file/d/1trTX3xnu8pVv36RqYz3FcrYn4odt23c-/view",
+      url: "https://drive.google.com/file/d/1trTX3xnu8pVv36RqYz3FcrYn4odt23c-/view?usp=sharing",
     },
     {
       name: "Software Engineering",
-      issuer: "Holberton School of Computer Science · ALX",
+      issuer: "ALX",
       date: "",
-      url: "/certifications/alx-software-engineering.pdf",
+      url: "https://drive.google.com/file/d/1s8vYQh7B4Xcab0EntE67f-lUE4OIUBJK/view?usp=sharing",
+    },
+    {
+      name: "Foundations transcript",
+      issuer: "ALX",
+      date: "",
+      url: "https://drive.google.com/file/d/1PoWBsPXMHJXpDMJ5wI9WNMHVpCybAELR/view?usp=sharing",
+    },
+    {
+      name: "Back-End transcript",
+      issuer: "ALX",
+      date: "",
+      url: "https://drive.google.com/file/d/1UoslIGDBzirV8bmXEYEMNvZgMPxoGBDx/view?usp=sharing",
     },
     {
       name: "Data Science in Precision Medicine and Cloud Computing · Distinction",
       issuer: "Stanford University School of Medicine · Department of Genetics",
       date: "",
-      url: "https://drive.google.com/file/d/11-gx3o1oJwGk-hlCF65kyY74BMkCnAMi/view",
+      url: "https://drive.google.com/file/d/11-gx3o1oJwGk-hlCF65kyY74BMkCnAMi/view?usp=sharing",
     },
     {
       name: "Digital Skills for Africa",
       issuer: "Google",
       date: "",
-      url: "https://drive.google.com/file/d/15SFHPwmIlln_AZPLreOS85fM23GJWSHR/view",
+      url: "https://drive.google.com/file/d/15SFHPwmIlln_AZPLreOS85fM23GJWSHR/view?usp=sharing",
     },
     {
       name: "Introduction to Artificial Intelligence",
       issuer: "Google",
       date: "",
-      url: "https://drive.google.com/file/d/1Q7IJk2Q3X3ZDICVzi4YxGdgi9m_e_3_h/view",
+      url: "https://drive.google.com/file/d/1Q7IJk2Q3X3ZDICVzi4YxGdgi9m_e_3_h/view?usp=sharing",
     },
     {
       name: "Maximize Productivity with AI Tools",
       issuer: "Google",
       date: "",
-      url: "https://drive.google.com/file/d/1i_cmh_u-Zwj5g5d1aPl3f5jxD3jmEW9e/view",
+      url: "https://drive.google.com/file/d/1i_cmh_u-Zwj5g5d1aPl3f5jxD3jmEW9e/view?usp=sharing",
     },
     {
       name: "Computer Applications",
       issuer: "REH-BAK ICT Centre",
       date: "",
-      url: "https://drive.google.com/file/d/1hqr9KacSk4gt8dPp6lZKRxhIsDJq5UF1/view",
+      url: "https://drive.google.com/file/d/1hqr9KacSk4gt8dPp6lZKRxhIsDJq5UF1/view?usp=sharing",
+    },
+    {
+      name: "Computer Applications transcript",
+      issuer: "REH-BAK ICT Centre",
+      date: "",
+      url: "https://drive.google.com/file/d/1neRK0EkXm3ZPvCeWiKoHUKSE1lK8anfn/view?usp=sharing",
     },
     {
       name: "Basic Certificate Course",
       issuer: "Word of Faith Bible Institute · Winners Chapel International",
       date: "",
-      url: "https://drive.google.com/file/d/10C4kXjj8u-txczy0iDG5k0K3Dc7rYcoF/view",
+      url: "https://drive.google.com/file/d/10C4kXjj8u-txczy0iDG5k0K3Dc7rYcoF/view?usp=sharing",
+    },
+    {
+      name: "Transcript",
+      issuer: "Word of Faith Bible Institute",
+      date: "",
+      url: "https://drive.google.com/file/d/1OnK9JU2h4a8Pyh4km-7BQe1qgOk9ao_S/view?usp=sharing",
     },
   ] as Certification[],
   connectedPlatforms: [
-    { name: "Google", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/google-g.png" },
-    { name: "GitHub", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/technologies/github.svg" },
+    { name: "Google OAuth", category: "Authentication", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/google-g.png" },
+    { name: "GitHub OAuth", category: "Authentication", detail: "OAuth sign-in", context: "Maarifa · project", contextHref: "/projects/maarifa", logo: "/logos/technologies/github.svg" },
+    { name: "M-Pesa", category: "Payments", detail: "Mobile payment integration", logo: "/logos/mpesa.png" },
+    { name: "PayPal", category: "Payments", detail: "Online payment integration", logo: "/logos/paypal.svg" },
+    { name: "Africa's Talking", category: "Communication", detail: "Communications service integration", logo: "/logos/africastalking.png" },
+    { name: "KRA", category: "Tax and Compliance", detail: "Revenue and tax-service integration", logo: "/logos/kra.webp" },
+    { name: "MikroTik", category: "Network Infrastructure and Authentication", detail: "Network infrastructure integration", logo: "/logos/mikrotik.svg" },
+    { name: "FreeRADIUS", category: "Network Infrastructure and Authentication", detail: "RADIUS authentication integration", logo: "/logos/freeradius.svg" },
   ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

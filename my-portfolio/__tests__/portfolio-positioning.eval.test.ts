@@ -45,8 +45,11 @@ describe("portfolio positioning eval", () => {
     currentRole.highlights.forEach((highlight) => expect(ikonex).toHaveTextContent(highlight));
     expect(ikonex).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik|WireGuard|15 modules/i);
     expect(container.querySelector("#about")).not.toHaveTextContent(/billing/i);
-    expect(container.querySelector("#toolbox")).not.toHaveTextContent(/WhatsApp|FreeRADIUS|M-Pesa|MikroTik|WireGuard|AWS/i);
-    expect(container.querySelector("#integrations")).not.toHaveTextContent(/Ikonex|M-Pesa|MikroTik|Africa's Talking/i);
+    expect(container.querySelector("#toolbox .toolLayout")).not.toHaveTextContent(/WhatsApp|FreeRADIUS|M-Pesa|MikroTik|WireGuard|AWS/i);
+    expect(container.querySelector("#integrations")).not.toHaveTextContent(/Ikonex/i);
+    ["M-Pesa", "PayPal", "Africa's Talking", "KRA", "MikroTik", "FreeRADIUS", "Google OAuth", "GitHub OAuth"].forEach((name) => {
+      expect(container.querySelector("#integrations")).toHaveTextContent(name);
+    });
     expect(profile.valueStatement).not.toMatch(/billing/i);
     expect(profile.now.currentFocus).not.toMatch(/billing/i);
   });

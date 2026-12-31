@@ -17,36 +17,70 @@ function Certificate({ name, issuer, url }: { name: string; issuer: string; url?
   );
 }
 
-export default function EducationSection() {
+export default function EducationSection({
+  layout = "expanded",
+  title = homeCopy.educationTitle,
+}: {
+  layout?: "expanded" | "experience";
+  title?: string;
+}) {
   return (
     <section id="education" className={`page-container ${styles.section}`} aria-labelledby="education-title">
       <header className={styles.heading}>
-        <h2 id="education-title" className="section-title">{homeCopy.educationTitle}</h2>
+        <h2 id="education-title" className="section-title">{title}</h2>
       </header>
-      <div className={styles.learningGrid}>
-        <div className={styles.educationList}>
+      {layout === "experience" ? (
+        <div className={styles.experienceList} role="list" aria-label="Education">
           {profile.education.map((item) => (
-            <article className={styles.educationItem} key={item.institution}>
-              <time>{item.startDate} – {item.endDate}</time>
-              <h3>{item.institution}</h3>
-              <p>{item.qualification}</p>
-              <strong>{item.details}</strong>
-              <p>{item.summary}</p>
+            <article className={styles.experienceItem} role="listitem" key={item.qualification}>
+              <div className={styles.experienceDateColumn}>
+                <p className={styles.experienceDate}><time>{item.dateRange}</time></p>
+              </div>
+              <div className={styles.experienceMain}>
+                <div className={styles.experienceHeader}>
+                  <h3 className={styles.experienceRole}>{item.qualification}</h3>
+                  <p className={styles.experienceCompany}>{item.institution}</p>
+                </div>
+                <div className={styles.experienceBody}>
+                  <p className={styles.educationResult}>{item.details}</p>
+                  <p>{item.summary}</p>
+                  <a className={styles.educationCredential} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`View credential: ${item.qualification}`}>
+                    View credential <ArrowUpRightIcon aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </article>
           ))}
         </div>
-        <div>
-          <div className={styles.certificateList}>
-            {featuredCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+      ) : (
+        <div className={styles.learningGrid}>
+          <div className={styles.educationList}>
+            {profile.education.map((item) => (
+              <article className={styles.educationItem} key={item.qualification}>
+                <time>{item.dateRange}</time>
+                <h3>{item.institution}</h3>
+                <p>{item.qualification}</p>
+                <strong>{item.details}</strong>
+                <p>{item.summary}</p>
+                <a className={styles.educationCredential} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`View credential: ${item.qualification}`}>
+                  View credential <ArrowUpRightIcon aria-hidden="true" />
+                </a>
+              </article>
+            ))}
           </div>
-          <details className={styles.olderCertificates}>
-            <summary>Earlier certificates ({earlierCertifications.length})</summary>
+          <div>
             <div className={styles.certificateList}>
-              {earlierCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+              {featuredCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
             </div>
-          </details>
+            <details className={styles.olderCertificates}>
+              <summary>Earlier certificates ({earlierCertifications.length})</summary>
+              <div className={styles.certificateList}>
+                {earlierCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+              </div>
+            </details>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

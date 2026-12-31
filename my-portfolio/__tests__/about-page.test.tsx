@@ -8,8 +8,8 @@ describe("about page", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Software for the work that has to get done." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Education & certificates" })).toBeInTheDocument();
-    expect(screen.getByText("Excellent · 95/100")).toBeInTheDocument();
-    expect(screen.getByText("Distinction · 88.41/100")).toBeInTheDocument();
+    expect(screen.getByText("95/100 (Excellent)")).toBeInTheDocument();
+    expect(screen.getByText("Distinction, 88.41/100")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Credential details:/i })).toHaveLength(profile.certifications.length);
     expect(within(container.querySelector("main") as HTMLElement).getByRole("img", { name: profile.name })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Selected work" })).toHaveAttribute("href", "/#work");

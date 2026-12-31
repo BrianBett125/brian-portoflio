@@ -50,7 +50,7 @@ export default function ToolboxSection({
         <div className={styles.integrationHeading}>
           <div>
             <h2 id="integrations-title" className="section-title">Integrations</h2>
-            <p className={styles.integrationNote}>Third-party services documented in public project work. Names identify the service; no partnership or endorsement is implied.</p>
+            <p className={styles.integrationNote}>Services and platforms integrated across Brian’s work. Any project reference is scoped to that entry; no partnership or endorsement is implied.</p>
           </div>
         </div>
         <ul className={styles.integrationGrid} aria-label="Third-party services documented in project work">
@@ -59,7 +59,7 @@ export default function ToolboxSection({
               <div className={styles.integrationIdentity}>
                 {integration.logo ? (
                   <Image
-                    className={`${styles.integrationLogo}${integration.name === "Google" ? ` ${styles.googleIntegrationLogo}` : ""}${integration.name === "GitHub" ? ` ${styles.githubIntegrationLogo}` : ""}`}
+                    className={`${styles.integrationLogo}${integration.name === "Google OAuth" ? ` ${styles.googleIntegrationLogo}` : ""}${integration.name === "GitHub OAuth" ? ` ${styles.githubIntegrationLogo}` : ""}${integration.name === "M-Pesa" ? ` ${styles.mpesaIntegrationLogo}` : ""}${integration.name === "KRA" ? ` ${styles.kraIntegrationLogo}` : ""}${integration.name === "MikroTik" ? ` ${styles.mikroTikIntegrationLogo}` : ""}${integration.name === "FreeRADIUS" ? ` ${styles.freeRadiusIntegrationLogo}` : ""}`}
                     src={integration.logo}
                     alt=""
                     width={40}
@@ -68,6 +68,7 @@ export default function ToolboxSection({
                 ) : null}
                 <span className={styles.integrationName}>{integration.name}</span>
               </div>
+              <span className={styles.integrationCategory}>{integration.category}</span>
               <span className={styles.integrationDetail}>{integration.detail}</span>
               {integration.contextHref && integration.context ? (
                 <Link className={styles.integrationContext} href={integration.contextHref}>{integration.context}</Link>

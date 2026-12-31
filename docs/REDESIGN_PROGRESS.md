@@ -393,3 +393,51 @@ Status: Complete
 
 ### Next phase
 - Phase 8 — Portfolio extension requested by Brian: education, certification URL preservation, integrations, technology-brand icon audit, and minimal professional-experience consistency review. Begin from the pushed Phase 7 commit and follow the supplied strict extension-only scope.
+
+## Phase 8 — Portfolio extension
+Status: Complete
+
+### Scope and constraints
+- Add the three user-supplied education records to the homepage directly after Professional Experience and before Toolbox, using existing experience typography and row layout. Keep the existing `/about` education/certificates section working.
+- Preserve the 12 exact Google Drive certification/transcript URLs and their supplied ordering.
+- Add six user-authorized integration entries with categories and authentic local marks; retain Google and GitHub OAuth and their Maarifa links. Do not connect the six new integrations to any employer/project.
+- Remove the Toolbox grayscale filters, provide brand-colour icon files, and map Java to its mark. Keep icon dimensions, badge spacing, and technology labels.
+- Check Professional Experience consistency; preserve existing entries/content.
+- No unrelated redesign, project restructuring, or confidential employer detail is in scope.
+
+### Findings before implementation
+- Education already has three records and a separate rendered section on `/about`, but is absent from the homepage between Experience and Toolbox.
+- The certification list had eight entries: four requested transcripts were absent, the ALX Software Engineering link pointed to a local PDF, and existing Drive links omitted the requested sharing query string.
+- Integrations showed only Google/GitHub OAuth. Their Maarifa links are verified; the six additional services have no project mapping.
+- Both Toolbox icon image selectors applied a grayscale-to-light filter, so all marks lost brand colour. Java had no mapped image asset.
+- Experience date and row presentation is consistent. No role changes or reorder are justified.
+
+### Implemented
+- Reused `EducationSection` with an experience-row presentation on the homepage and exact supplied dates, providers, results, and credential links; left the About page's full section intact.
+- Added all 12 supplied certification links and updated OAuth cards plus the six requested categorized integrations.
+- Replaced the Toolbox's grayscale SVG overrides with brand-colour Simple Icons files, added Java and CSS3 marks from Devicon, and locally hosted KRA and FreeRADIUS wordmarks from their official sites. The dark Django mark retains its official fill on a light 15px backing so it remains visible.
+- Retained the existing badge dimensions/layout and integration card design. Long M-Pesa, MikroTik, KRA, and FreeRADIUS wordmarks receive enough width to remain legible inside their existing cards.
+- Added gate and evaluation coverage for education placement/content, all 12 exact credential URLs, integration categories/confidentiality, and technology mark fills.
+- Reviewed all six existing Professional Experience records and kept their content, order, and formatting unchanged because no inconsistency requiring a correction was found.
+- Updated `docs/CONTENT_REVIEW.md` with provenance and the limits of the link-access check.
+
+### Verification
+- `npm test -- --runInBand` — passed: 30 suites, 139 tests, including the new `portfolio-extension.eval.test.tsx`.
+- `npm run lint` — passed with no diagnostics. Next prints its existing `next lint` deprecation notice.
+- `npm run typecheck` — passed.
+- `npm run build` — passed and generated all 34 route entries.
+- Production browser checks — `/` at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px; no horizontal overflow, page errors, or failed requests. `/about` returned 200.
+- Verified three homepage education records in the correct position, eight integrations, and all 12 credential links on `/about`; the rendered link attributes match the supplied destinations verbatim.
+- Rendered browser screenshots inspected at mobile and desktop sizes. Every Toolbox and integration image decoded without a failed request at 390px and 1440px. Screenshots: `/tmp/brian-portfolio-phase8/education-final-390.png`, `/tmp/brian-portfolio-phase8/integrations-final-1440.png`, and `/tmp/brian-portfolio-phase8/toolbox-group-{1,2,3,4,5,6}.png`.
+- A separate external link audit requested all 12 exact Google Drive URLs; each returned HTTP 200 and a title matching its expected credential/transcript. Google sign-in markup means anonymous view/download permission remains inconclusive.
+- Read-only content and brand/experience audits confirmed the link gaps, icon filter, and consistent Experience rows before implementation. A final cold review is recorded below.
+- `git diff --check` — passed.
+
+### Final cold review
+- Independent cold reviewer: **PASS**. Confirmed the three education rows and placement, exact fields and URLs, all 12 certification URL IDs/query suffixes, all six new integrations alongside Google/GitHub OAuth, no Ikonex attribution, visible technology brand colours, and unchanged Experience entries.
+- Final self-rating: **9/10**. The requested content and preservation checks are complete; anonymous access to Google Drive credentials cannot be established from the landing responses.
+- The project instruction file requests parallel design variants. That step was not applicable to this extension-only task: the user explicitly prohibited redesign or visual alternatives, and the workspace does not provide isolated concurrent implementation worktrees. Independent read-only audits and a cold review were completed instead.
+
+### Outstanding issues
+- Google Drive credential landing pages returned 200 with matching titles, but anonymous access is inconclusive because sign-in markup was present. The 12 user-supplied URLs remain unchanged.
+- The six service integrations are Brian-supplied and are listed at a high level without project/employer attribution; the claims were not independently verified.
