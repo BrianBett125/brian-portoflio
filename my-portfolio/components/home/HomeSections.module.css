@@ -195,7 +195,12 @@ details.experienceItem { display: block; }
 .experienceExpanded { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-10)); }
 .experienceBody { grid-column: 2; max-width: 760px; padding-top: var(--space-3); }
 .experienceBody p { margin: 0; color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.65; }
+.experienceBody p + p { margin-top: var(--space-3); }
 .experienceBody ul { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding-left: var(--space-5); color: var(--foreground-secondary); font-size: var(--font-size-label); line-height: 1.55; }
+.experienceHighlightsTitle { margin: var(--space-4) 0 0; color: var(--foreground); font-size: var(--font-size-sm); font-weight: 650; }
+.experienceBody ul.experienceAchievements { padding: 0; list-style: none; }
+.experienceAchievements li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: var(--space-2); }
+.experienceAchievements li span { color: var(--status-success); font-weight: 750; }
 .currentBadge { display: inline-flex; width: fit-content; min-height: 24px; align-items: center; border: 1px solid color-mix(in srgb, var(--status-success) 50%, transparent); border-radius: var(--radius-small); padding: var(--space-1) var(--space-2); color: var(--status-success); font-size: var(--font-size-caption); }
 
 .toolLayout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }

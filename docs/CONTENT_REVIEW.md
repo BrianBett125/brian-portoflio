@@ -12,7 +12,7 @@ The contact page and home section expose email, phone, LinkedIn, and GitHub. The
 
 ## Employer and client confidentiality
 
-Phase 4 now presents the Ikonex Systems entry with the employer, title, location, dates, and a general responsibility summary. Product names, architecture and infrastructure technologies, providers, security and deployment workflows, operational metrics, and testing-volume claims have been removed from the public profile. The role no longer supplies tool-to-employer associations, and there is no Ikonex logo, integration card, case study, or architecture diagram. No explicit authorization for extra details is on record, so keep this limit in place.
+Phase 4 initially presented the Ikonex Systems entry with the employer, title, location, dates, and a general responsibility summary. On 2026-12-31 Brian explicitly requested publication of the current-role responsibilities and achievements now present in `my-portfolio/src/content/profile.ts`. The updated statements are Brian-supplied and were not independently verified in this pass. This request does not authorize additional employer-specific system names, architecture, credentials, customer data, screenshots, or an Ikonex case study. The role still has no tool-to-employer association, logo, integration card, or architecture diagram.
 
 ## Project content and evidence
 

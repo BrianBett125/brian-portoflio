@@ -29,17 +29,21 @@ describe("portfolio positioning eval", () => {
     ]);
   });
 
-  test("the portfolio keeps Ikonex wording high-level and excludes implementation details", () => {
+  test("the current Ikonex role uses Brian's authorized wording without employer-specific system names", () => {
     const { container } = render(createElement(PortfolioHome));
     const work = container.querySelector("#work");
     const ikonex = container.querySelector("#experience article");
+    const currentRole = profile.experience[0];
 
     expect(work).toHaveTextContent("Polling App");
     expect(work?.querySelectorAll("[data-project-slug]")).toHaveLength(4);
     expect(work).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik/i);
     expect(ikonex).toHaveTextContent("Ikonex Systems");
-    expect(ikonex).toHaveTextContent(profile.experience[0].summary);
-    expect(ikonex).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik|WireGuard|thousands|15 modules/i);
+    expect(ikonex).toHaveTextContent(currentRole.summary);
+    expect(ikonex).toHaveTextContent(currentRole.additionalSummary!);
+    expect(ikonex).toHaveTextContent("Key Achievements:");
+    currentRole.highlights.forEach((highlight) => expect(ikonex).toHaveTextContent(highlight));
+    expect(ikonex).not.toHaveTextContent(/billing|M-Pesa|FreeRADIUS|MikroTik|WireGuard|15 modules/i);
     expect(container.querySelector("#about")).not.toHaveTextContent(/billing/i);
     expect(container.querySelector("#toolbox")).not.toHaveTextContent(/WhatsApp|FreeRADIUS|M-Pesa|MikroTik|WireGuard|AWS/i);
     expect(container.querySelector("#integrations")).not.toHaveTextContent(/Ikonex|M-Pesa|MikroTik|Africa's Talking/i);

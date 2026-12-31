@@ -28,7 +28,12 @@ describe("resume portfolio home", () => {
     });
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
     expect(container.querySelectorAll("#experience .experienceEntry > details")).toHaveLength(profile.experience.length - 1);
-    expect(container.querySelector("#experience article")).toHaveTextContent("Contribute to planning, implementation, testing, and support for production software.");
+    expect(container.querySelector("#experience article")).toHaveTextContent(profile.experience[0].summary);
+    expect(container.querySelector("#experience article")).toHaveTextContent(profile.experience[0].additionalSummary!);
+    expect(container.querySelector("#experience article")).toHaveTextContent("Key Achievements:");
+    profile.experience[0].highlights.forEach((highlight) => {
+      expect(container.querySelector("#experience article")).toHaveTextContent(highlight);
+    });
     expect(container.querySelector("#experience article")).not.toHaveTextContent(/billing|FreeRADIUS|M-Pesa|MikroTik|WireGuard/i);
     expect(screen.getByText("Open to software engineering roles and collaborations.")).toBeInTheDocument();
   });

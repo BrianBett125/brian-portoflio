@@ -318,3 +318,42 @@ Status: Complete
 
 ### Next phase
 - Phase 7 — Quality assurance and launch readiness.
+
+## Phase 4 follow-up — Ikonex experience wording
+Status: Complete
+
+### Implemented
+- Replaced the generalized current-role summary with Brian's exact requested responsibilities and achievement statements.
+- Added a second responsibility paragraph, a visible “Key Achievements:” heading, and checkmarked achievement items while retaining the current role identity, location, and dates.
+- Recorded the direct content authorization and its limits in `docs/CONTENT_REVIEW.md`.
+
+### Files changed
+- `my-portfolio/src/content/profile.ts` and `components/home/ExperienceSection.tsx` — current-role copy and semantic presentation.
+- `my-portfolio/components/home/HomeSections.module.css` — paragraph spacing and checkmarked achievement layout.
+- `my-portfolio/__tests__/profile-content.test.ts`, `portfolio-home.test.tsx`, and `portfolio-positioning.eval.test.ts` — exact-copy and safe-scope evaluation.
+- `docs/CONTENT_REVIEW.md` and `docs/REDESIGN_PROGRESS.md` — authorization and resumable status.
+
+### Verification
+- Commands/checks run:
+  - Targeted profile, homepage, and positioning tests.
+  - `npm test -- --runInBand __tests__/profile-content.test.ts __tests__/portfolio-home.test.tsx __tests__/portfolio-positioning.eval.test.ts`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run build`
+  - Production browser content check and responsive sweep at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px.
+  - `git diff --check`
+  - Independent cold content/confidentiality review.
+- Results:
+  - Targeted checks passed: 3 suites, 29 tests. Lint passed without diagnostics (Next reports the `next lint` deprecation notice). Production build passed with all 34 routes; typecheck passed when rerun after the build completed. An initial parallel typecheck overlapped Next's regeneration of `.next/types` and failed; the sequential rerun passed.
+  - The production homepage returned HTTP 200 and rendered the exact two requested responsibility paragraphs, the “Key Achievements:” heading, and all eight requested achievements with checkmarks. Nine viewport widths had no horizontal overflow and the browser reported no errors.
+  - Cold reviewer passed: exact wording is present; checkmarks are hidden from assistive technology; no Ikonex system names, customer data, architecture, or case study were added. Screenshots: `/tmp/brian-portfolio-ikonex/experience-mobile.png` and `experience-desktop.png`.
+  - `git diff --check` passed.
+
+### Outstanding issues
+- Brian supplied the public claims; they were not independently verified in this pass. No additional employer-specific system names, customer data, or architecture details were added.
+
+### Self-rating
+- 9/10, proud yes. The wording, heading, checkmarked list, mobile layout, and confidentiality boundaries match the request. The remaining gap is that the achievement claims came from Brian and were not independently verified.
+
+### Next phase
+- Phase 7 — Quality assurance and launch readiness, after this follow-up passes its checks.

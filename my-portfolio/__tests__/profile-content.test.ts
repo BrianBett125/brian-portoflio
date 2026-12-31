@@ -78,9 +78,9 @@ describe("recruiter profile content", () => {
     });
   });
 
-  test("keeps Ikonex content at a high level and removes implementation associations", () => {
+  test("publishes Brian's authorized Ikonex responsibilities without employer-specific associations", () => {
     const currentRole = profile.experience[0];
-    const publicRoleText = [currentRole.summary, ...currentRole.highlights, ...(currentRole.tools ?? [])].join(" ");
+    const publicRoleText = [currentRole.summary, currentRole.additionalSummary, currentRole.highlightsTitle, ...currentRole.highlights, ...(currentRole.tools ?? [])].join(" ");
 
     expect(currentRole).toMatchObject({
       company: "Ikonex Systems",
@@ -88,9 +88,22 @@ describe("recruiter profile content", () => {
       location: "Nairobi, Kenya",
       startDate: "Feb 2026",
       endDate: "Present",
+      summary: "I collaborate cross-functionally with frontend engineers, DevOps teams, and product stakeholders to translate business requirements into precise, scalable technical solutions. I mentor junior engineers, enforce best engineering practices, and foster a culture of accountability, ownership, and technical excellence.",
+      additionalSummary: "I actively manage server environments and lead production deployments using Docker and CI/CD pipelines, ensuring reliable, repeatable, and efficient delivery workflows.",
+      highlightsTitle: "Key Achievements:",
+      highlights: [
+        "Design and deploy scalable backend architectures supporting thousands of concurrent users",
+        "Optimize database queries and system performance, reducing latency and improving throughput",
+        "Implement secure authentication, authorization, and data protection mechanisms",
+        "Integrate external services including payment gateways, messaging systems, and network infrastructure",
+        "Build and maintain CI/CD pipelines to automate testing, deployment, and release processes",
+        "Containerize applications using Docker for consistent development and production environments",
+        "Manage and maintain server infrastructure to ensure high availability and system reliability",
+        "Deliver production-grade systems with a strong focus on stability, scalability, and long-term maintainability",
+      ],
     });
     expect(currentRole.tools).toBeUndefined();
-    expect(publicRoleText).not.toMatch(/billing|FreeRADIUS|PostgreSQL|MikroTik|M-Pesa|Africa's Talking|WireGuard|Docker|CI\/CD|thousands|15 modules|latency|throughput|UAT/i);
+    expect(publicRoleText).not.toMatch(/billing|FreeRADIUS|PostgreSQL|MikroTik|M-Pesa|Africa's Talking|WireGuard|15 modules|UAT/i);
     expect(profile.connectedPlatforms.some((platform) => platform.context?.includes("Ikonex"))).toBe(false);
   });
 

@@ -6,6 +6,8 @@ export type Experience = {
   startDate: string;
   endDate: string;
   summary: string;
+  additionalSummary?: string;
+  highlightsTitle?: string;
   highlights: string[];
   tools?: string[];
 };
@@ -51,8 +53,17 @@ export function isVerifiedProfileText(value: string | undefined): value is strin
 }
 
 export function isVerifiedExperience(entry: Readonly<Experience>): boolean {
-  return [entry.company, entry.role, entry.location, entry.startDate, entry.endDate, entry.summary]
-    .every(isVerifiedProfileText);
+  return [
+    entry.company,
+    entry.role,
+    entry.location,
+    entry.startDate,
+    entry.endDate,
+    entry.summary,
+    entry.additionalSummary,
+    entry.highlightsTitle,
+    ...entry.highlights,
+  ].every((value) => value === undefined || isVerifiedProfileText(value));
 }
 
 export function isVerifiedEducation(entry: Readonly<Education>): boolean {
@@ -104,8 +115,19 @@ export const profile = {
       location: "Nairobi, Kenya",
       startDate: "Feb 2026",
       endDate: "Present",
-      summary: "Contribute to planning, implementation, testing, and support for production software.",
-      highlights: ["Work with product and engineering teammates to plan features, carry delivery through, and support software in use."],
+      summary: "I collaborate cross-functionally with frontend engineers, DevOps teams, and product stakeholders to translate business requirements into precise, scalable technical solutions. I mentor junior engineers, enforce best engineering practices, and foster a culture of accountability, ownership, and technical excellence.",
+      additionalSummary: "I actively manage server environments and lead production deployments using Docker and CI/CD pipelines, ensuring reliable, repeatable, and efficient delivery workflows.",
+      highlightsTitle: "Key Achievements:",
+      highlights: [
+        "Design and deploy scalable backend architectures supporting thousands of concurrent users",
+        "Optimize database queries and system performance, reducing latency and improving throughput",
+        "Implement secure authentication, authorization, and data protection mechanisms",
+        "Integrate external services including payment gateways, messaging systems, and network infrastructure",
+        "Build and maintain CI/CD pipelines to automate testing, deployment, and release processes",
+        "Containerize applications using Docker for consistent development and production environments",
+        "Manage and maintain server infrastructure to ensure high availability and system reliability",
+        "Deliver production-grade systems with a strong focus on stability, scalability, and long-term maintainability",
+      ],
     },
     {
       company: "Upwork · Self-employed",

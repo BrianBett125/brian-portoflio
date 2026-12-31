@@ -7,11 +7,32 @@ function ExperienceDate({ startDate, endDate }: { startDate: string; endDate: st
   return <p className={styles.experienceDate}>{startDate}<span aria-hidden="true"> — </span>{endDate}</p>;
 }
 
-function ExperienceDetails({ summary, highlights }: { summary: string; highlights: readonly string[] }) {
+function ExperienceDetails({
+  summary,
+  additionalSummary,
+  highlightsTitle,
+  highlights,
+}: {
+  summary: string;
+  additionalSummary?: string;
+  highlightsTitle?: string;
+  highlights: readonly string[];
+}) {
   return (
     <div className={styles.experienceBody}>
       <p>{summary}</p>
-      {highlights.length > 0 && <ul>{highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
+      {additionalSummary && <p>{additionalSummary}</p>}
+      {highlightsTitle && <h4 className={styles.experienceHighlightsTitle}>{highlightsTitle}</h4>}
+      {highlights.length > 0 && (
+        <ul className={highlightsTitle ? styles.experienceAchievements : undefined}>
+          {highlights.map((highlight) => (
+            <li key={highlight}>
+              {highlightsTitle && <span aria-hidden="true">✓</span>}
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -37,7 +58,12 @@ export default function ExperienceSection() {
                     <h3 className={styles.experienceRole}>{role.role}</h3>
                     <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
                   </div>
-                  <ExperienceDetails summary={role.summary} highlights={role.highlights} />
+                  <ExperienceDetails
+                    summary={role.summary}
+                    additionalSummary={role.additionalSummary}
+                    highlightsTitle={role.highlightsTitle}
+                    highlights={role.highlights}
+                  />
                 </div>
               </article>
             ) : (
@@ -55,7 +81,12 @@ export default function ExperienceSection() {
                   </div>
                 </summary>
                 <div className={styles.experienceExpanded}>
-                  <ExperienceDetails summary={role.summary} highlights={role.highlights} />
+                  <ExperienceDetails
+                    summary={role.summary}
+                    additionalSummary={role.additionalSummary}
+                    highlightsTitle={role.highlightsTitle}
+                    highlights={role.highlights}
+                  />
                 </div>
               </details>
             )}
