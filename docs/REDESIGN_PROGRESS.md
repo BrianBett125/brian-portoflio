@@ -457,3 +457,18 @@ Status: Complete
 - Live homepage returned HTTP 200. Server-rendered HTML contains Education between Professional Experience and Toolbox and all three requested education titles and results.
 - Live `/about` returned HTTP 200 and contains all 12 exact supplied Google Drive URLs.
 - Anonymous Google Drive view/download access remains inconclusive; the prior audit observed sign-in markup. No supplied URL was changed.
+
+## Phase 8 follow-up — education certifications and navigation
+Status: Complete
+
+### Implemented
+- Added a visible Certifications subsection directly below the three Education records on the homepage, using the existing certificate row presentation and all 12 exact profile URLs as new-tab links.
+- Added Education to shared home navigation at `/#education`. The footer Explore navigation inherits the same entry through `footerNavigation`.
+- Preserved the existing About page certificate presentation and link behavior.
+
+### Verification
+- Focused Education, About, header navigation, and footer navigation checks passed: 5 suites, 25 tests.
+- `npm run lint` and `npm run typecheck` passed.
+- The evaluation asserts all 12 links are in the Education subsection in the supplied order, with exact destinations and active new-tab link attributes. Navigation tests assert the header Education destination and footer coverage through the shared navigation data.
+- `npm run build` passed and generated all 34 route entries.
+- `git diff --check` passed.

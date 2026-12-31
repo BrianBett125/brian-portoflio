@@ -21,6 +21,7 @@ describe("portfolio section navigation", () => {
         <PortfolioNav />
         <section id="work" />
         <section id="experience" />
+        <section id="education" />
         <section id="about" />
         <section id="writing" />
         <section id="contact" />
@@ -58,6 +59,7 @@ describe("portfolio section navigation", () => {
         <PortfolioNav />
         <section id="work" />
         <section id="experience" />
+        <section id="education" />
         <section id="about" />
         <section id="writing" />
         <section id="contact" />
@@ -87,9 +89,10 @@ describe("portfolio section navigation", () => {
     render(<PortfolioNav />);
 
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    expect(screen.getByRole("link", { name: "Education" })).toHaveAttribute("href", "/#education");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
     expect(screen.getByRole("button", { name: "Open command palette, Command K" })).toHaveTextContent("⌘K");
-    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(7);
+    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(8);
   });
 
   test("opens the existing command palette from its visible button", () => {

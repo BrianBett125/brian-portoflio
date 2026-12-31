@@ -30,28 +30,36 @@ export default function EducationSection({
         <h2 id="education-title" className="section-title">{title}</h2>
       </header>
       {layout === "experience" ? (
-        <div className={styles.experienceList} role="list" aria-label="Education">
-          {profile.education.map((item) => (
-            <article className={styles.experienceItem} role="listitem" key={item.qualification}>
-              <div className={styles.experienceDateColumn}>
-                <p className={styles.experienceDate}><time>{item.dateRange}</time></p>
-              </div>
-              <div className={styles.experienceMain}>
-                <div className={styles.experienceHeader}>
-                  <h3 className={styles.experienceRole}>{item.qualification}</h3>
-                  <p className={styles.experienceCompany}>{item.institution}</p>
+        <>
+          <div className={styles.experienceList} role="list" aria-label="Education">
+            {profile.education.map((item) => (
+              <article className={styles.experienceItem} role="listitem" key={item.qualification}>
+                <div className={styles.experienceDateColumn}>
+                  <p className={styles.experienceDate}><time>{item.dateRange}</time></p>
                 </div>
-                <div className={styles.experienceBody}>
-                  <p className={styles.educationResult}>{item.details}</p>
-                  <p>{item.summary}</p>
-                  <a className={styles.educationCredential} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`View credential: ${item.qualification}`}>
-                    View credential <ArrowUpRightIcon aria-hidden="true" />
-                  </a>
+                <div className={styles.experienceMain}>
+                  <div className={styles.experienceHeader}>
+                    <h3 className={styles.experienceRole}>{item.qualification}</h3>
+                    <p className={styles.experienceCompany}>{item.institution}</p>
+                  </div>
+                  <div className={styles.experienceBody}>
+                    <p className={styles.educationResult}>{item.details}</p>
+                    <p>{item.summary}</p>
+                    <a className={styles.educationCredential} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`View credential: ${item.qualification}`}>
+                      View credential <ArrowUpRightIcon aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+          <div className={styles.educationCertificates}>
+            <h3 className={styles.experienceRole}>Certifications</h3>
+            <div className={styles.certificateList}>
+              {profile.certifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+            </div>
+          </div>
+        </>
       ) : (
         <div className={styles.learningGrid}>
           <div className={styles.educationList}>

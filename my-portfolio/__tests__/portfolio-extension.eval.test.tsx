@@ -49,6 +49,15 @@ describe("portfolio extension evaluation", () => {
     ];
     expect(profile.certifications.map((item) => item.url)).toEqual(expected);
     expect(profile.certifications).toHaveLength(12);
+
+    const { container } = render(<PortfolioHome />);
+    const certificationLinks = Array.from(container.querySelectorAll<HTMLAnchorElement>("#education .educationCertificates a"));
+    expect(screen.getByRole("heading", { name: "Certifications" })).toBeInTheDocument();
+    expect(certificationLinks.map((link) => link.href)).toEqual(expected);
+    certificationLinks.forEach((link) => {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.rel).toContain("noopener");
+    });
   });
 
   test("formats Ikonex achievements with the same list markers as other experience entries", () => {
