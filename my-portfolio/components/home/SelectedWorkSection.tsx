@@ -54,9 +54,9 @@ function ProjectLinks({ item }: { item: HomeWorkItem }) {
 
 export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }) {
   return (
-    <section id="work" className={styles.section} aria-labelledby="work-title">
+    <section id="work" className={`page-container ${styles.section}`} aria-labelledby="work-title">
       <header className={styles.heading}>
-        <h2 id="work-title">{homeCopy.workTitle}</h2>
+        <h2 id="work-title" className="section-title">{homeCopy.workTitle}</h2>
         <p>{homeCopy.workDescription}</p>
       </header>
       <div className={styles.workList}>

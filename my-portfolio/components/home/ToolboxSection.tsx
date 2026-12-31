@@ -15,9 +15,9 @@ export default function ToolboxSection({
   integrations: ToolboxIntegrations;
 }) {
   return (
-    <section id="toolbox" className={styles.section} aria-labelledby="toolbox-title">
+    <section id="toolbox" className={`page-container ${styles.section}`} aria-labelledby="toolbox-title">
       <header className={styles.heading}>
-        <h2 id="toolbox-title">{homeCopy.toolboxTitle}</h2>
+        <h2 id="toolbox-title" className="section-title">{homeCopy.toolboxTitle}</h2>
         <p>{homeCopy.toolboxDescription}</p>
       </header>
       <div className={styles.toolLayout}>
@@ -48,13 +48,13 @@ export default function ToolboxSection({
       <section id="integrations" className={styles.integrationBlock} aria-labelledby="integrations-title">
         <div className={styles.integrationHeading}>
           <div>
-            <h2 id="integrations-title">Integrations</h2>
+            <h2 id="integrations-title" className="section-title">Integrations</h2>
             <p>Services connected in my current role and project work.</p>
           </div>
         </div>
         <ul className={styles.integrationGrid} aria-label="Integrations used in documented work">
           {integrations.map((integration) => (
-            <li className={styles.integrationCard} data-integration-name={integration.name} key={integration.name}>
+            <li className={`ui-card ${styles.integrationCard}`} data-integration-name={integration.name} key={integration.name}>
               {integration.logo ? (
                 <Image
                   className={`${styles.integrationLogo}${integration.name === "Google" ? ` ${styles.googleIntegrationLogo}` : ""}`}

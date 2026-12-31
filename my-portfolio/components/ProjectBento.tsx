@@ -18,7 +18,7 @@ export default function ProjectBento({ projects, featured = false }: ProjectBent
           href={`/projects/${project.slug}`}
           onClick={() => plausible("Project Case Study Click", { props: { project: project.title } })}
           aria-label={`${project.title} case study`}
-          className={`${styles.card}${featured && index === 0 ? ` ${styles.featured}` : ""}`}
+          className={`ui-card ui-card-interactive ${styles.card}${featured && index === 0 ? ` ${styles.featured}` : ""}`}
         >
           {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.preview} sizes="(max-width: 650px) calc(100vw - 82px), (max-width: 1160px) 45vw, 520px" />}
           <span className={styles.category}>{project.category}</span>
@@ -26,7 +26,7 @@ export default function ProjectBento({ projects, featured = false }: ProjectBent
           <p>{featured ? project.problem : project.description}</p>
           <div className={styles.tags} aria-label={`${project.title} technology stack`}>
             {project.techStack.slice(0, featured && index === 0 ? 6 : 4).map((technology) => (
-              <span key={technology}>{technology}</span>
+              <span className="ui-chip" key={technology}>{technology}</span>
             ))}
           </div>
           <span className={styles.action}>Case study <span aria-hidden="true">→</span></span>

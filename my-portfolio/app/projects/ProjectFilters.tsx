@@ -22,7 +22,7 @@ export default function ProjectFilters({ projects }: { projects: Project[] }) {
             key={tech}
             type="button"
             onClick={() => setSelectedTech(tech)}
-            className={styles.filter}
+            className={`ui-chip ui-chip-interactive ${styles.filter}`}
             aria-pressed={selectedTech === tech}
           >
             {tech}

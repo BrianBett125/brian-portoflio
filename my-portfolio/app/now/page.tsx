@@ -20,7 +20,7 @@ export default function NowPage() {
     <h1 className="text-4xl font-black text-foreground sm:text-6xl">What I’m focused on</h1>
     {updated && <p className="mt-4 text-sm text-foreground-secondary">Last updated: {updated}</p>}
     {items.length > 0 ? <div className="mt-8 grid gap-4">
-      {items.map((item) => <article key={item.label} className="rounded-2xl border border-foreground/10 bg-background-secondary p-5 sm:p-7">
+      {items.map((item) => <article key={item.label} className="ui-card p-5 sm:p-7">
         <h2 className="text-lg font-bold text-foreground">{item.label}</h2>
         <p className="mt-2 text-base leading-8 text-foreground-secondary">{item.value}</p>
       </article>)}

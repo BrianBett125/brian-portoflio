@@ -6,9 +6,9 @@ import styles from "./HomeSections.module.css";
 
 export default function StorySection() {
   return (
-    <section id="about" className={`${styles.section} ${styles.storyGrid}`} aria-labelledby="about-title">
+    <section id="about" className={`page-container ${styles.section} ${styles.storyGrid}`} aria-labelledby="about-title">
       <header className={styles.heading}>
-        <h2 id="about-title">{homeCopy.storyTitle}</h2>
+        <h2 id="about-title" className="section-title">{homeCopy.storyTitle}</h2>
         <p>{homeCopy.storyDescription}</p>
       </header>
       <figure className={styles.storyPortrait}>
@@ -19,7 +19,7 @@ export default function StorySection() {
               alt={profile.name}
               width={800}
               height={800}
-              sizes="(max-width: 800px) min(100vw - 40px, 360px), 480px"
+              sizes="(max-width: 800px) 360px, 480px"
             />
           </div>
         </SignalReveal>
@@ -39,7 +39,7 @@ export default function StorySection() {
               alt="Brian working at a desk with several laptops and a terminal open."
               width={1448}
               height={1086}
-              sizes="(max-width: 800px) min(100vw - 40px, 480px), 480px"
+              sizes="(max-width: 800px) calc(100vw - 40px), 480px"
             />
           </div>
         </SignalReveal>

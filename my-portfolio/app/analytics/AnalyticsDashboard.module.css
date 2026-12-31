@@ -1,8 +1,8 @@
-.page { width: min(100% - 40px, 960px); margin: clamp(48px, 8vw, 88px) auto; }
+.page { width: min(calc(100% - 2 * var(--page-gutter)), var(--container-dashboard)); margin: clamp(var(--space-12), 8vw, 88px) auto; }
 .header { max-width: 700px; }
-.label { margin: 0 0 8px; color: var(--color-primary-glow); font-size: 12px; font-weight: 650; }
-.header h1 { margin: 0; color: var(--foreground); font-size: clamp(32px, 5vw, 52px); letter-spacing: -.05em; line-height: 1.05; }
-.header > p:last-child { margin: 16px 0 0; color: var(--foreground-secondary); font-size: 16px; line-height: 1.7; }
-.empty { margin-top: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(20px, 4vw, 32px); }
+.label { margin: 0 0 var(--space-2); color: var(--color-primary-glow); font-size: var(--font-size-xs); font-weight: 650; }
+.header h1 { margin: 0; color: var(--foreground); font-size: clamp(var(--font-size-2xl), 5vw, 52px); letter-spacing: -.05em; line-height: 1.05; }
+.header > p:last-child { margin: var(--space-4) 0 0; color: var(--foreground-secondary); font-size: var(--font-size-base); line-height: 1.7; }
+.empty { margin-top: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(var(--space-5), 4vw, var(--space-8)); }
 .empty h2 { margin: 0; color: var(--foreground); font-size: 20px; }
-.empty p, .message { margin: 8px 0 0; color: var(--foreground-secondary); font-size: 14px; line-height: 1.65; }
+.empty p, .message { margin: var(--space-2) 0 0; color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.65; }

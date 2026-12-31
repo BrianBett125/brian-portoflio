@@ -45,3 +45,42 @@ Status: Complete
 
 ### Next phase
 - Phase 1 — Design system and visual foundation. Begin only when the next phase is requested; no redesign work was started in Phase 0.
+
+## Phase 1 — Design system and visual foundation
+Status: Complete
+
+### Implemented
+- Established semantic color, typography, spacing, radius, border, shadow, motion, container, gutter, and section spacing tokens in `my-portfolio/app/globals.css`, while retaining compatibility aliases for existing modules.
+- Added shared container, section heading, eyebrow, card, link, button, chip, and input primitives and adopted them across the homepage, project/blog routes, contact flow, sign-in/error states, and shared navigation/footer.
+- Kept the existing Heroicons system and added a global 20px standard icon size for `svg[data-slot="icon"]`. The final production DOM check found 23 Heroicons, all sized 16–20px.
+- Standardized visible focus treatment and reduced-motion handling. Added proper action foreground and verified the shared amber action contrast (10.13:1 at rest; 12.47:1 on hover) and key text/link/status contrast against the dark surfaces (7.10:1–17.10:1).
+- Refined image sizing and integration logo treatment without changing project content or destinations.
+- Updated shared nav/footer and common page/component styles to consume the foundation while retaining their interactions and responsive structures.
+
+### Files changed
+- `my-portfolio/app/globals.css` and `my-portfolio/src/content/design-system.ts` — semantic foundation and layout/icon metadata.
+- Shared navigation/footer, contact form, request trace, project and blog cards, project filters/details, and homepage section components/styles — adoption of shared primitives and tokens.
+- Sign-in, error, not-found, About, Now, Contact, Blog, Analytics, and project route presentation files — foundation adoption and consistent links/actions.
+
+### Verification
+- Commands/checks run after the final icon fix:
+  - `npm run build` — passed; 34 route entries generated.
+  - `npm test -- --runInBand` — passed: 26 suites, 103 tests.
+  - `npm run lint` — passed without diagnostics (Next reports `next lint` deprecation).
+  - `npm run typecheck` — passed.
+  - Production browser sweep: 23 representative route pages returned below 400; seven routes × seven widths (320–1920px) had no horizontal overflow (49 checks).
+  - Final Heroicons DOM sizing check: 23 icons, zero above 24px; no page errors on homepage.
+  - Desktop/mobile screenshots: `/tmp/brian-portfolio-phase1/home-desktop.png` and `/tmp/brian-portfolio-phase1/home-mobile.png`.
+  - Independent cold review passed after the final icon size correction.
+- Acceptance criteria met: centralized tokens and shared primitives are present; icons render at reliable sizes; focus/contrast styling is in place; shared navigation/footer remain responsive; representative routes and interactions remain present.
+
+### Outstanding issues carried forward
+- Ikonex Systems content contains current-role implementation and scale details that exceed the confidentiality limits in `IMPLEMENTATION.md`; generalize or obtain explicit authorization before redesign publication.
+- SkillUp’s case-study content and repository describe a course marketplace, while its current live deployment and screenshot assets show football training.
+- Maarifa’s 95% test-coverage claim needs source verification.
+- The local analytics route requires deployment auth configuration; with no GitHub provider, the custom sign-in UI has no empty-provider message.
+- Live Resend delivery and authenticated analytics were not exercised because the necessary service credentials were unavailable.
+- LinkedIn’s profile page was blocked by reCAPTCHA during link inspection.
+
+### Next phase
+- Phase 2 — Portfolio visual redesign. Begin only when the next phase is requested; no Phase 2 redesign work has started.

@@ -92,7 +92,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          className={styles.input}
+          className={`ui-input ${styles.input}`}
           placeholder="you@example.com"
         />
         {errors.email && (
@@ -115,7 +115,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
-          className={`${styles.input} ${styles.textarea}`}
+          className={`ui-input ${styles.input} ${styles.textarea}`}
           placeholder="Tell me what you want to build, improve, or automate."
         />
         {errors.message && (
@@ -128,7 +128,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className={styles.submit}
+          className={`ui-button ui-button-primary ${styles.submit}`}
         >
           <PaperAirplaneIcon className="h-4 w-4" aria-hidden="true" />
           {status === "loading" ? "Sending..." : "Send"}

@@ -28,11 +28,11 @@ export default function ContactPage() {
         <p>Use the form or email me directly.</p>
         <div className={styles.links}>
           <CopyEmail email={profile.email} />
-          <a href={`mailto:${profile.email}`}>Open in mail app</a>
-          <a href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
-          <a href={profile.github} target="_blank" rel="noreferrer"><CodeBracketIcon aria-hidden="true" />GitHub</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer"><LinkIcon aria-hidden="true" />LinkedIn</a>
-          <span><MapPinIcon aria-hidden="true" />{profile.location}</span>
+          <a className="ui-button" href={`mailto:${profile.email}`}>Open in mail app</a>
+          <a className="ui-button" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
+          <a className="ui-button" href={profile.github} target="_blank" rel="noreferrer"><CodeBracketIcon aria-hidden="true" />GitHub</a>
+          <a className="ui-button" href={profile.linkedin} target="_blank" rel="noreferrer"><LinkIcon aria-hidden="true" />LinkedIn</a>
+          <span className="ui-chip"><MapPinIcon aria-hidden="true" />{profile.location}</span>
         </div>
       </div>
       <div className={styles.formPanel}>

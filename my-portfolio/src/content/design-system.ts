@@ -16,5 +16,24 @@ export const motionTokens = {
 export const layoutTokens = {
   columns: 12,
   spacingPx: 4,
-  radiiPx: [8, 16] as const,
+  containerWideRem: 72.5,
+  containerContentRem: 70,
+  proseWidthCh: 68,
+  pageGutter: "clamp(1.25rem, 4vw, 2.5rem)",
+  sectionSpace: "clamp(4rem, 8vw, 7rem)",
+  radiiPx: {
+    control: 8,
+    card: 16,
+    feature: 24,
+    pill: 999,
+  },
+} as const;
+
+export const iconTokens = {
+  system: "@heroicons/react",
+  sizes: {
+    compact: 16,
+    standard: 24,
+  },
+  defaultStyle: "outline",
 } as const;

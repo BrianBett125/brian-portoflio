@@ -1,26 +1,24 @@
-.page { width: min(100% - 40px, 1060px); margin: clamp(36px, 6vw, 72px) auto; }
-.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-primary-glow); font-size: 13px; text-decoration: none; }
+.page { width: min(calc(100% - 2 * var(--page-gutter)), var(--container-case-study)); margin: clamp(36px, 6vw, 72px) auto; }
+.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-primary-glow); font-size: var(--font-size-label); text-decoration: none; }
 .back:hover { text-decoration: underline; text-underline-offset: 4px; }
-.header { border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(24px, 5vw, 48px); }
-.category { margin: 0; color: var(--foreground-secondary); font-size: 13px; }
-.header h1 { margin: 12px 0 0; color: var(--foreground); font-size: clamp(38px, 6vw, 70px); font-weight: 720; letter-spacing: -.065em; line-height: 1; }
-.description { max-width: 760px; margin: 16px 0 0; color: var(--foreground-secondary); font-size: 17px; line-height: 1.7; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.tags span { border: 1px solid var(--color-border); border-radius: var(--radius-small); padding: 8px 8px; color: var(--foreground-secondary); font-size: 12px; }
-.screenshot { margin-top: 16px; }
-.contentGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+.header { padding: clamp(var(--space-6), 5vw, var(--space-12)); }
+.category { margin: 0; color: var(--foreground-secondary); font-size: var(--font-size-label); }
+.header h1 { margin: var(--space-3) 0 0; color: var(--foreground); font-size: clamp(38px, 6vw, 70px); font-weight: 720; letter-spacing: -.065em; line-height: 1; }
+.description { max-width: 760px; margin: var(--space-4) 0 0; color: var(--foreground-secondary); font-size: 17px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.screenshot { margin-top: var(--space-4); }
+.contentGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: var(--space-4); margin-top: var(--space-4); }
 .details { grid-column: span 7; }
 .aside { grid-column: span 5; }
-.details, .aside { display: grid; gap: 16px; }
-.detail { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--background-secondary); padding: clamp(20px, 3vw, 28px); }
+.details, .aside { display: grid; gap: var(--space-4); }
+.detail { min-width: 0; padding: clamp(var(--space-5), 3vw, 1.75rem); }
 .detail h2 { margin: 0; color: var(--foreground); font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
-.detail p, .detail li { margin: 12px 0 0; color: var(--foreground-secondary); font-size: 14px; line-height: 1.7; }
-.detail ul { margin: 12px 0 0; padding-left: 20px; }
-.detail li + li { margin-top: 4px; }
-.choices { display: grid; gap: 16px; margin-top: 16px; }
-.choices h3 { margin: 0; color: var(--foreground); font-size: 13px; }
-.choices p { margin-top: 4px; font-size: 12px; }
-.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.links a { display: inline-flex; min-height: 44px; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-small); padding: 8px 12px; color: var(--color-primary-glow); font-size: 12px; text-decoration: none; }
-.links a:hover { border-color: var(--color-border-hover); }
+.detail p, .detail li { margin: var(--space-3) 0 0; color: var(--foreground-secondary); font-size: var(--font-size-sm); line-height: 1.7; }
+.detail ul { margin: var(--space-3) 0 0; padding-left: var(--space-5); }
+.detail li + li { margin-top: var(--space-1); }
+.choices { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.choices h3 { margin: 0; color: var(--foreground); font-size: var(--font-size-label); }
+.choices p { margin-top: var(--space-1); font-size: var(--font-size-xs); }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.links a { font-size: var(--font-size-xs); }
 @media (max-width: 720px) { .details, .aside { grid-column: 1 / -1; } }

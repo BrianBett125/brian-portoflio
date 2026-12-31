@@ -32,7 +32,7 @@ export default function AboutPage() {
             </h1>
           </div>
 
-          <div className="space-y-5 rounded-2xl border border-foreground/10 bg-background-secondary p-5 text-base leading-8 text-foreground-secondary sm:p-8 lg:text-lg">
+          <div className="ui-card space-y-5 p-5 text-base leading-8 text-foreground-secondary sm:p-8 lg:text-lg">
             <p>
               I am Brian Bett, a software engineer who builds backend systems,
               APIs, developer platforms, automation tools, and product workflows

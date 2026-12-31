@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
       }) }} />
       <header className={styles.header}>
-        <Link href="/blog" className={styles.back}>← Writing</Link>
+        <Link href="/blog" className={`ui-link ${styles.back}`}>← Writing</Link>
         {post.draft && <p className={styles.draft}>Draft preview</p>}
         <h1>{post.title}</h1>
         <p className={styles.description}>{post.description}</p>

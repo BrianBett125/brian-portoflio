@@ -6,9 +6,9 @@ import styles from "./HomeSections.module.css";
 
 export default function WritingSection({ posts }: { posts: Post[] }) {
   return (
-    <section id="writing" className={styles.section} aria-labelledby="writing-title">
+    <section id="writing" className={`page-container ${styles.section}`} aria-labelledby="writing-title">
       <header className={styles.heading}>
-        <h2 id="writing-title">{homeCopy.writingTitle}</h2>
+        <h2 id="writing-title" className="section-title">{homeCopy.writingTitle}</h2>
         <p>{homeCopy.writingDescription}</p>
       </header>
       <SignalReveal className={styles.writingReveal}>

@@ -176,7 +176,7 @@ export default function RequestTrace() {
   };
 
   return (
-    <section className={styles.trace} aria-labelledby="request-trace-title">
+    <section className={`ui-card ${styles.trace}`} aria-labelledby="request-trace-title">
       <div className={styles.heading}>
         <div>
           <p className={styles.label}>{requestTraceCopy.label}</p>
@@ -191,7 +191,7 @@ export default function RequestTrace() {
           <button
             key={control.scenario}
             type="button"
-            className={`${styles.control}${index === 0 ? ` ${styles.controlPrimary}` : ""}`}
+            className={`ui-button${index === 0 ? " ui-button-primary" : ""} ${styles.control}${index === 0 ? ` ${styles.controlPrimary}` : ""}`}
             onClick={() => run(control.scenario)}
           >
             {control.label}
@@ -222,7 +222,7 @@ export default function RequestTrace() {
               <li className={styles.pathItem} key={node.id}>
                 <button
                   type="button"
-                  className={styles.node}
+                  className={`ui-button ${styles.node}`}
                   data-state={isSkipped ? "skipped" : isCurrent ? state.status : index < state.activeIndex ? "complete" : "waiting"}
                   aria-pressed={isSelected}
                   aria-current={isCurrent ? "step" : undefined}

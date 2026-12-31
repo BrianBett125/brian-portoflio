@@ -5,9 +5,9 @@ import styles from "./HomeSections.module.css";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className={styles.section} aria-labelledby="experience-title">
+    <section id="experience" className={`page-container ${styles.section}`} aria-labelledby="experience-title">
       <header className={styles.heading}>
-        <h2 id="experience-title">{homeCopy.experienceTitle}</h2>
+        <h2 id="experience-title" className="section-title">{homeCopy.experienceTitle}</h2>
         <p>{homeCopy.experienceDescription}</p>
       </header>
       <div className={styles.experienceList}>

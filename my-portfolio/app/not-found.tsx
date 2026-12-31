@@ -15,8 +15,8 @@ export default function NotFound() {
       <h1 className="mt-4 text-4xl font-black text-foreground sm:text-6xl">That route isn’t here.</h1>
       <p className="mt-4 text-foreground-secondary">Use the home page or browse the project case studies.</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link className="rounded-lg bg-accent-primary px-5 py-3 font-bold text-foreground" href="/">Home</Link>
-        <Link className="rounded-lg border border-foreground/20 px-5 py-3 font-bold text-foreground" href="/projects">Projects</Link>
+        <Link className="ui-button ui-button-primary" href="/">Home</Link>
+        <Link className="ui-button" href="/projects">Projects</Link>
       </div>
     </section>
   );

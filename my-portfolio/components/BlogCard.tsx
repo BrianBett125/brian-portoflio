@@ -11,7 +11,7 @@ export default function BlogCard({ post }: { post: Post }) {
   const date = post.date ? new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : undefined;
 
   return (
-    <article className={styles.card}>
+    <article className={`ui-card ${styles.card}`}>
       <div className={styles.meta}>
         {date && <time dateTime={post.date}>{date}</time>}
         <span>{post.readingTime} min read</span>
@@ -19,9 +19,9 @@ export default function BlogCard({ post }: { post: Post }) {
       <h2><Link href={`/blog/${post.slug}`} onClick={trackClick}>{post.title}</Link></h2>
       {post.description && <p className={styles.description}>{post.description}</p>}
       {post.tags.length > 0 && <div className={styles.tags}>
-        {post.tags.map((tag) => <Link key={tag} href={`/blog/tags/${encodeURIComponent(tag)}`}>{tag}</Link>)}
+        {post.tags.map((tag) => <Link className="ui-chip ui-chip-interactive" key={tag} href={`/blog/tags/${encodeURIComponent(tag)}`}>{tag}</Link>)}
       </div>}
-      <Link className={styles.readLink} href={`/blog/${post.slug}`} onClick={trackClick}>Read article →</Link>
+      <Link className={`ui-link ${styles.readLink}`} href={`/blog/${post.slug}`} onClick={trackClick}>Read article →</Link>
     </article>
   );
 }

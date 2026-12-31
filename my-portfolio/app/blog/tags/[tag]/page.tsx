@@ -31,7 +31,7 @@ export default async function BlogTagPage({ params }: TagPageProps) {
   const posts = await getPostsByTag(tag);
   if (posts.length === 0) notFound();
   return <section className={styles.page}>
-    <Link href="/blog" className={styles.back}>← Writing</Link>
+    <Link href="/blog" className={`ui-link ${styles.back}`}>← Writing</Link>
     <header className={styles.heading}><h1>{decodeURIComponent(tag)}</h1></header>
     <div className={styles.grid}>{posts.map((post) => <BlogCard key={post.slug} post={post} />)}</div>
   </section>;

@@ -21,7 +21,7 @@ export default function SignIn() {
         Object.values(providers).map((provider) => (
           <div key={provider.id}>
             <button
-              className="min-h-11 rounded-lg border border-accent-primary bg-accent-primary px-4 py-2 font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
+              className="ui-button ui-button-primary min-h-11"
               onClick={() => signIn(provider.id)}
             >
               Sign in with {provider.name}

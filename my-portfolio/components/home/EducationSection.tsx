@@ -19,9 +19,9 @@ function Certificate({ name, issuer, url }: { name: string; issuer: string; url?
 
 export default function EducationSection() {
   return (
-    <section id="education" className={styles.section} aria-labelledby="education-title">
+    <section id="education" className={`page-container ${styles.section}`} aria-labelledby="education-title">
       <header className={styles.heading}>
-        <h2 id="education-title">{homeCopy.educationTitle}</h2>
+        <h2 id="education-title" className="section-title">{homeCopy.educationTitle}</h2>
       </header>
       <div className={styles.learningGrid}>
         <div className={styles.educationList}>

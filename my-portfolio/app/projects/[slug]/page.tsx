@@ -58,12 +58,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <article className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link href="/projects" className={styles.back}>← All projects</Link>
-      <header className={styles.header}>
+      <Link href="/projects" className={`ui-link ${styles.back}`}>← All projects</Link>
+      <header className={`ui-card ${styles.header}`}>
         <p className={styles.category}>{project.category}</p>
         <h1 style={{ viewTransitionName: `project-title-${project.slug}` }}>{project.title}</h1>
         <p className={styles.description}>{project.description}</p>
-        <div className={styles.tags}>{project.techStack.map((technology) => <span key={technology}>{technology}</span>)}</div>
+        <div className={styles.tags}>{project.techStack.map((technology) => <span className="ui-chip" key={technology}>{technology}</span>)}</div>
       </header>
 
       {project.screenshots && <ProjectScreenshot screenshots={project.screenshots} className={styles.screenshot} sizes="(max-width: 1080px) calc(100vw - 40px), 1060px" viewTransitionName={`project-image-${project.slug}`} />}
@@ -71,33 +71,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className={styles.contentGrid}>
         <div className={styles.details}>
           {detailSections.map(([title, body]) => (
-            <section className={styles.detail} key={title}>
+            <section className={`ui-card ${styles.detail}`} key={title}>
               <h2>{title}</h2>
               <p>{body}</p>
             </section>
           ))}
-          {keyDecisions.length > 0 && <section className={styles.detail}>
+          {keyDecisions.length > 0 && <section className={`ui-card ${styles.detail}`}>
             <h2>Engineering decisions</h2>
             <ul>{keyDecisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
           </section>}
         </div>
 
         <aside className={styles.aside}>
-          <section className={styles.detail}>
+          <section className={`ui-card ${styles.detail}`}>
             <h2>Architecture</h2>
             <ul>{project.architecture.map((part) => <li key={part}>{part}</li>)}</ul>
           </section>
-          <section className={styles.detail}>
+          <section className={`ui-card ${styles.detail}`}>
             <h2>Technology choices</h2>
             <div className={styles.choices}>
               {project.whyThisStack.map((choice) => <div key={choice.tech}><h3>{choice.tech}</h3><p>{choice.reason}</p></div>)}
             </div>
           </section>
-          <section className={styles.detail}>
+          <section className={`ui-card ${styles.detail}`}>
             <h2>Links</h2>
             <div className={styles.links}>
-              {project.githubLink && <Link href={project.githubLink} target="_blank" rel="noopener noreferrer">Source code ↗</Link>}
-              {project.liveDemoLink && <Link href={project.liveDemoLink} target="_blank" rel="noopener noreferrer">Live app ↗</Link>}
+              {project.githubLink && <Link className="ui-button" href={project.githubLink} target="_blank" rel="noopener noreferrer">Source code ↗</Link>}
+              {project.liveDemoLink && <Link className="ui-button" href={project.liveDemoLink} target="_blank" rel="noopener noreferrer">Live app ↗</Link>}
             </div>
           </section>
         </aside>
