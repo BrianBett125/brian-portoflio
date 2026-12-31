@@ -145,9 +145,16 @@ describe("resume portfolio home", () => {
   });
 
   test("renders a keyboard-operable backend request simulation and contact paths", () => {
-    render(<PortfolioHome />);
+    const { container } = render(<PortfolioHome />);
 
+    expect(container.querySelector("#top img[src*='brian-bett-profile']")).toBeInTheDocument();
+    const socialNav = screen.getByRole("navigation", { name: "Professional profiles" });
+    const socialLinks = within(socialNav);
+    expect(socialLinks.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", profile.github);
+    expect(socialLinks.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", profile.linkedin);
+    expect(socialNav.querySelectorAll("img[alt='']")).toHaveLength(2);
     expect(screen.getByRole("heading", { name: "A request, from client to response." })).toBeInTheDocument();
+    expect(screen.getByText("No company system, client data, or live endpoint is used.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Send request" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Send duplicate" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cause timeout" })).toBeInTheDocument();
@@ -158,5 +165,6 @@ describe("resume portfolio home", () => {
     expect(screen.getAllByRole("link", { name: "Email me" })).toHaveLength(2);
     screen.getAllByRole("link", { name: "Email me" }).forEach((link) => expect(link).toHaveAttribute("href", `mailto:${profile.email}`));
     expect(screen.getByRole("link", { name: "Contact form" })).toHaveAttribute("href", "/contact");
+    expect(container.querySelectorAll("#top .actions .ui-button")).toHaveLength(2);
   });
 });

@@ -73,6 +73,7 @@ Status: Complete
   - Desktop/mobile screenshots: `/tmp/brian-portfolio-phase1/home-desktop.png` and `/tmp/brian-portfolio-phase1/home-mobile.png`.
   - Independent cold review passed after the final icon size correction.
 - Acceptance criteria met: centralized tokens and shared primitives are present; icons render at reliable sizes; focus/contrast styling is in place; shared navigation/footer remain responsive; representative routes and interactions remain present.
+- Self-rating after a fresh read of the delivered diff and screenshots: 9/10, proud yes. The named gap is that the final browser sweep covered 23 representative routes at seven widths rather than every route at every required width.
 
 ### Outstanding issues carried forward
 - Ikonex Systems content contains current-role implementation and scale details that exceed the confidentiality limits in `IMPLEMENTATION.md`; generalize or obtain explicit authorization before redesign publication.
@@ -83,4 +84,52 @@ Status: Complete
 - LinkedIn’s profile page was blocked by reCAPTCHA during link inspection.
 
 ### Next phase
-- Phase 2 — Portfolio visual redesign. Begin only when the next phase is requested; no Phase 2 redesign work has started.
+- Phase 2 — Homepage and signature hero. Complete; current work continues with Phase 3 only when requested.
+
+## Phase 2 — Homepage and signature hero
+Status: Complete
+
+### Implemented
+- Began the homepage hero and request-simulation visual pass on `phase-2-homepage`, branched from the merged `origin/main`.
+- Kept the existing hero headline, CTA destinations, request simulation reducer, scenario controls, and privacy disclaimer.
+- Added an authentic profile image to the hero identity row and labeled GitHub/LinkedIn profile links with brand marks.
+- Refined the hero into a two-column editorial composition and restyled the request simulation as its signature visual, including a more visible privacy notice and clearer stage/outcome hierarchy.
+- Added a restrained hero reveal using the existing motion pattern; the simulation still uses its existing conditional signal scene and honors reduced motion.
+- Kept professional profile names visible alongside their marks. GitHub uses a Simple Icons mark; LinkedIn uses its approved `[in]` asset.
+
+### Files changed
+- `my-portfolio/components/home/HeroSection.tsx` and `HomeSections.module.css` — hero identity, social links, layout, and restrained reveal treatment.
+- `my-portfolio/components/RequestTrace.tsx` and `RequestTrace.module.css` — privacy treatment and simulation visual hierarchy; reducer behavior unchanged.
+- `my-portfolio/public/icons/` — GitHub mark from Simple Icons and LinkedIn's approved `[in]` logo asset.
+- `my-portfolio/__tests__/portfolio-home.test.tsx` — hero portrait/profile links and privacy-presence assertions.
+- `my-portfolio/src/content/design-system.ts` — documented brand-mark sources.
+
+### Verification
+- Commands/checks run:
+  - `npm test -- --runInBand __tests__/portfolio-home.test.tsx __tests__/request-trace.test.ts`
+  - `npm run build`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm test -- --runInBand`
+  - Production HTTP route sweep, Playwright responsive and interaction sweep, and touch/keyboard/reduced-motion checks.
+- Results:
+  - Production build passed and generated 34 route entries. Two earlier foreground attempts were terminated during Next.js tracing; the final monitored build exited 0.
+  - Focused tests passed: 2 suites, 14 tests. Full Jest passed: 26 suites, 103 tests.
+  - Lint passed without diagnostics (Next reports `next lint` deprecation); typecheck passed.
+  - 23 representative production routes returned 200.
+  - 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px home viewports had no horizontal overflow. CTA and simulation controls measured at least 44px high.
+  - Production simulation request, duplicate, and timeout scenarios completed; Database step selection worked by mouse and keyboard; duplicate scenario completed via touch input.
+  - Reduced-motion request completed with a computed transition duration of `1e-06s`. GitHub and LinkedIn marks loaded. No browser console or page errors were observed.
+  - Final production captures: `/tmp/brian-portfolio-phase2/home-desktop.png` (1440×1000) and `/tmp/brian-portfolio-phase2/home-mobile.png` (390×1650).
+  - Independent final critic review passed the production captures and evidence.
+
+### Self-rating
+- 9/10, proud yes. The hero now has stronger identity and a coherent signature simulation. The named remaining gap against the award-quality visual goal is that the engineering visualization still builds on the existing generic stage-path concept rather than a separate bespoke hero illustration.
+
+### Outstanding issues
+- The Phase 0 SkillUp content/image mismatch and Maarifa coverage claim remain for Phase 3 verification.
+- The existing Ikonex experience details remain flagged for generalization during Phase 4. The Phase 2 hero and simulation remain generic and do not depict employer architecture.
+- Deployment-only service limitations from Phase 0 remain unchanged.
+
+### Next phase
+- Phase 3 — Work gallery and all project pages. Begin only when the next phase is requested.

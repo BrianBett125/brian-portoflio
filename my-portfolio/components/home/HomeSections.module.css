@@ -18,31 +18,61 @@
 }
 
 .hero {
+  position: relative;
   display: grid;
-  margin: clamp(var(--space-10), 6vw, var(--space-16)) auto 0;
+  isolation: isolate;
+  margin: clamp(var(--space-12), 7vw, var(--space-20)) auto 0;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(var(--space-6), 3.5vw, var(--space-12));
+  gap: clamp(var(--space-6), 3vw, var(--space-10));
 }
 
-.hero > :first-child { grid-column: span 6; }
-.hero > :last-child { grid-column: span 6; }
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -7rem;
+  left: -14rem;
+  width: min(48vw, 42rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand) 18%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.heroCopy { grid-column: span 5; min-width: 0; }
+.hero > :last-child { grid-column: span 7; }
+
+.heroIdentity { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+.heroPortrait {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  object-fit: cover;
+  object-position: center 28%;
+}
+.heroIdentityText { display: grid; gap: 2px; }
+.heroIdentityText span:first-child { color: var(--text-primary); font-size: var(--font-size-sm); font-weight: 700; }
+.heroIdentityText span:last-child { color: var(--text-secondary); font-size: var(--font-size-xs); }
 
 .hero h1 {
-  max-width: 560px;
+  max-width: 480px;
   margin: 0;
   color: var(--foreground);
-  font-size: clamp(42px, 4.35vw, 64px);
+  font-size: clamp(46px, 5vw, 72px);
   font-weight: 720;
-  letter-spacing: -.065em;
-  line-height: .98;
+  letter-spacing: -.07em;
+  line-height: .94;
 }
 
 .heroIntro {
-  max-width: 500px;
+  max-width: 430px;
   margin: var(--space-5) 0 0;
   color: var(--foreground-secondary);
-  font-size: clamp(var(--font-size-base), 1.35vw, 19px);
+  font-size: clamp(var(--font-size-base), 1.25vw, 18px);
   line-height: 1.7;
 }
 
@@ -56,6 +86,32 @@
 }
 
 .actions { margin-top: var(--space-6); gap: var(--space-3); }
+.heroSocials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+.heroSocialLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.heroSocialLink:hover { background: var(--surface); color: var(--text-primary); }
+.heroSocialLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.heroSocialLink img { display: block; flex: 0 0 auto; object-fit: contain; }
+.githubMark { filter: invert(1); }
+.heroSocialLink svg { width: 14px; height: 14px; color: var(--text-muted); }
 .workList { display: grid; gap: 0; }
 .workRow {
   display: grid;
@@ -234,8 +290,11 @@
 .contactLinks > a:not(.button):not(.ui-button):hover { color: var(--foreground); }
 
 @media (max-width: 800px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero > :first-child, .hero > :last-child { grid-column: 1; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .heroCopy, .hero > :last-child { grid-column: 1; }
+  .heroCopy { max-width: 680px; }
+  .hero h1 { max-width: 640px; font-size: clamp(48px, 8vw, 68px); }
+  .hero::before { top: -4rem; left: -10rem; width: min(90vw, 38rem); }
   .workRow { grid-template-columns: minmax(0, 1fr); }
   .workVisual, .workCopy { grid-column: 1; }
   .workScreenshotPlane { grid-column: 1; }
@@ -254,7 +313,11 @@
 }
 
 @media (max-width: 560px) {
-  .hero { margin-top: var(--space-6); }
+  .hero { margin-top: var(--space-8); gap: var(--space-6); }
+  .heroIdentity { margin-bottom: var(--space-5); }
+  .hero h1 { font-size: clamp(44px, 13.2vw, 58px); }
+  .heroIntro { margin-top: var(--space-4); font-size: var(--font-size-base); }
+  .heroSocials { margin-top: var(--space-4); }
   .workVisual:not(.workScreenshot) { display: none; }
   .workRow { gap: var(--space-3); padding: var(--space-4); }
   .workList { gap: var(--space-3); }

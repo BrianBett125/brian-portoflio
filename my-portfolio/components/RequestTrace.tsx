@@ -3,7 +3,7 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
-import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { ExclamationTriangleIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { motionTokens } from "@/src/content/design-system";
 import {
   initialRequestTraceState,
@@ -183,7 +183,10 @@ export default function RequestTrace() {
           <h2 id="request-trace-title">{requestTraceCopy.title}</h2>
           <p className={styles.intro}>{requestTraceCopy.intro}</p>
         </div>
-        <p className={styles.disclosure}>{requestTraceCopy.disclosure}</p>
+        <p className={styles.disclosure}>
+          <ShieldCheckIcon aria-hidden="true" className={styles.disclosureIcon} />
+          <span>{requestTraceCopy.disclosure}</span>
+        </p>
       </div>
 
       <div className={styles.controls} role="group" aria-label="Request simulation scenarios">

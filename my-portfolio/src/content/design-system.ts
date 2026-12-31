@@ -31,6 +31,10 @@ export const layoutTokens = {
 
 export const iconTokens = {
   system: "@heroicons/react",
+  brandMarks: {
+    github: "Simple Icons",
+    linkedin: "LinkedIn approved [in] logo",
+  },
   sizes: {
     compact: 16,
     standard: 24,
