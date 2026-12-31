@@ -11,7 +11,7 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("heading", { name: "Selected work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Education" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Toolbox" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Skills" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Writing" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Have a system to build or improve?" })).toBeInTheDocument();
@@ -30,7 +30,7 @@ describe("resume portfolio home", () => {
       expect(item).toHaveTextContent(`${role.startDate} — ${role.endDate}`);
     });
     expect(container.querySelector("#experience article")?.tagName).toBe("ARTICLE");
-    expect(container.querySelectorAll("#experience .experienceEntry > details")).toHaveLength(profile.experience.length - 1);
+    expect(container.querySelectorAll("#experience article")).toHaveLength(profile.experience.length);
     expect(container.querySelector("#experience article")).toHaveTextContent(profile.experience[0].summary);
     expect(container.querySelector("#experience article")).toHaveTextContent(profile.experience[0].additionalSummary!);
     expect(container.querySelector("#experience article")).toHaveTextContent("Key Achievements:");
@@ -61,7 +61,7 @@ describe("resume portfolio home", () => {
         `/projects/${item.dataset.projectSlug}`,
       );
       expect(within(item).getByRole("link", { name: "Live app" })).toHaveAttribute("target", "_blank");
-      expect(within(item).getByRole("link", { name: item.dataset.projectSlug === "skillup" ? "Related repository" : "Source" })).toHaveAttribute("target", "_blank");
+      expect(within(item).getByRole("link", { name: "Source" })).toHaveAttribute("target", "_blank");
       const images = within(item).queryAllByRole("img");
       expect(images).toHaveLength(1);
       images.forEach((image) => {
@@ -74,7 +74,7 @@ describe("resume portfolio home", () => {
     expect(container.querySelectorAll('.workRow[data-project-slug="nail-it"] .teamProjectLabel')).toHaveLength(1);
     expect(container.querySelector('.workRow[data-project-slug="skillup"] .teamProjectLabel')).toHaveTextContent("Team project");
     expect(container.querySelector('.workRow[data-project-slug="skillup"] .teamProjectLabel')).not.toHaveTextContent("Njenga Mwangi");
-    expect(container.querySelector('.workRow[data-project-slug="skillup"] .deploymentNote')).toHaveTextContent("not confirmed as this deployment's source");
+    expect(container.querySelector('.workRow[data-project-slug="skillup"] .deploymentNote')).toBeNull();
     expect(container.querySelectorAll('.workRow[data-project-slug="polling-app"] .teamProjectLabel')).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects");
   });
@@ -154,9 +154,8 @@ describe("resume portfolio home", () => {
 
   test("links the C tool to its documented Simple Shell case study", () => {
     const { container } = render(<PortfolioHome />);
-    const languages = container.querySelector("#toolbox details");
+    const languages = container.querySelector("#toolbox .toolGroup");
     expect(languages).not.toBeNull();
-    (languages as HTMLDetailsElement).open = true;
     const c = Array.from(container.querySelectorAll("#toolbox .toolButton"))
       .find((summary) => summary.textContent?.trim() === "C")?.closest("details");
     expect(c).not.toBeNull();

@@ -85,14 +85,48 @@ describe("portfolio section navigation", () => {
     expect(screen.getAllByRole("link").every((link) => !link.hasAttribute("aria-current"))).toBe(true);
   });
 
+  test("marks Contact as active when scrolled to the bottom of the page", () => {
+    const origScrollHeight = Object.getOwnPropertyDescriptor(document.documentElement, "scrollHeight");
+    const origInnerHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    const origScrollY = Object.getOwnPropertyDescriptor(window, "scrollY");
+
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 3000 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 2200 });
+
+    try {
+      render(
+        <>
+          <PortfolioNav />
+          <section id="work" />
+          <section id="experience" />
+          <section id="about" />
+          <section id="writing" />
+          <section id="contact" />
+        </>,
+      );
+
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+
+      expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "location");
+    } finally {
+      if (origScrollHeight) Object.defineProperty(document.documentElement, "scrollHeight", origScrollHeight);
+      if (origInnerHeight) Object.defineProperty(window, "innerHeight", origInnerHeight);
+      if (origScrollY) Object.defineProperty(window, "scrollY", origScrollY);
+    }
+  });
+
   test("exposes home sections and a visible command palette button", () => {
     render(<PortfolioNav />);
 
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
-    expect(screen.getByRole("link", { name: "Education" })).toHaveAttribute("href", "/#education");
+    expect(screen.getByRole("link", { name: "Experience" })).toHaveAttribute("href", "/#experience");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
+    expect(screen.getByRole("link", { name: "Writing" })).toHaveAttribute("href", "/#writing");
     expect(screen.getByRole("button", { name: "Open command palette, Command K" })).toHaveTextContent("⌘K");
-    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(8);
+    expect(screen.getAllByRole("navigation", { name: "Primary" })[0].querySelectorAll("a")).toHaveLength(5);
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/BrianBett125");
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://linkedin.com/in/brian-bett-kipkoech");
     expect(screen.getByRole("link", { name: "Contact" })).toHaveClass("contactCta");

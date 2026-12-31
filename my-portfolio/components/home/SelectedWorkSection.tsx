@@ -46,7 +46,7 @@ function ProjectLinks({ item }: { item: HomeWorkItem }) {
   const { project } = item;
   return (
     <div className={styles.links}>
-      <Link href={`/projects/${project.slug}`}>Case study <ArrowRightIcon aria-hidden="true" /></Link>
+      <Link className={`ui-button ui-button-primary ${styles.caseStudyLink}`} href={`/projects/${project.slug}`}>Case study <ArrowRightIcon aria-hidden="true" /></Link>
       {project.liveDemoLink && <a href={project.liveDemoLink} target="_blank" rel="noreferrer">Live app <ArrowUpRightIcon aria-hidden="true" /></a>}
       {project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer">{project.githubLinkLabel ?? "Source"} <ArrowUpRightIcon aria-hidden="true" /></a>}
     </div>
@@ -57,7 +57,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
   return (
     <section id="work" className={`page-container ${styles.section}`} aria-labelledby="work-title">
       <header className={styles.heading}>
-        <p className={styles.sectionEyebrow}>01 / Featured</p>
+        <p className={styles.sectionEyebrow}>Featured</p>
         <h2 id="work-title" className="section-title">{homeCopy.workTitle}</h2>
         <p>{homeCopy.workDescription}</p>
       </header>
@@ -79,7 +79,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
                 <p className={styles.workProblem}><strong>Problem</strong>{project.problem}</p>
                 <p className={styles.workDecision}><strong>Engineering decision</strong>{decision}</p>
                 <div className={styles.tags} aria-label={`${project.title} stack`}>
-                  {project.techStack.map((tool) => <TechnologyBadge name={tool} key={tool} />)}
+                  {project.techStack.slice(0, 4).map((tool) => <TechnologyBadge name={tool} key={tool} />)}
                 </div>
                 <ProjectLinks item={item} />
                 {project.liveDemoNote && <p className={styles.deploymentNote}>{project.liveDemoNote}</p>}

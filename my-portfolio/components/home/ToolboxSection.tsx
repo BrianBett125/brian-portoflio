@@ -19,14 +19,14 @@ export default function ToolboxSection({
   return (
     <section id="toolbox" className={`page-container ${styles.section}`} aria-labelledby="toolbox-title">
       <header className={styles.heading}>
-        <p className={styles.sectionEyebrow}>04 / Capabilities</p>
+        <p className={styles.sectionEyebrow}>Capabilities</p>
         <h2 id="toolbox-title" className="section-title">{homeCopy.toolboxTitle}</h2>
         <p>{homeCopy.toolboxDescription}</p>
       </header>
       <div className={styles.toolLayout}>
         {groups.map((group) => (
-          <details className={styles.toolGroup} key={group.title} open={group.expandedByDefault}>
-            <summary>{group.title}</summary>
+          <div className={styles.toolGroup} key={group.title}>
+            <h3 className={styles.toolGroupTitle}>{group.title}</h3>
             <div className={styles.toolList}>
               {group.tools.map((tool) => tool.projects.length > 0 || tool.roles.length > 0 ? (
                 <details className={styles.toolRelationship} key={tool.name}>
@@ -45,13 +45,13 @@ export default function ToolboxSection({
                 </details>
               ) : <span className={styles.toolStatic} key={tool.name}><TechnologyBadge name={tool.name} plain /></span>)}
             </div>
-          </details>
+          </div>
         ))}
       </div>
       <section id="integrations" className={styles.integrationBlock} aria-labelledby="integrations-title">
         <div className={styles.integrationHeading}>
           <div>
-            <h2 id="integrations-title" className="section-title">Integrations</h2>
+            <h3 id="integrations-title" className={styles.integrationSubTitle}>Integrations</h3>
             <p className={styles.integrationNote}>Services and platforms integrated across Brian’s work. Any project reference is scoped to that entry; no partnership or endorsement is implied.</p>
           </div>
         </div>
@@ -59,15 +59,17 @@ export default function ToolboxSection({
           {integrations.map((integration) => (
             <SpotlightCard as="li" className={`ui-card ${styles.integrationCard}`} data-integration-name={integration.name} key={integration.name}>
               <div className={styles.integrationIdentity}>
-                {integration.logo ? (
-                  <Image
-                    className={`${styles.integrationLogo}${integration.name === "Google OAuth" ? ` ${styles.googleIntegrationLogo}` : ""}${integration.name === "GitHub OAuth" ? ` ${styles.githubIntegrationLogo}` : ""}${integration.name === "M-Pesa" ? ` ${styles.mpesaIntegrationLogo}` : ""}${integration.name === "KRA" ? ` ${styles.kraIntegrationLogo}` : ""}${integration.name === "MikroTik" ? ` ${styles.mikroTikIntegrationLogo}` : ""}${integration.name === "FreeRADIUS" ? ` ${styles.freeRadiusIntegrationLogo}` : ""}`}
-                    src={integration.logo}
-                    alt=""
-                    width={40}
-                    height={40}
-                  />
-                ) : null}
+                <span className={styles.integrationLogoTile}>
+                  {integration.logo ? (
+                    <Image
+                      className={`${styles.integrationLogo}${integration.name === "Google OAuth" ? ` ${styles.googleIntegrationLogo}` : ""}${integration.name === "GitHub OAuth" ? ` ${styles.githubIntegrationLogo}` : ""}${integration.name === "KRA" ? ` ${styles.kraIntegrationLogo}` : ""}`}
+                      src={integration.logo}
+                      alt=""
+                      width={36}
+                      height={36}
+                    />
+                  ) : null}
+                </span>
                 <span className={styles.integrationName}>{integration.name}</span>
               </div>
               <span className={styles.integrationCategory}>{integration.category}</span>

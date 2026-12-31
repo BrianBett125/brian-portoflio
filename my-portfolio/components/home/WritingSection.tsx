@@ -9,7 +9,7 @@ export default function WritingSection({ posts }: { posts: Post[] }) {
   return (
     <section id="writing" className={`page-container ${styles.section}`} aria-labelledby="writing-title">
       <header className={styles.heading}>
-        <p className={styles.sectionEyebrow}>06 / Field notes</p>
+        <p className={styles.sectionEyebrow}>Field notes</p>
         <h2 id="writing-title" className="section-title">{homeCopy.writingTitle}</h2>
         <p>{homeCopy.writingDescription}</p>
       </header>

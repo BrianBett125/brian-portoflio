@@ -39,7 +39,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className={`page-container ${styles.section}`} aria-labelledby="experience-title">
       <header className={styles.heading}>
-        <p className={styles.sectionEyebrow}>02 / Career</p>
+        <p className={styles.sectionEyebrow}>Career</p>
         <h2 id="experience-title" className="section-title">{homeCopy.experienceTitle}</h2>
         <p>{homeCopy.experienceDescription}</p>
       </header>
@@ -47,49 +47,28 @@ export default function ExperienceSection() {
       <div className={styles.experienceList} role="list" aria-label="Professional experience">
         {profile.experience.map((role, index) => (
           <SignalReveal className={styles.experienceEntry} delay={Math.min(index * 60, 300)} key={`${role.company}-${role.role}`}>
-            {index === 0 ? (
-              <article id={role.anchorId} className={`${styles.experienceItem} ${styles.currentRole}`} role="listitem">
-                <div className={styles.experienceDateColumn}>
-                  <ExperienceDate startDate={role.startDate} endDate={role.endDate} />
-                  <span className={styles.currentBadge}>Current role</span>
+            <article
+              id={role.anchorId}
+              className={`${styles.experienceItem}${index === 0 ? ` ${styles.currentRole}` : ""}`}
+              role="listitem"
+            >
+              <div className={styles.experienceDateColumn}>
+                <ExperienceDate startDate={role.startDate} endDate={role.endDate} />
+                {index === 0 && <span className={styles.currentBadge}>Current role</span>}
+              </div>
+              <div className={styles.experienceMain}>
+                <div className={styles.experienceHeader}>
+                  <h3 className={styles.experienceRole}>{role.role}</h3>
+                  <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
                 </div>
-                <div className={styles.experienceMain}>
-                  <div className={styles.experienceHeader}>
-                    <h3 className={styles.experienceRole}>{role.role}</h3>
-                    <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
-                  </div>
-                  <ExperienceDetails
-                    summary={role.summary}
-                    additionalSummary={role.additionalSummary}
-                    highlightsTitle={role.highlightsTitle}
-                    highlights={role.highlights}
-                  />
-                </div>
-              </article>
-            ) : (
-              <details id={role.anchorId} className={styles.experienceItem} role="listitem">
-                <summary className={styles.experienceSummary}>
-                  <div className={styles.experienceDateColumn}>
-                    <ExperienceDate startDate={role.startDate} endDate={role.endDate} />
-                  </div>
-                  <div className={styles.experienceMain}>
-                    <div className={styles.experienceHeader}>
-                      <h3 className={styles.experienceRole}>{role.role}</h3>
-                      <p className={styles.experienceCompany}>{role.company} · {role.location}</p>
-                    </div>
-                    <span className={styles.experienceToggle}>Role details</span>
-                  </div>
-                </summary>
-                <div className={styles.experienceExpanded}>
-                  <ExperienceDetails
-                    summary={role.summary}
-                    additionalSummary={role.additionalSummary}
-                    highlightsTitle={role.highlightsTitle}
-                    highlights={role.highlights}
-                  />
-                </div>
-              </details>
-            )}
+                <ExperienceDetails
+                  summary={role.summary}
+                  additionalSummary={role.additionalSummary}
+                  highlightsTitle={role.highlightsTitle}
+                  highlights={role.highlights}
+                />
+              </div>
+            </article>
           </SignalReveal>
         ))}
       </div>

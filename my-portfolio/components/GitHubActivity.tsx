@@ -7,10 +7,10 @@ import styles from "./GitHubActivity.module.css";
 
 export default function GitHubActivity({ repos = [] }: { repos?: GitHubRepoSummary[] }) {
   return (
-    <section id="github" className={`page-container ${styles.section}`} aria-labelledby="github-activity-title">
+    <section id="github" className={styles.section} aria-labelledby="github-activity-title">
       <header className={styles.heading}>
         <div>
-          <p className="eyebrow">Public repositories</p>
+          <p className={styles.sectionEyebrow}>Public repositories</p>
           <h2 id="github-activity-title" className="section-title">GitHub activity</h2>
           <p className={styles.intro}>Recent public repositories fetched from the GitHub API for BrianBett125.</p>
         </div>
