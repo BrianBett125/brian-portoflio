@@ -329,10 +329,12 @@ details.experienceItem { display: block; }
 .integrationIdentity { display: flex; width: 100%; align-items: center; gap: var(--space-3); }
 .integrationLogoTile { display: inline-flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--canvas-raised); padding: 6px; }
 .integrationLogo { width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.googleIntegrationLogo { border-radius: 4px; background: var(--text-primary); padding: 2px; }
+.googleIntegrationLogo { border-radius: 4px; background: #ffffff; padding: 2px; }
 .githubIntegrationLogo { filter: brightness(0) invert(1); }
-:global([data-theme="light"]) .githubIntegrationLogo { filter: none; }
-.kraIntegrationLogo { border-radius: 4px; background: var(--text-primary); padding: 2px; }
+.kraIntegrationLogo { border-radius: 4px; background: #ffffff; padding: 2px; }
+:global(:root[data-theme="light"]) img.integrationLogo[src*="github.svg"],
+:global(:root[data-theme="light"]) img.integrationLogo[src*="mikrotik.svg"],
+:global(:root[data-theme="light"]) img.integrationLogo[src*="freeradius.svg"] { filter: brightness(0); }
 .integrationName { color: var(--text-primary); font-size: var(--font-size-base); font-weight: 650; letter-spacing: -.02em; }
 .integrationCategory { margin-top: var(--space-2); color: var(--brand-bright); font-size: var(--font-size-xs); font-weight: 600; }
 .integrationDetail { margin-top: var(--space-1); color: var(--text-secondary); font-size: var(--font-size-xs); line-height: 1.45; }
