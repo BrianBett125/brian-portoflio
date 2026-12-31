@@ -2,7 +2,7 @@ export const engineeringNotes = [
   {
     title: "Model the workflow before the screen",
     explanation:
-      "The Maarifa and SkillUp projects both start from durable concepts: topics, entries, progression, and review. Once the workflow is honest, the interface has something stable to represent.",
+      "Maarifa starts from durable concepts: topics, entries, progression, and review. Once the learning workflow is clear, the interface has something stable to represent.",
   },
   {
     title: "Use database weight intentionally",

@@ -16,21 +16,28 @@ export default function ProjectFilters({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <div className={styles.filters} role="group" aria-label="Filter projects by technology">
-        {techStacks.map((tech) => (
-          <button
-            key={tech}
-            type="button"
-            onClick={() => setSelectedTech(tech)}
-            className={`ui-chip ui-chip-interactive ${styles.filter}`}
-            aria-pressed={selectedTech === tech}
-          >
-            {tech}
-          </button>
-        ))}
+      <div className={styles.filterBar}>
+        <label className={styles.filterControl}>
+          <span>Filter by technology</span>
+          <select value={selectedTech} onChange={(event) => setSelectedTech(event.target.value)}>
+            {techStacks.map((tech) => <option key={tech} value={tech}>{tech === "All" ? "All technologies" : tech}</option>)}
+          </select>
+        </label>
+        <p className={styles.resultCount} role="status" aria-live="polite">
+          {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
+          {selectedTech !== "All" && ` using ${selectedTech}`}
+        </p>
       </div>
 
-      <ProjectBento projects={filteredProjects} featured={selectedTech === "All"} />
+      {filteredProjects.length > 0 ? (
+        <ProjectBento projects={filteredProjects} featured={selectedTech === "All"} />
+      ) : (
+        <div className={styles.emptyState} role="status">
+          <h2>No projects match this technology.</h2>
+          <p>Try another technology or return to the full project list.</p>
+          <button type="button" className="ui-button" onClick={() => setSelectedTech("All")}>Show all projects</button>
+        </div>
+      )}
     </>
   );
 }

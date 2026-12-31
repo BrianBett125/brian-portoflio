@@ -47,7 +47,7 @@ function ProjectLinks({ item }: { item: HomeWorkItem }) {
     <div className={styles.links}>
       <Link href={`/projects/${project.slug}`}>Case study <ArrowRightIcon aria-hidden="true" /></Link>
       {project.liveDemoLink && <a href={project.liveDemoLink} target="_blank" rel="noreferrer">Live app <ArrowUpRightIcon aria-hidden="true" /></a>}
-      {project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer">Source <ArrowUpRightIcon aria-hidden="true" /></a>}
+      {project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer">{project.githubLinkLabel ?? "Source"} <ArrowUpRightIcon aria-hidden="true" /></a>}
     </div>
   );
 }
@@ -72,7 +72,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
                 </h3>
                 <div className={styles.workMeta}>
                   {project.homeYear && <span className={styles.workYear}>{project.homeYear}</span>}
-                  {project.teamProject && <span className={styles.teamProjectLabel}>Team project</span>}
+                  {project.teamProject && <span className={styles.teamProjectLabel}>Team project{project.collaborators?.length ? ` · with ${project.collaborators.join(", ")}` : ""}</span>}
                 </div>
                 <p className={styles.workProblem}><strong>Problem</strong>{project.problem}</p>
                 <p className={styles.workDecision}><strong>Engineering decision</strong>{decision}</p>
@@ -80,6 +80,7 @@ export default function SelectedWorkSection({ items }: { items: HomeWorkItem[] }
                   {project.techStack.map((tool) => <span className={styles.tag} key={tool}>{tool}</span>)}
                 </div>
                 <ProjectLinks item={item} />
+                {project.liveDemoNote && <p className={styles.deploymentNote}>{project.liveDemoNote}</p>}
               </div>
             </article>
           );

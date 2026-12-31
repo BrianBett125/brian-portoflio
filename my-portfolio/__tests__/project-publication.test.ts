@@ -23,4 +23,15 @@ describe("public project publication", () => {
     expect(projects.some((project) => project.slug.includes("billing"))).toBe(false);
     expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
   });
+
+  test.each([
+    ["description", { description: "[TODO: confirm]" }],
+    ["team credits", { collaborators: ["[TODO: confirm]"] }],
+    ["engineering decisions", { keyDecisions: ["[TODO: confirm]"] }],
+    ["deployment note", { liveDemoNote: "[TODO: confirm]" }],
+    ["repository link label", { githubLinkLabel: "[TODO: confirm]" }],
+    ["screenshot description", { screenshots: { desktop: "/desktop.webp", mobile: "/mobile.webp", alt: "[TODO: confirm]" } }],
+  ])("excludes TODO content in rendered %s", (_field, changes) => {
+    expect(isPublishedProject({ ...projects[0], ...changes })).toBe(false);
+  });
 });

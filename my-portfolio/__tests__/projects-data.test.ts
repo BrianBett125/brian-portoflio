@@ -42,10 +42,20 @@ describe("projects data", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  test("stores fixed desktop and mobile screenshot paths for every public project", async () => {
+  test("stores screenshot pairs and identifies SkillUp as its current live deployment", async () => {
     const published = await getProjects();
 
     expect(published.every((project) => project.screenshots?.desktop && project.screenshots?.mobile && project.screenshots?.alt)).toBe(true);
+    expect(getProjectBySlug("skillup")).toMatchObject({
+      teamProject: true,
+      screenshots: {
+        desktop: "/screenshots/skillup-live-deployment-desktop.webp",
+        mobile: "/screenshots/skillup-live-deployment-mobile.webp",
+        alt: expect.stringContaining("football-training"),
+      },
+      githubLinkLabel: "Related repository",
+      liveDemoNote: expect.stringContaining("not confirmed as this deployment's source"),
+    });
     expect(getProjectBySlug("internet-billing-simulation")?.screenshots).toBeUndefined();
   });
 
@@ -56,10 +66,13 @@ describe("projects data", () => {
     });
     expect(getProjectBySlug("polling-app")?.solution).toMatch(/HMAC-signed voter cookies.*Row Level Security.*real Postgres/);
     expect(getProjectBySlug("skillup")).toMatchObject({
-      category: "Course marketplace",
-      techStack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+      category: "Football training",
+      techStack: ["Next.js"],
       liveDemoLink: "https://skillup-zeta.vercel.app",
     });
+    expect(getProjectBySlug("skillup")?.collaborators).toBeUndefined();
+    expect(getProjectBySlug("nail-it")?.collaborators).toEqual(["Njenga Mwangi"]);
+    expect(getProjectBySlug("simple-shell")?.collaborators).toEqual(["Jeremy Muthoga"]);
     expect(getProjectBySlug("nail-it")?.solution).toMatch(/quantities, units, and dates.*low-stock alerts, and CSV reports/);
     expect(getProjectBySlug("simple-shell")?.solution).toMatch(/UNIX command-line shell in C.*built-in commands/);
     expect(getProjectBySlug("developer-portfolio")).toMatchObject({

@@ -35,6 +35,11 @@ export const iconTokens = {
     github: "Simple Icons",
     linkedin: "LinkedIn approved [in] logo",
   },
+  technologyMarks: {
+    source: "Simple Icons",
+    assets: "Self-hosted SVG marks in public/logos/technologies; curated from Simple Icons v16 (CSS v15)",
+    use: "Decorative marks are paired with visible technology names",
+  },
   sizes: {
     compact: 16,
     standard: 24,

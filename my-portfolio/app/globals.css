@@ -158,6 +158,8 @@ svg[data-slot="icon"] { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; }
 .ui-chip { display: inline-flex; min-height: 28px; align-items: center; border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--canvas-raised); padding: 0.25rem 0.625rem; color: var(--text-secondary); font-size: var(--font-size-xs); line-height: 1.2; }
 .ui-chip-interactive { min-height: 44px; padding: 0.5rem; text-decoration: none; transition: border-color var(--motion-fast) ease, color var(--motion-fast) ease; }
 .ui-chip-interactive:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.technology-badge { gap: 0.4rem; white-space: nowrap; }
+.technology-badge img { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; filter: brightness(0) invert(0.82); object-fit: contain; }
 .ui-input { width: 100%; min-height: 44px; border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-control); background: var(--canvas); padding: 0.75rem; color: var(--text-primary); }
 .ui-input::placeholder { color: var(--text-secondary); opacity: 1; }
 .ui-input:focus-visible { border-color: var(--focus-ring); outline: 2px solid var(--focus-ring); outline-offset: 2px; }

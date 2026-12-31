@@ -39,18 +39,15 @@ describe("resume portfolio home", () => {
       "polling-app", "maarifa", "skillup", "nail-it",
     ]);
     items.forEach((item) => {
-      expect(within(item).getByRole("link", { name: `Open ${item.dataset.projectSlug === "polling-app" ? "Polling App" : item.dataset.projectSlug === "nail-it" ? "Nail It" : item.dataset.projectSlug === "skillup" ? "SkillUp" : "Maarifa"} case study` })).toHaveAttribute(
-        "href",
-        `/projects/${item.dataset.projectSlug}`,
-      );
       expect(within(item).getByRole("link", { name: "Case study" })).toHaveAttribute(
         "href",
         `/projects/${item.dataset.projectSlug}`,
       );
       expect(within(item).getByRole("link", { name: "Live app" })).toHaveAttribute("target", "_blank");
-      expect(within(item).getByRole("link", { name: "Source" })).toHaveAttribute("target", "_blank");
-      expect(within(item).getAllByRole("img")).toHaveLength(2);
-      within(item).getAllByRole("img").forEach((image) => {
+      expect(within(item).getByRole("link", { name: item.dataset.projectSlug === "skillup" ? "Related repository" : "Source" })).toHaveAttribute("target", "_blank");
+      const images = within(item).queryAllByRole("img");
+      expect(images).toHaveLength(1);
+      images.forEach((image) => {
         expect(image).toHaveAttribute("alt");
         expect(image.getAttribute("alt")?.length).toBeGreaterThan(20);
         expect(image).toHaveAttribute("loading", "lazy");
@@ -58,6 +55,9 @@ describe("resume portfolio home", () => {
     });
     expect(container.querySelectorAll('.workRow[data-project-slug="skillup"] .teamProjectLabel')).toHaveLength(1);
     expect(container.querySelectorAll('.workRow[data-project-slug="nail-it"] .teamProjectLabel')).toHaveLength(1);
+    expect(container.querySelector('.workRow[data-project-slug="skillup"] .teamProjectLabel')).toHaveTextContent("Team project");
+    expect(container.querySelector('.workRow[data-project-slug="skillup"] .teamProjectLabel')).not.toHaveTextContent("Njenga Mwangi");
+    expect(container.querySelector('.workRow[data-project-slug="skillup"] .deploymentNote')).toHaveTextContent("not confirmed as this deployment's source");
     expect(container.querySelectorAll('.workRow[data-project-slug="polling-app"] .teamProjectLabel')).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects");
   });
@@ -118,8 +118,13 @@ describe("resume portfolio home", () => {
     const relationship = next.closest("details");
     expect(relationship).not.toBeNull();
     (relationship as HTMLDetailsElement).open = true;
-    expect(within(relationship as HTMLElement).getByRole("link", { name: "SkillUp" })).toHaveAttribute("href", "/projects/skillup");
     expect(within(relationship as HTMLElement).getByRole("link", { name: "Polling App" })).toHaveAttribute("href", "/projects/polling-app");
+    expect(within(relationship as HTMLElement).getByRole("link", { name: "SkillUp" })).toHaveAttribute("href", "/projects/skillup");
+
+    const react = screen.getByText("React", { selector: "summary" }).closest("details");
+    expect(react).not.toBeNull();
+    (react as HTMLDetailsElement).open = true;
+    expect(within(react as HTMLElement).queryByRole("link", { name: "SkillUp" })).not.toBeInTheDocument();
     expect(container.querySelectorAll('.workRow[data-project-slug="simple-shell"]')).toHaveLength(0);
     expect(container.querySelectorAll('.workRow[data-project-slug="portfolio"]')).toHaveLength(0);
   });

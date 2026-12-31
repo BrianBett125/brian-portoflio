@@ -67,9 +67,36 @@ describe('ProjectBento', () => {
 
   test('renders desktop and mobile screenshots with descriptive alt text', () => {
     const { container } = render(<ProjectBento projects={projects} />);
-    expect(screen.getAllByRole('img', { name: 'Maarifa learning homepage.' })).toHaveLength(2);
-    expect(screen.getAllByRole('img', { name: 'Polling App homepage.' })).toHaveLength(2);
-    expect(container.querySelector('img[src="/screenshots/maarifa-mobile.webp"]')).toHaveAttribute('loading', 'lazy');
+    expect(screen.getAllByRole('img', { name: 'Maarifa learning homepage.' })).toHaveLength(1);
+    expect(screen.getAllByRole('img', { name: 'Polling App homepage.' })).toHaveLength(1);
+    expect(container.querySelector('img[src="/screenshots/maarifa-desktop.webp"]')).toHaveAttribute('loading', 'lazy');
+  });
+
+  test('uses an editorial cover when a project has no screenshot', () => {
+    const projectWithoutImage = {
+      ...projects[0], slug: 'skillup', title: 'SkillUp', category: 'Football training',
+      screenshots: undefined,
+    };
+    render(<ProjectBento projects={[projectWithoutImage]} />);
+    expect(screen.getByRole('link', { name: /SkillUp case study/i })).toHaveTextContent('Football training');
+    expect(screen.getByText(/overview/)).toBeInTheDocument();
+  });
+
+  test('shows the current live deployment preview with an adjacent mismatch note', () => {
+    const deployment = {
+      ...projects[0],
+      slug: 'skillup',
+      title: 'SkillUp',
+      screenshots: {
+        desktop: '/screenshots/skillup-live-deployment-desktop.webp',
+        mobile: '/screenshots/skillup-live-deployment-mobile.webp',
+        alt: 'SkillUp football-training homepage.',
+      },
+      liveDemoNote: 'This live deployment serves football training, not the course marketplace in the repository.',
+    };
+    render(<ProjectBento projects={[deployment]} />);
+    expect(screen.getByRole('img', { name: 'SkillUp football-training homepage.' })).toHaveAttribute('src', deployment.screenshots.desktop);
+    expect(screen.getByText(deployment.liveDemoNote)).toBeInTheDocument();
   });
 
   test('promotes the first card to the feature span when featured', () => {

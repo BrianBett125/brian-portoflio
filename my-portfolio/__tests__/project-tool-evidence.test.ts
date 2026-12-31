@@ -15,7 +15,8 @@ describe("shared portfolio content", () => {
 
   test("derives tool highlighting only from public project stacks", () => {
     expect(getProjectSlugsUsingTool("Next.js")).toEqual(["skillup", "polling-app", "developer-portfolio"]);
-    expect(getProjectSlugsUsingTool("PostgreSQL")).toEqual(["maarifa", "skillup"]);
+    expect(getProjectSlugsUsingTool("React")).toEqual(["polling-app", "developer-portfolio"]);
+    expect(getProjectSlugsUsingTool("PostgreSQL")).toEqual(["maarifa"]);
     expect(getProjectSlugsUsingTool("M-Pesa")).toEqual([]);
     expect(getProjectSlugsUsingTool("Google")).toEqual(["maarifa"]);
     expect(projectToolEvidence.some((evidence) => evidence.projectSlug === "internet-billing-simulation")).toBe(false);

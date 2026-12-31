@@ -26,10 +26,10 @@ The home timeline shows the role summary and first two highlights without expans
 | Project | Existing claim to preserve carefully | Evidence / review needed |
 | --- | --- | --- |
 | Polling App | Real-time polls shared by link/QR; Next.js 15, React 19, TypeScript, Supabase; HMAC-signed voter cookies, RLS, real-Postgres tests | GitHub repo, deployment, and screenshot all responded successfully. Preserve links and team/ownership wording from source. |
-| Maarifa | Learning platform with journals, paths, notes, search, progress, spaced repetition, Google/GitHub sign-in and MFA; Python/Django/PostgreSQL/Redis/Celery/Docker/GitHub Actions | GitHub and deployment responded successfully. Verify the 95% test-coverage floor and detailed auth/CI claims against the project source before retaining them. |
-| SkillUp | ALX team capstone course marketplace using Next.js/TypeScript/PostgreSQL/Tailwind | The record/repository say course marketplace, but current live deployment title and desktop/mobile screenshots show football training, sample XP/streaks, and paid access. Current screenshot alt text also says football. This is a real content/link mismatch; confirm the correct product URL and use an authentic matching screenshot. Keep the team-project attribution. |
-| Nail It | ALX team construction materials workflow; JavaScript/HTML/CSS/Firebase, site/quantity/unit/date records, roles, low-stock alerts, CSV reports, share sheet/clipboard | Repository and deployment responded. Keep team attribution and do not overstate outcomes. |
-| Simple Shell | ALX team C/UNIX shell with command and built-in support | Source repository responded. The local project visual is a typographic panel rather than a product screenshot; label it as an illustration if reused. |
+| Maarifa | Learning platform with journals, paths, notes, search, progress, spaced repetition, Google/GitHub sign-in and MFA; Python/Django/PostgreSQL/Redis/Celery/Docker/GitHub Actions | Verified against the public [Maarifa repository README](https://github.com/BrianBett125/Maarifa): OAuth/MFA is documented, and its 2026-12-19 suite reports 95.06% coverage above a 95% CI gate. Some dashboard and learning features are feature-flagged; do not imply every feature is enabled in the live deployment. |
+| SkillUp | ALX team project used to train footballers. The public deployment presents a training programme, workouts, level progression, and a progress dashboard. Brian's role is described at team level only. | Brian clarified that the repository README is misleading. The live site at [skillup-zeta.vercel.app](https://skillup-zeta.vercel.app) returned HTTP 200, its page title is `SKILLUP — Train smarter. Play better.`, and its desktop/mobile captures show football training. Its static asset paths use Next.js runtime chunks; no further deployed backend stack is claimed. The linked GitHub repository currently contains React/Vite + Express course-marketplace code, so the portfolio keeps that URL as “Related repository” rather than claiming it is the live product source. The repository's author list does not independently verify football-product team attribution, so the portfolio says team project without naming collaborators. It uses optimized captures of the live deployment and makes the repository mismatch visible. |
+| Nail It | ALX team construction materials workflow; JavaScript/HTML/CSS/Firebase, site/quantity/unit/date records, roles, low-stock alerts, CSV reports, offline behavior. Authors: Brian Bett and Njenga Mwangi. | Repository and both the recorded deployment and the repository README deployment URL returned 200. Keep existing portfolio link, team attribution, and avoid overstating outcomes. |
+| Simple Shell | ALX team C/UNIX shell with command and built-in support. Authors: Brian Kipkoech Bett and Jeremy Muthoga. | Source repository responded. The local project visual is a typographic panel rather than a product screenshot; it is labeled as a project illustration. |
 | Developer Portfolio | This portfolio, Next.js/React/TypeScript, case studies, MDX, analytics, contact form | Source and live site responded. External GitHub description still claims theme switching, but current site is dark-only. |
 
 All six projects are present in the archive. Four are featured on the home page: Polling App, Maarifa, SkillUp, and Nail It. Do not omit Simple Shell or Developer Portfolio when redesigning the archive. Do not claim sole authorship for ALX team projects.
@@ -64,11 +64,10 @@ Client validation requires a valid email and a 10–5,000 character message. The
 
 ## Open content questions for later phases
 
-1. Which URL and genuine screenshot represent the SkillUp course marketplace? The current live link and image show a different football-training product.
-2. Is the Maarifa 95% CI coverage floor still accurate and public? Verify it against the project source before retaining it.
-3. Has Ikonex approved any public implementation detail beyond employer, role, dates, and high-level responsibilities? Until explicit authorization, assume no.
-4. Are the current `/now` statements and “open to opportunities” wording still accurate when the final redesign is ready?
-5. Is a current CV available? No CV PDF is present in `public/cv/` and no download action is currently shown.
+1. Is there a correct source repository for the live SkillUp football-training product? The currently linked repository contains a course marketplace and remains labeled as related, not as the confirmed deployment source.
+2. Has Ikonex approved any public implementation detail beyond employer, role, dates, and high-level responsibilities? Until explicit authorization, assume no.
+3. Are the current `/now` statements and “open to opportunities” wording still accurate when the final redesign is ready?
+4. Is a current CV available? No CV PDF is present in `public/cv/` and no download action is currently shown.
 
 ## External link check
 

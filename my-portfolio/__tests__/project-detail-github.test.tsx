@@ -2,29 +2,28 @@ import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ProjectPage from '../app/projects/[slug]/page';
 
-// The detail page's source link is the actual clickable link a visitor
-// uses to reach the repository. This proves the real project data flows all the
-// way to the rendered href (single source of truth), not just that a URL string
-// exists in lib/projects.ts.
-const RENDERED_REPO_LINKS: { slug: string; githubLink: string }[] = [
-  { slug: 'polling-app', githubLink: 'https://github.com/BrianBett125/Polling-App' },
-  { slug: 'maarifa', githubLink: 'https://github.com/BrianBett125/Maarifa' },
-  { slug: 'skillup', githubLink: 'https://github.com/BrianBett125/skillup' },
-  { slug: 'nail-it', githubLink: 'https://github.com/BrianBett125/Nail_It' },
-  { slug: 'simple-shell', githubLink: 'https://github.com/BrianBett125/simple_shell' },
-  { slug: 'developer-portfolio', githubLink: 'https://github.com/BrianBett125/brian-portoflio' },
+// The detail page's external repository link is the clickable destination
+// visitors use. This proves the project data flows to the rendered href, with
+// SkillUp explicitly labeled as a related repository rather than verified source.
+const RENDERED_REPO_LINKS: { slug: string; githubLink: string; label: string }[] = [
+  { slug: 'polling-app', githubLink: 'https://github.com/BrianBett125/Polling-App', label: 'Source code' },
+  { slug: 'maarifa', githubLink: 'https://github.com/BrianBett125/Maarifa', label: 'Source code' },
+  { slug: 'skillup', githubLink: 'https://github.com/BrianBett125/skillup', label: 'Related repository' },
+  { slug: 'nail-it', githubLink: 'https://github.com/BrianBett125/Nail_It', label: 'Source code' },
+  { slug: 'simple-shell', githubLink: 'https://github.com/BrianBett125/simple_shell', label: 'Source code' },
+  { slug: 'developer-portfolio', githubLink: 'https://github.com/BrianBett125/brian-portoflio', label: 'Source code' },
 ];
 
 describe('project detail GitHub link', () => {
   afterEach(cleanup);
 
   test.each(RENDERED_REPO_LINKS)(
-    'renders a source link to $githubLink for the $slug detail page',
-    async ({ slug, githubLink }) => {
+    'renders the correct repository link to $githubLink for the $slug detail page',
+    async ({ slug, githubLink, label }) => {
       const ui = await ProjectPage({ params: Promise.resolve({ slug }) });
       render(ui);
 
-      const link = screen.getByRole('link', { name: /source code/i });
+      const link = screen.getByRole('link', { name: label });
       expect(link).toHaveAttribute('href', githubLink);
 
       // GitHub is an external destination: follow the existing new-tab convention.
@@ -34,4 +33,29 @@ describe('project detail GitHub link', () => {
       expect(rel).toContain('noreferrer');
     }
   );
+
+  test.each([
+    ['nail-it', 'Built with Njenga Mwangi'],
+    ['simple-shell', 'Built with Jeremy Muthoga'],
+  ])('renders verified team attribution on %s', async (slug, credit) => {
+    const ui = await ProjectPage({ params: Promise.resolve({ slug }) });
+    render(ui);
+    expect(screen.getByText(credit)).toBeInTheDocument();
+    expect(screen.getByText('Team project')).toBeInTheDocument();
+  });
+
+  test('labels the real SkillUp football-training screenshots and outdated README', async () => {
+    const ui = await ProjectPage({ params: Promise.resolve({ slug: 'skillup' }) });
+    render(ui);
+    expect(screen.getByRole('img', { name: 'SkillUp football-training homepage with a levelled player dashboard, recommended workout, and training actions.' })).toHaveAttribute('src', '/screenshots/skillup-live-deployment-desktop.webp');
+    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', '/screenshots/skillup-live-deployment-mobile.webp');
+    expect(screen.getByText(/live product: football training/i)).toBeInTheDocument();
+    expect(screen.getByText(/linked GitHub repository currently contains a course-marketplace project/i)).toBeInTheDocument();
+  });
+
+  test('shows the mobile screenshot in its own frame on a case-study page', async () => {
+    const ui = await ProjectPage({ params: Promise.resolve({ slug: 'maarifa' }) });
+    render(ui);
+    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', '/screenshots/maarifa-mobile.webp');
+  });
 });

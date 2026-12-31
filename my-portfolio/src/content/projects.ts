@@ -4,6 +4,7 @@ export type Project = {
   homeOrder?: number;
   homeYear?: string;
   teamProject?: boolean;
+  collaborators?: string[];
   description: string;
   problem: string;
   myRole?: string;
@@ -19,12 +20,14 @@ export type Project = {
   architecture: string[];
   category: string;
   githubLink?: string;
+  githubLinkLabel?: string;
   liveDemoLink?: string;
   screenshots?: {
     desktop: string;
     mobile: string;
     alt: string;
   };
+  liveDemoNote?: string;
 };
 
 export const projects: Project[] = [
@@ -86,48 +89,44 @@ export const projects: Project[] = [
     teamProject: true,
     homeOrder: 3,
     homeYear: "2024",
-    description: "An ALX team capstone course marketplace where learners browse, enroll, complete assignments, and track their progress.",
-    problem: "Learners need a course marketplace that connects discovery, enrollment, assignments, and progress tracking.",
-    keyDecisions: ["Keep discovery, enrollment, assignments, and progress in one course marketplace."],
-    engineeringDecision: "Keep discovery, enrollment, assignments, and progress in one course marketplace.",
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    description: "An ALX team project for footballers, with a structured training programme, workouts, and a dashboard for tracking practice.",
+    problem: "Footballers need guided sessions and useful progress feedback to keep their training consistent.",
+    myRole: "Contributed as part of the ALX capstone team.",
+    keyDecisions: ["Bring programme, workouts, and progress into one training experience.", "Use level-based progression and a recommended workout to guide the next session."],
+    engineeringDecision: "Bring programme, workouts, and progress into one training experience.",
+    techStack: ["Next.js"],
     whyThisStack: [
       {
-        tech: "Next.js and TypeScript",
-        reason: "The course marketplace uses Next.js and TypeScript.",
-      },
-      {
-        tech: "PostgreSQL",
-        reason: "PostgreSQL is part of the course marketplace stack.",
-      },
-      {
-        tech: "Tailwind CSS",
-        reason: "Tailwind CSS is part of the course marketplace stack.",
+        tech: "Next.js",
+        reason: "The live deployment serves Next.js application routes and static chunks.",
       },
     ],
     solution:
-      "SkillUp is a course marketplace where learners browse and enroll in courses, complete assignments, and track progress.",
+      "The live product presents a football training programme with workouts, level progression, and a dashboard showing practice activity and recommendations.",
     impact:
-      "The team capstone connects course discovery, assignments, and learner progress in one marketplace.",
+      "The public experience brings guided football practice and progress feedback together for players.",
     architecture: [
-      "Next.js and TypeScript application.",
-      "PostgreSQL data storage.",
-      "Tailwind CSS styling.",
-      "Course browsing, enrollment, assignments, and progress tracking.",
+      "Football training programme and workout views.",
+      "Level-based progression and a recommended training session.",
+      "Dashboard UI for practice progress, streaks, and badges.",
+      "Responsive Next.js web experience observed in the public deployment.",
     ],
-    category: "Course marketplace",
+    category: "Football training",
     githubLink: "https://github.com/BrianBett125/skillup",
+    githubLinkLabel: "Related repository",
     liveDemoLink: "https://skillup-zeta.vercel.app",
     screenshots: {
-      desktop: "/screenshots/skillup-desktop.webp",
-      mobile: "/screenshots/skillup-mobile.webp",
-      alt: "SkillUp football training homepage with its training program and sample player progress preview.",
+      desktop: "/screenshots/skillup-live-deployment-desktop.webp",
+      mobile: "/screenshots/skillup-live-deployment-mobile.webp",
+      alt: "SkillUp football-training homepage with a levelled player dashboard, recommended workout, and training actions.",
     },
+    liveDemoNote: "Live product: football training. The linked GitHub repository currently contains a course-marketplace project and is not confirmed as this deployment's source.",
   },
   {
     slug: "nail-it",
     title: "Nail It",
     teamProject: true,
+    collaborators: ["Njenga Mwangi"],
     homeOrder: 4,
     homeYear: "2024",
     description: "An ALX foundations team project for recording construction-site materials by quantity, unit, and date, with role access, low-stock alerts, CSV reports, and device-based stock-summary sharing.",
@@ -218,6 +217,8 @@ export const projects: Project[] = [
   {
     slug: "simple-shell",
     title: "Simple Shell",
+    teamProject: true,
+    collaborators: ["Jeremy Muthoga"],
     homeOrder: 6,
     description: "ALX team project: a UNIX command-line shell written in C, supporting command execution and built-in commands",
     problem: "A UNIX-like command line needs a shell that can run commands and provide built-in operations.",
@@ -284,9 +285,24 @@ function hasUnverifiedValue(value: string | string[] | undefined): boolean {
  */
 export function isPublishedProject(project: Project): boolean {
   return ![
+    project.title,
+    project.description,
+    project.category,
+    project.homeYear,
     project.problem,
+    project.myRole,
     project.solution,
     project.impact,
+    project.engineeringDecision,
+    project.keyDecisions,
+    project.collaborators,
+    project.liveDemoNote,
+    project.githubLink,
+    project.githubLinkLabel,
+    project.liveDemoLink,
+    project.screenshots?.desktop,
+    project.screenshots?.mobile,
+    project.screenshots?.alt,
     ...project.techStack,
     ...project.architecture,
     ...project.whyThisStack.flatMap((choice) => [choice.tech, choice.reason]),

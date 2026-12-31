@@ -132,4 +132,57 @@ Status: Complete
 - Deployment-only service limitations from Phase 0 remain unchanged.
 
 ### Next phase
-- Phase 3 — Work gallery and all project pages. Begin only when the next phase is requested.
+- Phase 3 — Work gallery and all project pages. In progress on `phase-3-work-gallery`.
+
+## Phase 3 — Work gallery and all project pages
+Status: Complete
+
+### Implemented
+- Reworked the project archive into a quieter editorial grid with a verified result count, a compact technology selector, clear filtering feedback, and an empty state.
+- Rebuilt the reusable case-study template with stronger project identity, narrative sections, attribution, a system-shape list, technology rationale, and preserved source/live links.
+- Added self-hosted, recognizable technology marks from pinned Simple Icons SVG assets; visible technology names remain alongside every mark.
+- Updated SkillUp after Brian clarified that the live product trains footballers and the README is misleading. Replaced the course-marketplace story with the live product's training programme, workouts, level progression, and progress dashboard. Kept the existing live URL and GitHub URL; the latter is labeled “Related repository” because its current code is a course marketplace and is not verified as the deployment source.
+- Captured and optimized real SkillUp deployment views at 1440×900 and 390×844. Alt text names the football-training UI, and a visible note explains the retained repository mismatch.
+- Kept SkillUp attribution at team level without naming an unverified collaborator. Retained the verified Nail It (Njenga Mwangi) and Simple Shell (Jeremy Muthoga) team credits.
+- Derived SkillUp's only displayed technology, Next.js, from the live deployment's Next.js static chunk paths; made no backend stack claims.
+- Confirmed Maarifa's public README documents a 95% CI floor and 95.06% aggregate coverage on its 2026-12-19 run; the existing public claim remains supported.
+- Expanded the publication guard to check every rendered project content/link/asset field for TODO markers.
+- Removed old course-marketplace copy from project screenshot fallbacks and the unused portfolio insight sentence.
+
+### Files changed
+- `my-portfolio/app/projects/` — archive filter and case-study layout.
+- `my-portfolio/components/ProjectBento*`, `ProjectScreenshot*`, and `TechnologyBadge.tsx` — reusable archive/media/technology components.
+- `my-portfolio/src/content/projects.ts` and `src/content/design-system.ts` — verified project details, attribution, and icon source metadata.
+- `my-portfolio/public/logos/technologies/` — locally served Simple Icons SVG marks.
+- Project data, publication, filter, bento, and route tests — updated coverage for attribution, safe publication, screenshot honesty, link preservation, filtering, and empty states.
+- `docs/CONTENT_REVIEW.md` — recorded the direct SkillUp clarification, deployment evidence, repository mismatch, and limits on technology/team attribution.
+- `my-portfolio/public/screenshots/skillup-live-deployment-{desktop,mobile}.webp` — optimized, self-hosted screenshots captured from the existing live project URL.
+- `my-portfolio/lib/portfolio-insights.ts` — removed the unverified SkillUp learning-workflow comparison.
+
+### Verification
+- Commands/checks run:
+  - `npm test -- --runInBand`
+  - `npm run typecheck`
+  - `npm run lint`
+  - `npm run build`
+  - Production Playwright sweep over `/projects` and all six case-study routes at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px.
+  - SkillUp case-study link, note, screenshot-load, and browser-error check.
+  - `git diff --check`
+- Results:
+  - Jest passed: 26 suites, 115 tests. Typecheck passed. Lint passed with no diagnostics; Next emitted its `next lint` deprecation notice. Production build passed and generated all 34 routes.
+  - Seven production routes × nine widths (63 checks) had no horizontal overflow. No page or console errors were observed.
+  - The SkillUp case-study retained the exact live URL and GitHub URL; the GitHub action is labeled “Related repository,” the product/repository caveat is visible, and both actual live-deployment screenshots loaded.
+  - SkillUp's live site responded HTTP 200 with title `SKILLUP — Train smarter. Play better.`; desktop/mobile captures are self-hosted WebP assets (45,306 and 28,840 bytes).
+  - Independent read-only content and visual reviews passed after checking that the football-training description matches the live product and the repository is not presented as its confirmed source. Review notes remain in `/tmp/brian-portfolio-phase3/`.
+  - `git diff --check` passed.
+  - Live SkillUp response was HTTP 200 with title `SKILLUP — Train smarter. Play better.`. Desktop/mobile screenshots were captured from that page; the 390px viewport had no horizontal overflow or browser errors. Output assets are 45,306 bytes and 28,840 bytes.
+  - The public repository's `Frontend/frontend/package.json` identifies React 18 and React Router; `Backend/package.json` identifies Express and Sequelize. The repository and README describe a course marketplace, so its link is retained as a related repository, not presented as verified source for the live football-training product.
+  - Cold content and visual reviews confirm the live screenshot and label are accurate, the current public UI no longer presents SkillUp as a marketplace, and no Ikonex material appears in project content. Reviews were read-only.
+  - Production browser sweep and exact code checks to be rerun after the current revisions; `git diff --check` passed before the latest copy/label changes.
+
+### Outstanding issues
+- The retained SkillUp GitHub repository currently contains a course-marketplace codebase. It is labeled “Related repository” and the page states that it is not verified as the source of the live football-training product. A correct source URL can replace it if provided.
+- The project archive's empty state is defensive and is not reached by choosing a normal technology option because filter choices are generated from existing project metadata.
+
+### Next phase
+- Phase 4 — Experience, toolbox, integrations, and About. Begin from the updated `main` after the Phase 3 merge.
