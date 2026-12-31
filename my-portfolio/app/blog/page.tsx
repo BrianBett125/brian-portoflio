@@ -27,12 +27,16 @@ export default async function BlogIndexPage() {
     <section className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.heading}>
-          <h1>Writing</h1>
-          <p>Notes on engineering judgment, backend systems, automation, and the changing economics of skill.</p>
+          <div>
+            <p className={styles.eyebrow}>Writing / Field notes</p>
+            <h1>Writing</h1>
+            <p className={styles.intro}>Essays on engineering judgment, systems thinking, and work in the age of AI.</p>
+          </div>
+          <p className={styles.count}><strong>{String(posts.length).padStart(2, "0")}</strong><span>published essays</span></p>
         </header>
         <div className={styles.grid}>
-          {posts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
+          {posts.map((post, index) => (
+            <BlogCard key={post.slug} post={post} index={index} featured={index === 0} />
           ))}
         </div>
       </div>

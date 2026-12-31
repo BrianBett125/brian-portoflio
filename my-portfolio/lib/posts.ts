@@ -1,3 +1,4 @@
+import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
@@ -16,6 +17,12 @@ export type Post = {
   readingTime: number;
   toc: TocEntry[];
 };
+
+export function getAdjacentPosts(posts: Post[], currentSlug: string): { previous?: Post; next?: Post } {
+  const index = posts.findIndex((post) => post.slug === currentSlug);
+  if (index < 0) return {};
+  return { previous: posts[index + 1], next: posts[index - 1] };
+}
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 

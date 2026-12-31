@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatPostDate } from "@/lib/format-post-date";
 import type { Post } from "@/lib/posts";
 import { homeCopy } from "@/src/content/home";
 import SignalReveal from "./SignalReveal";
@@ -15,7 +16,7 @@ export default function WritingSection({ posts }: { posts: Post[] }) {
         <div className={styles.writingList}>
           {posts.slice(0, 3).map((post) => (
             <article className={styles.writingRow} key={post.slug}>
-              <time className={styles.writingDate} dateTime={post.date}>{post.date?.slice(0, 7) ?? "Writing"}</time>
+              <time className={styles.writingDate} dateTime={post.date}>{formatPostDate(post.date) ?? "Writing"}</time>
               <div>
                 <h3 className={styles.writingTitle}><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
                 <p className={styles.writingDescription}>{post.description}</p>
@@ -25,6 +26,7 @@ export default function WritingSection({ posts }: { posts: Post[] }) {
           ))}
         </div>
       </SignalReveal>
+      <Link className={styles.writingArchiveLink} href="/blog">Browse all writing <span aria-hidden="true">↗</span></Link>
     </section>
   );
 }

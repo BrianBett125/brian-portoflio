@@ -261,6 +261,8 @@ details.experienceItem { display: block; }
 .writingTitle a:hover { color: var(--color-primary-glow); }
 .writingDescription { margin: var(--space-1) 0 0; color: var(--foreground-secondary); font-size: var(--font-size-label); line-height: 1.5; }
 .writingLink { min-height: 44px; display: inline-flex; align-items: center; color: var(--color-primary-glow); font-size: var(--font-size-xs); font-weight: 650; text-decoration: none; }
+.writingArchiveLink { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); margin-top: var(--space-4); color: var(--color-primary-glow); font-size: var(--font-size-label); font-weight: 650; text-decoration: none; }
+.writingArchiveLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .learningGrid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: var(--space-6); }
 .educationList { display: grid; gap: var(--space-4); }

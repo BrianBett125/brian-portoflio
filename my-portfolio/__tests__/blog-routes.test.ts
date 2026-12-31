@@ -7,6 +7,10 @@ describe("blog routes", () => {
 
     expect(dynamicParams).toBe(false);
     expect(slugs).not.toContain("hello-world");
-    expect(slugs).toContain("ai-will-not-kill-work-it-will-expose-weak-work");
+    expect(slugs).toEqual([
+      "ai-will-not-kill-work-it-will-expose-weak-work",
+      "the-ai-native-engineer-is-a-systems-thinker",
+      "building-livelihood-when-routine-work-is-automated",
+    ]);
   });
 });

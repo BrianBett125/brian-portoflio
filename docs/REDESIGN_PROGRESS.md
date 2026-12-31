@@ -229,4 +229,46 @@ Status: Complete
 - The Phase 3 SkillUp related repository remains a course-marketplace codebase; it is labeled as related and explicitly not verified as the live football-training product's source.
 
 ### Next phase
-- Phase 5 — Writing and editorial system.
+- Phase 5 — Writing and editorial system, begun from pushed `origin/main` commit `6a60664` on `phase-5-writing-editorial`.
+
+## Phase 5 — Writing and editorial system
+Status: Complete
+
+### Implemented
+- Redesigned `/blog` as a typography-led archive with the newest essay featured, two compact supporting essays, preserved tags and metadata, and a visible published-essay count.
+- Added a direct “Browse all writing” link to the homepage writing section.
+- Reworked article pages around a centered headline and metadata header, a readable 760px maximum text measure, a sticky desktop contents rail, and a non-sticky mobile contents panel. Kept tags, canonical/SEO data, and chronological previous/next navigation.
+- Added consistent UTC publication-date formatting. Kept the filesystem-backed post loader server-only and separated the date formatter so client cards never bundle server filesystem imports.
+- Added catalogue, tag membership, TOC metadata, date-formatting, and previous/next boundary regression/evaluation coverage.
+
+### Files changed
+- `my-portfolio/app/blog/BlogIndex.module.css`, `app/blog/page.tsx`, and `app/blog/[slug]/BlogPost.module.css` — archive and article presentation.
+- `my-portfolio/app/blog/[slug]/page.tsx`, `components/BlogCard.tsx`, `components/BlogCard.module.css`, and `components/home/WritingSection.tsx` — article navigation, cards, and archive link.
+- `my-portfolio/lib/posts.ts` and `lib/format-post-date.ts` — server-only post data, adjacent-post resolution, and UTC date formatting.
+- `my-portfolio/__tests__/blog-routes.test.ts`, `posts.test.ts`, `portfolio-home.test.tsx`, and `writing-editorial.eval.test.ts` — full article, archive, navigation, and editorial evaluation coverage.
+- `docs/REDESIGN_PROGRESS.md` — resumable Phase 5 status.
+
+### Verification
+- Commands/checks run:
+  - `npm test -- --runInBand`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run build`
+  - `git diff --check`
+  - Production Playwright checks over `/blog`, all three article routes, and all seven tag routes at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px.
+  - Production checks for article order, homepage archive CTA, every TOC anchor target, desktop/mobile TOC positioning, article measure, previous/next paths, and rendered heading count.
+  - Independent editorial/content and design reviews.
+- Results:
+  - Jest passed: 27 suites, 124 tests, including the new `writing-editorial.eval.test.ts`. Lint passed with no diagnostics (Next reports the `next lint` deprecation notice); typecheck and production build passed. Build generated all 34 route entries.
+  - Production browser sweep passed: 99 route/viewport combinations across the index, all articles, and every tag archive; no overflow, failed routes, or page errors. Three additional writing interaction checks also passed.
+  - All 3 article metadata sets match source. All contents links resolved to real MDX heading IDs; post navigation directions and endpoint behavior passed; mobile card order and lead-label spacing passed; the homepage archive link resolves to `/blog`.
+  - Final screenshots: `/tmp/brian-portfolio-phase5/blog-desktop.png`, `blog-mobile.png`, `article-desktop.png`, and `article-mobile.png`. Independent editorial/content and visual reviews pass after the final mobile label-spacing correction.
+  - An initial production build caught a client/server import-boundary mistake; the formatter was moved to a pure module and `lib/posts.ts` now imports `server-only`. The final production build passes with that guard in place.
+  - Read-only reviewer fan-out completed. CLAUDE.md's full large-task variant tournament was not run because the collaboration interface does not provide isolated worktree launches for parallel code variants; no simultaneous writers were launched.
+- Self-rating: 9/10, proud yes. The reading and archive experience now has a clear hierarchy, verified routes, and tested content metadata. The named gap is that I used one reviewed design direction instead of comparing multiple isolated implementation variants.
+
+### Outstanding issues
+- No Phase 5 acceptance blockers remain.
+
+### Next phase
+- Phase 6 — Contact, navigation polish, and optional interactions.

@@ -1,17 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { formatPostDate } from "@/lib/format-post-date";
 import type { Post } from "@/lib/posts";
 import { usePlausible } from "next-plausible";
 import styles from "./BlogCard.module.css";
 
-export default function BlogCard({ post }: { post: Post }) {
+export default function BlogCard({ post, index, featured = false }: { post: Post; index?: number; featured?: boolean }) {
   const plausible = usePlausible();
   const trackClick = () => plausible("Blog Post Click", { props: { title: post.title } });
-  const date = post.date ? new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : undefined;
+  const date = formatPostDate(post.date);
 
   return (
-    <article className={`ui-card ${styles.card}`}>
+    <article className={`ui-card ${styles.card} ${featured ? styles.featured : ""}`}>
+      <div className={styles.cardTopline}>
+        <span>{featured ? "Latest essay" : "Field note"}</span>
+        {typeof index === "number" && <span className={styles.index} aria-label={`Article ${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>}
+      </div>
       <div className={styles.meta}>
         {date && <time dateTime={post.date}>{date}</time>}
         <span>{post.readingTime} min read</span>

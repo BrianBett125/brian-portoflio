@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { formatPostDate } from "@/lib/format-post-date";
+import { getAdjacentPosts, getAllPosts, getPostBySlug } from "@/lib/posts";
 import { getCanonicalUrl, getSiteUrl } from "@/lib/site-url";
 import styles from "./BlogPost.module.css";
 
@@ -53,11 +54,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const previous = posts[postIndex + 1];
-  const next = posts[postIndex - 1];
+  const { previous, next } = getAdjacentPosts(posts, slug);
   const canonical = post.canonicalUrl ?? getCanonicalUrl(`/blog/${slug}`);
   const image = post.thumbnail ? (post.thumbnail.startsWith("http") ? post.thumbnail : `${getSiteUrl()}${post.thumbnail}`) : undefined;
-  const date = post.date ? new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : undefined;
+  const date = formatPostDate(post.date);
 
   return (
     <article className={styles.page}>
@@ -86,15 +86,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {post.thumbnail && <div className={styles.thumbnail}><Image src={post.thumbnail} alt={post.title} width={1200} height={630} priority /></div>}
 
-      {post.toc.length > 0 && <nav aria-label="Table of contents" className={styles.toc}>
-        <h2>On this page</h2>
-        <ol>
-          {post.toc.map((entry) => <li key={`${entry.id}-${entry.title}`} className={entry.depth === 3 ? styles.tocNested : undefined}><a href={`#${entry.id}`}>{entry.title}</a></li>)}
-        </ol>
-      </nav>}
+      <div className={`${styles.readingLayout} ${post.toc.length === 0 ? styles.readingLayoutFull : ""}`}>
+        {post.toc.length > 0 && <nav aria-label="Table of contents" className={styles.toc}>
+          <h2>On this page</h2>
+          <ol>
+            {post.toc.map((entry) => <li key={`${entry.id}-${entry.title}`} className={entry.depth === 3 ? styles.tocNested : undefined}><a href={`#${entry.id}`}>{entry.title}</a></li>)}
+          </ol>
+        </nav>}
 
-      <div className={styles.articleBody}>
-        <MDXContent />
+        <div className={styles.articleBody}>
+          <MDXContent />
+        </div>
       </div>
 
       <nav aria-label="Post navigation" className={styles.postNavigation}>

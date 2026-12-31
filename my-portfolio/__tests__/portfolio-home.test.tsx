@@ -120,6 +120,7 @@ describe("resume portfolio home", () => {
     expect(screen.getByRole("link", { name: "One" })).toHaveAttribute("href", "/blog/one");
     expect(screen.getByRole("link", { name: "Two" })).toHaveAttribute("href", "/blog/two");
     expect(screen.getByRole("link", { name: "Three" })).toHaveAttribute("href", "/blog/three");
+    expect(screen.getByRole("link", { name: "Browse all writing" })).toHaveAttribute("href", "/blog");
   });
 
   test("connects each tool only to public projects that record it in their stack", () => {
