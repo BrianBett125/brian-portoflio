@@ -99,6 +99,23 @@ describe('POST /api/contact', () => {
     });
   });
 
+  test('returns a mailto fallback when provider delivery fails', async () => {
+    process.env.RESEND_API_KEY = 'test-key';
+    process.env.RESEND_FROM_EMAIL = 'sender@example.com';
+    sendMock.mockResolvedValue({ error: { message: 'provider unavailable' } });
+    const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    const response = await POST({
+      json: async () => ({ email: 'hello@example.com', message: 'This is a test message that is long enough.' }),
+    } as unknown as Request);
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(body).toEqual({ error: 'Email service is temporarily unavailable.', fallback: 'mailto' });
+    expect(sendMock).toHaveBeenCalledTimes(1);
+    log.mockRestore();
+  });
+
   test('returns 400 when validation fails', async () => {
     process.env.RESEND_API_KEY = 'test-key';
     process.env.RESEND_FROM_EMAIL = 'sender@example.com';

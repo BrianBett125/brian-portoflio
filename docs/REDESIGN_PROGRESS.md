@@ -271,4 +271,48 @@ Status: Complete
 - No Phase 5 acceptance blockers remain.
 
 ### Next phase
-- Phase 6 — Contact, navigation polish, and optional interactions.
+- Phase 6 — Contact, navigation polish, and optional interactions. Begun from pushed `origin/main` commit `0433597` on `phase-6-contact-navigation`.
+
+## Phase 6 — Contact, navigation polish, and optional interactions
+Status: Complete
+
+### Implemented
+- Began from Phase 5 commit `0433597`; reviewed the existing Zod validation, contact API, mailto fallback, mobile navigation, command palette, and footer destinations.
+- Improved mailto fallback copy so it describes an attempted email-app launch and provides a direct-email fallback.
+- Added a pure, URL-encoded mailto helper. The filesystem-free helper is independently testable and the contact form only invokes it after the API explicitly requests fallback.
+- Closed the mobile menu when the route changes, including navigation initiated by the command palette or browser history.
+- Added combobox/listbox relationships to command search and labelled the footer’s Explore and Connect navigation landmarks.
+- Added direct tests for invalid submissions, mailto fallback, encoded draft URLs, loading accessibility, route-change menu dismissal, command palette semantics, and footer/contact destinations.
+
+### Files changed
+- `my-portfolio/components/ContactForm.tsx`, `PortfolioNav.tsx`, `CommandPalette.tsx`, and `PortfolioFooter.tsx` — accurate fallback state, route-change behavior, search semantics, and landmark names.
+- `my-portfolio/lib/contact-mailto.ts` — pure encoded contact draft URL helper.
+- Contact, navigation, command palette, and footer tests — updated regression coverage.
+- `docs/REDESIGN_PROGRESS.md` — resumable Phase 6 status.
+
+### Verification
+- Commands/checks run:
+  - `npm test -- --runInBand`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run build`
+  - Production route requests for the homepage, About, Now, projects index and all six case studies, writing index/articles/tag archives, contact, sign-in, robots, sitemap, and RSS.
+  - Production Playwright responsive checks at 320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px for home, contact, and projects; mobile menu and command-palette route navigation checks.
+  - Local production contact API check with Resend variables explicitly empty.
+  - HTTP destination and page-title checks for public GitHub, live project, portfolio, and LinkedIn destinations.
+  - `git diff --check`
+  - Independent cold Phase 6 review.
+- Results:
+  - Jest passed: 28 suites, 132 tests. Lint passed without diagnostics (Next reports the `next lint` deprecation notice). Typecheck passed. Production build passed and generated all 34 route entries.
+  - All 22 checked routes returned below 400. The three responsive pages × nine widths (27 checks) had no horizontal overflow. Mobile navigation opened, and command-palette navigation to `/projects` closed the menu after the route change. No browser errors were observed.
+  - With `RESEND_API_KEY` and `RESEND_FROM_EMAIL` empty, the production contact endpoint returned `503` with `fallback: "mailto"`; no email was sent. Contact form validation, pending, provider-confirmed success, API-directed mailto fallback, and network-error states are covered by tests.
+  - All checked GitHub and live project destinations returned HTTP 200 with page titles matching their expected destinations. The SkillUp source and live site retain their known mismatch and the portfolio labels that repository as related. LinkedIn returned HTTP 200 but served a reCAPTCHA page, so profile identity could not be verified.
+  - `git diff --check` passed. Independent cold review passed with no material Phase 6 defect.
+
+### Outstanding issues
+- Live Resend delivery remains unverified. A real provider submission would send a message to Brian, so this phase verified the configured provider behavior through mocked tests and the actual local missing-configuration fallback without sending email.
+- LinkedIn identity could not be confirmed because the destination serves a reCAPTCHA page to automated fetches.
+- The contact rate limiter uses per-process memory. The README already documents that a shared store or edge limiter is needed for reliable multi-instance deployment.
+
+### Next phase
+- Phase 7 — Quality assurance and launch readiness.

@@ -1,6 +1,7 @@
 /** @jest-environment node */
 
 import { contactFormSchema } from "../lib/contact-validation";
+import { createContactMailtoUrl } from "../lib/contact-mailto";
 import { createRateLimiter } from "../lib/rate-limit";
 
 describe("contact validation", () => {
@@ -18,6 +19,13 @@ describe("contact validation", () => {
   test("rejects invalid email, short messages, and oversized bodies", () => {
     expect(contactFormSchema.safeParse({ email: "no", message: "tiny" }).success).toBe(false);
     expect(contactFormSchema.safeParse({ email: "person@example.com", message: "x".repeat(5001) }).success).toBe(false);
+  });
+
+  test("encodes the email draft without losing message line breaks or punctuation", () => {
+    expect(createContactMailtoUrl({
+      email: "person+work@example.com",
+      message: "Hello, Brian!\nCan we talk?",
+    })).toBe("mailto:brianbett756@gmail.com?subject=Portfolio%20contact&body=From%3A%20person%2Bwork%40example.com%0A%0AHello%2C%20Brian!%0ACan%20we%20talk%3F");
   });
 });
 

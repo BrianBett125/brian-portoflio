@@ -13,16 +13,16 @@ export default function PortfolioFooter() {
           <p>Software Engineer building backend and full-stack applications for dependable, practical operations.</p>
           <a href={`mailto:${profile.email}`}><EnvelopeIcon aria-hidden="true" /> {profile.email}</a>
         </div>
-        <div className={styles.column}>
+        <nav className={styles.column} aria-label="Explore">
           <h2>Explore</h2>
           {footerNavigation.map(({ label, href }) => <Link key={label} href={href}>{label}</Link>)}
-        </div>
-        <div className={styles.column}>
+        </nav>
+        <nav className={styles.column} aria-label="Connect">
           <h2>Connect</h2>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRightIcon aria-hidden="true" /></a>
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRightIcon aria-hidden="true" /></a>
           <a href="tel:+254728085834">{profile.phone}</a>
-        </div>
+        </nav>
       </div>
       <div className={styles.bottom}>
         <span>© {new Date().getFullYear()} Brian Bett Kipkoech</span>

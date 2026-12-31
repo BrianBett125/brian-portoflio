@@ -16,6 +16,7 @@ export default function PortfolioNav() {
   const pathname = usePathname();
 
   useEffect(() => {
+    setMenuOpen(false);
     if (pathname !== "/") {
       setActiveSection("");
       return;

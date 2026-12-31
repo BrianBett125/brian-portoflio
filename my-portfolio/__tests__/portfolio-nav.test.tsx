@@ -112,4 +112,15 @@ describe("portfolio section navigation", () => {
     expect(screen.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();
   });
+
+  test("closes the mobile menu when the route changes", () => {
+    const { rerender } = render(<PortfolioNav />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+
+    mockUsePathname.mockReturnValue("/contact");
+    rerender(<PortfolioNav />);
+
+    expect(screen.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
+  });
 });

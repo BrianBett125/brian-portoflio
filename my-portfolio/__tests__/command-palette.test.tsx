@@ -29,7 +29,7 @@ describe("command palette", () => {
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(screen.getByRole("dialog", { name: "Portfolio commands" })).toBeInTheDocument();
 
-    const search = screen.getByRole("textbox", { name: "Search pages and actions" });
+    const search = screen.getByRole("combobox", { name: "Search pages and actions" });
     fireEvent.change(search, { target: { value: "projects" } });
     fireEvent.keyDown(search, { key: "Enter" });
 
@@ -55,7 +55,7 @@ describe("command palette", () => {
       { label: "AI Will Not Kill Work. It Will Expose Weak Work.", href: "/blog/ai-will-not-kill-work-it-will-expose-weak-work", keywords: "AI systems quality", type: "Article" },
     ]} />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
-    const search = screen.getByRole("textbox", { name: "Search pages and actions" });
+    const search = screen.getByRole("combobox", { name: "Search pages and actions" });
     fireEvent.change(search, { target: { value: "AI" } });
     expect(screen.getByRole("option", { name: /AI Will Not Kill Work.*Article/i })).toBeInTheDocument();
     fireEvent.change(search, { target: { value: "Django" } });
@@ -63,5 +63,16 @@ describe("command palette", () => {
     expect(screen.getByRole("option", { name: /Maarifa.*Project/i })).toBeInTheDocument();
     fireEvent.keyDown(search, { key: "Enter" });
     expect(mockPush).toHaveBeenCalledWith("/projects/maarifa");
+  });
+
+  test("exposes the search field as a combobox connected to the command list", () => {
+    render(<CommandPalette initialOpen />);
+    const combobox = screen.getByRole("combobox", { name: "Search pages and actions" });
+    const listbox = screen.getByRole("listbox", { name: "Commands" });
+
+    expect(combobox).toHaveAttribute("aria-controls", listbox.id);
+    expect(combobox).toHaveAttribute("aria-expanded", "true");
+    expect(combobox).toHaveAttribute("aria-haspopup", "listbox");
+    expect(combobox).toHaveAttribute("aria-activedescendant", "command-option-0");
   });
 });

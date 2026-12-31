@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormData, type ContactFormInput } from "@/lib/contact-validation";
+import { openContactDraft } from "@/lib/contact-mailto";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import styles from "./ContactForm.module.css";
 
@@ -26,12 +27,6 @@ export default function ContactForm() {
     resolver: zodResolver(contactFormSchema),
   });
 
-  function openMailto(data: ContactFormInputs) {
-    const subject = encodeURIComponent("Portfolio contact");
-    const body = encodeURIComponent(`From: ${data.email}\n\n${data.message}`);
-    window.location.assign(`mailto:brianbett756@gmail.com?subject=${subject}&body=${body}`);
-  }
-
   async function onSubmit(data: ContactFormInputs) {
     setStatus("loading");
     setDeliveryMode(null);
@@ -47,7 +42,7 @@ export default function ContactForm() {
 
       if (!res.ok) {
         if (isRecord(result) && result.fallback === "mailto") {
-          openMailto(data);
+          openContactDraft(data);
           setDeliveryMode("mailto");
           setStatus("success");
           reset();
@@ -80,7 +75,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} aria-busy={status === "loading"} noValidate>
       <div className={styles.field}>
         <label htmlFor="email">
           Email
@@ -143,7 +138,7 @@ export default function ContactForm() {
           <p className={styles.status} role="status">
             {deliveryMode === "direct"
               ? "Message sent to brianbett756@gmail.com."
-              : "Email draft prepared for brianbett756@gmail.com."}
+              : "Opening your email app with a draft. If it does not open, email Brian directly."}
           </p>
         )}
         {status === "error" && <p className={styles.error} role="alert">{error}</p>}
