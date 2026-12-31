@@ -3,6 +3,7 @@ import Image from "next/image";
 import { homeCopy } from "@/src/content/home-copy";
 import type { toolboxGroups, toolboxIntegrations } from "@/src/content/home";
 import TechnologyBadge from "@/components/TechnologyBadge";
+import SpotlightCard from "@/components/SpotlightCard";
 import styles from "./HomeSections.module.css";
 
 type ToolboxGroups = typeof toolboxGroups;
@@ -55,7 +56,7 @@ export default function ToolboxSection({
         </div>
         <ul className={styles.integrationGrid} aria-label="Third-party services documented in project work">
           {integrations.map((integration) => (
-            <li className={`ui-card ${styles.integrationCard}`} data-integration-name={integration.name} key={integration.name}>
+            <SpotlightCard as="li" className={`ui-card ${styles.integrationCard}`} data-integration-name={integration.name} key={integration.name}>
               <div className={styles.integrationIdentity}>
                 {integration.logo ? (
                   <Image
@@ -73,7 +74,7 @@ export default function ToolboxSection({
               {integration.contextHref && integration.context ? (
                 <Link className={styles.integrationContext} href={integration.contextHref}>{integration.context}</Link>
               ) : integration.context ? <span className={styles.integrationContext}>{integration.context}</span> : null}
-            </li>
+            </SpotlightCard>
           ))}
         </ul>
       </section>

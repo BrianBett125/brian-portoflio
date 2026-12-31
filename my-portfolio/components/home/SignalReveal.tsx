@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./HomeSections.module.css";
 
 export default function SignalReveal({
@@ -8,11 +8,13 @@ export default function SignalReveal({
   className,
   variant = "calm",
   tilt = "left",
+  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
   variant?: "calm" | "plane";
   tilt?: "left" | "right";
+  delay?: number;
 }) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [motionReady, setMotionReady] = useState(false);
@@ -36,10 +38,13 @@ export default function SignalReveal({
     return () => observer.disconnect();
   }, []);
 
+  const revealStyle = delay > 0 ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
+
   return (
     <div
       ref={elementRef}
       className={[styles.signalReveal, className].filter(Boolean).join(" ")}
+      style={revealStyle}
       data-motion-ready={motionReady ? "true" : "false"}
       data-visible={visible ? "true" : "false"}
       data-variant={variant}

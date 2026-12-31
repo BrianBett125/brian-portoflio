@@ -43,7 +43,7 @@ export default function ExperienceSection() {
       </header>
       <div className={styles.experienceList} role="list" aria-label="Professional experience">
         {profile.experience.map((role, index) => (
-          <SignalReveal className={styles.experienceEntry} key={`${role.company}-${role.role}`}>
+          <SignalReveal className={styles.experienceEntry} delay={Math.min(index * 60, 300)} key={`${role.company}-${role.role}`}>
             {index === 0 ? (
               <article id={role.anchorId} className={`${styles.experienceItem} ${styles.currentRole}`} role="listitem">
                 <div className={styles.experienceDateColumn}>

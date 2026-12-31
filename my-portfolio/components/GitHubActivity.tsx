@@ -2,6 +2,7 @@ import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import type { GitHubRepoSummary } from "@/lib/github";
 import { formatPostDate } from "@/lib/format-post-date";
 import { profile } from "@/src/content/profile";
+import SpotlightCard from "@/components/SpotlightCard";
 import styles from "./GitHubActivity.module.css";
 
 export default function GitHubActivity({ repos = [] }: { repos?: GitHubRepoSummary[] }) {
@@ -23,7 +24,7 @@ export default function GitHubActivity({ repos = [] }: { repos?: GitHubRepoSumma
           {repos.map((repo) => {
             const updated = formatPostDate(repo.updatedAt);
             return (
-              <li key={repo.url} className={`ui-card ui-card-interactive ${styles.card}`}>
+              <SpotlightCard as="li" key={repo.url} className={`ui-card ui-card-interactive ${styles.card}`}>
                 <a href={repo.url} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
                   <div className={styles.cardTop}>
                     <h3>{repo.name}</h3>
@@ -38,7 +39,7 @@ export default function GitHubActivity({ repos = [] }: { repos?: GitHubRepoSumma
                     {updated && <time dateTime={repo.updatedAt}>Updated {updated}</time>}
                   </div>
                 </a>
-              </li>
+              </SpotlightCard>
             );
           })}
         </ul>
