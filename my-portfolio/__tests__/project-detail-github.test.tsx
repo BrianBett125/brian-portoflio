@@ -47,8 +47,8 @@ describe('project detail GitHub link', () => {
   test('labels the real SkillUp football-training screenshots and outdated README', async () => {
     const ui = await ProjectPage({ params: Promise.resolve({ slug: 'skillup' }) });
     render(ui);
-    expect(screen.getByRole('img', { name: 'SkillUp football-training homepage with a levelled player dashboard, recommended workout, and training actions.' })).toHaveAttribute('src', '/screenshots/skillup-live-deployment-desktop.webp');
-    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', '/screenshots/skillup-live-deployment-mobile.webp');
+    expect(screen.getByRole('img', { name: 'SkillUp football-training homepage with a levelled player dashboard, recommended workout, and training actions.' })).toHaveAttribute('src', expect.stringContaining(encodeURIComponent('/screenshots/skillup-live-deployment-desktop.webp')));
+    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', expect.stringContaining(encodeURIComponent('/screenshots/skillup-live-deployment-mobile.webp')));
     expect(screen.getByText(/live product: football training/i)).toBeInTheDocument();
     expect(screen.getByText(/linked GitHub repository currently contains a course-marketplace project/i)).toBeInTheDocument();
   });
@@ -56,6 +56,6 @@ describe('project detail GitHub link', () => {
   test('shows the mobile screenshot in its own frame on a case-study page', async () => {
     const ui = await ProjectPage({ params: Promise.resolve({ slug: 'maarifa' }) });
     render(ui);
-    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', '/screenshots/maarifa-mobile.webp');
+    expect(screen.getByRole('img', { name: /on a mobile screen/i })).toHaveAttribute('src', expect.stringContaining(encodeURIComponent('/screenshots/maarifa-mobile.webp')));
   });
 });

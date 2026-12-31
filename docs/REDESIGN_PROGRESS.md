@@ -356,4 +356,40 @@ Status: Complete
 - 9/10, proud yes. The wording, heading, checkmarked list, mobile layout, and confidentiality boundaries match the request. The remaining gap is that the achievement claims came from Brian and were not independently verified.
 
 ### Next phase
-- Phase 7 — Quality assurance and launch readiness, after this follow-up passes its checks.
+- Phase 7 — Quality assurance and launch readiness.
+
+## Phase 7 — Quality assurance and launch readiness
+Status: Complete
+
+### Implemented
+- Fixed a CSS Module selector on the homepage contact links. Its local class scoping had overridden the primary email button text color and produced insufficient contrast. The selector now checks literal class tokens.
+- Enabled the existing Next.js responsive image optimizer for project screenshots by removing `unoptimized`; existing dimensions, `sizes`, alt text, lazy loading, and presentation remain in place.
+- Updated screenshot tests to assert the optimizer URL retains the correct source image.
+- Completed route, interaction, responsive, image, accessibility, SEO, and performance checks. The final QA report is in `docs/FINAL_QA_REPORT.md`.
+
+### Files changed
+- `my-portfolio/components/home/HomeSections.module.css` — fixed contact button class matching.
+- `my-portfolio/components/ProjectScreenshot.tsx` — restored responsive image optimization for desktop and mobile screenshots.
+- `my-portfolio/components/home/ToolboxSection.tsx` — made the documented-work link group a named navigation landmark.
+- `my-portfolio/__tests__/project-bento.test.tsx`, `project-detail-github.test.tsx`, and `portfolio-home.test.tsx` — cover optimized screenshot URLs and the navigation landmark.
+- `docs/REDESIGN_PROGRESS.md` and `docs/FINAL_QA_REPORT.md` — phase status and audit record.
+
+### Verification
+- `npm test -- --runInBand` — passed, 29 suites and 135 tests.
+- `npm run lint` — passed without diagnostics; Next prints its `next lint` deprecation notice.
+- `npm run typecheck` — passed.
+- `npm run build` — passed and generated all 34 route entries.
+- Production route sweep — 39 routes/resources checked, with no failed routes (the analytics dashboard's expected redirect is documented in the QA report).
+- Responsive browser sweep — seven routes at nine widths (320, 375, 390, 430, 768, 1024, 1280, 1440, and 1920px); all 63 checks had no overflow or page errors. Reduced-motion and mobile menu Escape behavior were exercised.
+- Production image check — 64 images decoded across home, projects, and Maarifa; zero failed image requests.
+- Contact, command-palette route dismissal, project filtering, simulation normal/duplicate/timeout/stage-selection behavior, and browser console checks passed.
+- Lighthouse on the local production build — performance 77, accessibility 100, best practices 100, SEO 100. Image-delivery savings dropped from 151 KiB estimated to none after enabling responsive optimization. The final mobile performance score is lab-dependent; total blocking time remains 1.09s under Lighthouse mobile throttling, as recorded in the QA report.
+- `git diff --check` — passed.
+- Independent read-only accessibility/visual and route/content/link reviews passed. The Ikonex copy remains exactly the user-authorized content and contains no added employer-specific details.
+
+### Outstanding issues
+- Lighthouse mobile lab performance is 77, with 1.09s total blocking time under simulated throttling. SEO, accessibility, best practices, and responsive image delivery pass. The remaining main-thread execution appears in shared Next.js client chunks; no broad application refactor was made during this QA phase.
+- Live Resend delivery remains unverified because a real submission would contact Brian. LinkedIn identity remains inconclusive behind reCAPTCHA. The contact limiter remains per-process, as previously documented.
+
+### Next phase
+- Phase 8 — Portfolio extension requested by Brian: education, certification URL preservation, integrations, technology-brand icon audit, and minimal professional-experience consistency review. Begin from the pushed Phase 7 commit and follow the supplied strict extension-only scope.

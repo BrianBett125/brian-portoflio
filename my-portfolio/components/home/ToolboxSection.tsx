@@ -31,7 +31,7 @@ export default function ToolboxSection({
                   <summary className={styles.toolButton} aria-label={`${tool.name}, see documented work using this tool`}>
                     <TechnologyBadge name={tool.name} plain />
                   </summary>
-                  <div className={styles.toolRelatedProjects} aria-label={`Documented work using ${tool.name}`}>
+                  <nav className={styles.toolRelatedProjects} aria-label={`Documented work using ${tool.name}`}>
                     <span className={styles.toolRelationLabel}>Recorded in</span>
                     {tool.projects.map((project) => (
                       <Link href={`/projects/${project.slug}`} key={project.slug}>{project.title}</Link>
@@ -39,7 +39,7 @@ export default function ToolboxSection({
                     {tool.roles.map((role) => (
                       <Link href={role.href} key={`${role.company}-${role.role}`}>{role.role} · {role.company}</Link>
                     ))}
-                  </div>
+                  </nav>
                 </details>
               ) : <span className={styles.toolStatic} key={tool.name}><TechnologyBadge name={tool.name} plain /></span>)}
             </div>

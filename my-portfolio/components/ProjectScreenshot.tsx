@@ -23,7 +23,6 @@ export default function ProjectScreenshot({ screenshots, sizes, className, viewT
           width={1440}
           height={900}
           sizes={sizes}
-          unoptimized
           loading="lazy"
           style={viewTransitionName ? { viewTransitionName } : undefined}
         />
@@ -36,7 +35,6 @@ export default function ProjectScreenshot({ screenshots, sizes, className, viewT
           width={390}
           height={844}
           sizes="(max-width: 720px) 30vw, 190px"
-          unoptimized
           loading="lazy"
         />
       </span>}

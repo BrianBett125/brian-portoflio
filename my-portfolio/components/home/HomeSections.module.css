@@ -294,8 +294,8 @@ details.experienceItem { display: block; }
 .contact h2 { max-width: 720px; font-size: clamp(34px, 5vw, 64px); }
 .contactLinks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
 .contactLinksReveal { width: 100%; }
-.contactLinks > a:not(.button):not(.ui-button) { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); color: var(--foreground-secondary); font-size: var(--font-size-label); text-decoration: none; }
-.contactLinks > a:not(.button):not(.ui-button):hover { color: var(--foreground); }
+.contactLinks > a:not([class~="button"]):not([class~="ui-button"]) { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); color: var(--foreground-secondary); font-size: var(--font-size-label); text-decoration: none; }
+.contactLinks > a:not([class~="button"]):not([class~="ui-button"]):hover { color: var(--foreground); }
 
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }

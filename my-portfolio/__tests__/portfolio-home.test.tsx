@@ -157,6 +157,7 @@ describe("resume portfolio home", () => {
       .find((summary) => summary.textContent?.trim() === "C")?.closest("details");
     expect(c).not.toBeNull();
     (c as HTMLDetailsElement).open = true;
+    expect(within(c as HTMLElement).getByRole("navigation", { name: "Documented work using C" })).toBeInTheDocument();
     expect(within(c as HTMLElement).getByRole("link", { name: "Simple Shell" })).toHaveAttribute("href", "/projects/simple-shell");
   });
 
