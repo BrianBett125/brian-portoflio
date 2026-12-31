@@ -472,3 +472,18 @@ Status: Complete
 - The evaluation asserts all 12 links are in the Education subsection in the supplied order, with exact destinations and active new-tab link attributes. Navigation tests assert the header Education destination and footer coverage through the shared navigation data.
 - `npm run build` passed and generated all 34 route entries.
 - `git diff --check` passed.
+
+## Phase 8 follow-up — footer desktop overlap
+Status: Complete
+
+### Findings and fix
+- Reproduced the overlap in the live footer at 821–1920px. The `auto auto` navigation tracks expanded to their intrinsic widths and squeezed the summary to 0–40px.
+- Replaced intrinsic auto tracks with three shrinkable proportional tracks. Added a two-column layout through 760px, where the summary spans the first row, and retained the single-column layout through 560px.
+- Added a footer CSS regression assertion for the constrained grid and responsive collapse.
+
+### Verification
+- Footer and contact navigation tests passed: 2 suites, 5 tests. Lint and typecheck passed.
+- `npm run build` passed and generated all 34 route entries.
+- Inspected the production footer in Playwright at 821, 900, 1024, 1280, 1440, and 1920px, plus the 560/561/600/760/761px breakpoints. Every footer column had a non-zero width, no sibling column rectangles overlapped, and scroll width equaled client width.
+- Inspected rendered desktop screenshots at 821px and 1280px; the summary and navigation modules are visually separate and readable.
+- `git diff --check` passed.
