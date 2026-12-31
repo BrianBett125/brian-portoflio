@@ -56,8 +56,14 @@ export default function EducationSection({
           <div className={styles.educationCertificates}>
             <h3 className={styles.experienceRole}>Certifications</h3>
             <div className={styles.certificateList}>
-              {profile.certifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+              {featuredCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
             </div>
+            <details className={styles.olderCertificates}>
+              <summary>More certificates & transcripts ({earlierCertifications.length})</summary>
+              <div className={styles.certificateList}>
+                {earlierCertifications.map((item) => <Certificate key={`${item.issuer}-${item.name}`} {...item} />)}
+              </div>
+            </details>
           </div>
         </>
       ) : (
