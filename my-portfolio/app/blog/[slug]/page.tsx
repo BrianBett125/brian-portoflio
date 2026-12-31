@@ -5,6 +5,7 @@ import Link from "next/link";
 import { formatPostDate } from "@/lib/format-post-date";
 import { getAdjacentPosts, getAllPosts, getPostBySlug } from "@/lib/posts";
 import { getCanonicalUrl, getSiteUrl } from "@/lib/site-url";
+import ReadingProgress from "@/components/ReadingProgress";
 import styles from "./BlogPost.module.css";
 
 type BlogPostPageProps = { params: Promise<{ slug: string }> };
@@ -61,6 +62,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <article className={styles.page}>
+      <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BlogPosting",

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { homeCopy, homeNavigation } from "@/src/content/home-copy";
+import { profile } from "@/src/content/profile";
 import { motionTokens } from "@/src/content/design-system";
 import styles from "./PortfolioNav.module.css";
 
@@ -96,6 +97,7 @@ export default function PortfolioNav() {
             <Link
               key={label}
               href={href}
+              className={sectionId === "contact" ? styles.contactCta : undefined}
               aria-current={pathname === "/" && activeSection === sectionId ? "location" : undefined}
               onClick={() => {
                 if (sectionId) setActiveSection(sectionId);
@@ -103,19 +105,41 @@ export default function PortfolioNav() {
               }}
             >
               {label}
-                {pathname === "/" && activeSection === sectionId && <motion.span className={styles.activeIndicator} layoutId="active-home-section" transition={motionTokens.spring} aria-hidden="true" />}
+                {pathname === "/" && activeSection === sectionId && sectionId !== "contact" && <motion.span className={styles.activeIndicator} layoutId="active-home-section" transition={motionTokens.spring} aria-hidden="true" />}
             </Link>
             );
           })}
         </nav>
-        <button
-          type="button"
-          className={styles.commandButton}
-          aria-label="Open command palette, Command K"
-          onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-        >
-          <span>⌘K</span>
-        </button>
+        <div className={styles.actions}>
+          <div className={styles.socialLinks}>
+            <a
+              className={styles.socialLink}
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <Image className={styles.githubMark} src="/icons/github.svg" alt="" width={16} height={16} aria-hidden="true" />
+            </a>
+            <a
+              className={styles.socialLink}
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <Image src="/icons/linkedin-in-white.png" alt="" width={16} height={15} aria-hidden="true" />
+            </a>
+          </div>
+          <button
+            type="button"
+            className={styles.commandButton}
+            aria-label="Open command palette, Command K"
+            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+          >
+            <span>⌘K</span>
+          </button>
+        </div>
       </div>
     </header>
   );
