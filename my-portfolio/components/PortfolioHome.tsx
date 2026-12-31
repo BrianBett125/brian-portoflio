@@ -29,8 +29,10 @@ export default function PortfolioHome({
       <ToolboxSection groups={toolboxGroups} integrations={toolboxIntegrations} />
       <StorySection />
       <WritingSection posts={posts} />
-      <GitHubActivity repos={githubRepos} />
-      <InteractiveTerminal />
+      <div className={`page-container ${styles.utilityDock}`}>
+        <GitHubActivity repos={githubRepos} />
+        <InteractiveTerminal />
+      </div>
       <ContactSection />
     </div>
   );

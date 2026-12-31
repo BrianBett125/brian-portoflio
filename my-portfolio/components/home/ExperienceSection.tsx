@@ -1,6 +1,7 @@
 import { profile } from "@/src/content/profile";
 import { homeCopy } from "@/src/content/home";
 import SignalReveal from "./SignalReveal";
+import ScrollTimelineRail from "./ScrollTimelineRail";
 import styles from "./HomeSections.module.css";
 
 function ExperienceDate({ startDate, endDate }: { startDate: string; endDate: string }) {
@@ -41,6 +42,7 @@ export default function ExperienceSection() {
         <h2 id="experience-title" className="section-title">{homeCopy.experienceTitle}</h2>
         <p>{homeCopy.experienceDescription}</p>
       </header>
+      <ScrollTimelineRail>
       <div className={styles.experienceList} role="list" aria-label="Professional experience">
         {profile.experience.map((role, index) => (
           <SignalReveal className={styles.experienceEntry} delay={Math.min(index * 60, 300)} key={`${role.company}-${role.role}`}>
@@ -90,6 +92,7 @@ export default function ExperienceSection() {
           </SignalReveal>
         ))}
       </div>
+      </ScrollTimelineRail>
     </section>
   );
 }

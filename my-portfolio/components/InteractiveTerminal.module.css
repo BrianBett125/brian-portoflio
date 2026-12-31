@@ -18,9 +18,49 @@
 }
 
 .terminal {
+  position: relative;
   overflow: hidden;
   border-color: var(--border-strong);
   background: var(--canvas-raised);
+}
+
+.terminal::after {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 2.2%) 0px,
+    rgb(255 255 255 / 2.2%) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--success) 75%, transparent);
+  animation: terminalPulse 2.4s ease-in-out infinite;
+}
+
+.statusText {
+  color: var(--text-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-size-2xs);
+}
+
+@keyframes terminalPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot { animation: none; }
 }
 
 .chrome {

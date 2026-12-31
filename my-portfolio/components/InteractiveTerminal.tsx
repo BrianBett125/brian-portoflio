@@ -110,6 +110,8 @@ export default function InteractiveTerminal() {
           <span className={styles.dot} />
           <span className={styles.dot} />
           <span className={styles.title}>brian@portfolio:~</span>
+          <span className={styles.statusDot} />
+          <span className={styles.statusText}>local · read-only</span>
         </div>
 
         <div className={styles.quickBar} role="group" aria-label="Quick terminal commands">

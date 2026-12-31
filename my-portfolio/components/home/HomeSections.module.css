@@ -215,6 +215,46 @@
 .signalReveal[data-motion-ready="true"][data-visible="true"][data-variant="plane"] { opacity: 1; transform: perspective(1100px) rotateX(0) rotateY(0) scale(1); transition: opacity var(--motion-slow) var(--motion-ease-out) var(--reveal-delay, 0ms), transform var(--motion-slow) var(--motion-ease-out) var(--reveal-delay, 0ms); }
 
 .experienceList { display: grid; border-top: 1px solid var(--border-subtle); }
+.timelineRailWrap { position: relative; padding-left: var(--space-5); }
+.timelineRailTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+  pointer-events: none;
+}
+.timelineRailFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  background: linear-gradient(180deg, var(--action), var(--brand-bright));
+}
+.utilityDock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(var(--space-6), 3vw, var(--space-10));
+  margin: clamp(var(--space-10), 6vw, 72px) auto 0;
+}
+.utilityDock > section {
+  width: 100%;
+  margin: 0;
+  padding-block: 0;
+}
+@media (max-width: 1024px) {
+  .utilityDock {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--space-8), 6vw, var(--space-12));
+  }
+}
+@media (max-width: 560px) {
+  .timelineRailWrap { padding-left: var(--space-3); }
+}
 .experienceEntry { min-width: 0; border-bottom: 1px solid var(--border-subtle); }
 .experienceItem { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-10)); padding: clamp(var(--space-5), 3vw, var(--space-8)) 0; }
 details.experienceItem { display: block; }
