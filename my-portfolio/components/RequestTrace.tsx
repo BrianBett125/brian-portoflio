@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { ExclamationTriangleIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { motionTokens } from "@/src/content/design-system";
@@ -15,8 +14,6 @@ import {
   type RequestTraceScenario,
 } from "@/src/content/request-trace";
 import styles from "./RequestTrace.module.css";
-
-const SignalScene = dynamic(() => import("./SignalScene"), { ssr: false });
 
 function TraceConnector({
   index,
@@ -100,9 +97,6 @@ export default function RequestTrace() {
   const traceRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
-  const [wideViewport, setWideViewport] = useState(false);
-  const [webglAvailable, setWebglAvailable] = useState(false);
-  const [scenePalette, setScenePalette] = useState<{ glow: string; border: string; action: string } | null>(null);
   const reducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
@@ -124,34 +118,6 @@ export default function RequestTrace() {
   }, []);
 
   useEffect(() => {
-    if (typeof WebGL2RenderingContext === "undefined") return;
-    const probe = document.createElement("canvas");
-    const context = probe.getContext("webgl2", { powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
-    setWebglAvailable(Boolean(context));
-    context?.getExtension("WEBGL_lose_context")?.loseContext();
-  }, []);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const media = window.matchMedia("(min-width: 761px)");
-    const updateViewport = () => setWideViewport(media.matches);
-    updateViewport();
-    media.addEventListener("change", updateViewport);
-    return () => media.removeEventListener("change", updateViewport);
-  }, []);
-
-  useEffect(() => {
-    const target = traceRef.current;
-    if (!target) return;
-    const styles = getComputedStyle(target);
-    setScenePalette({
-      glow: styles.getPropertyValue("--color-primary-glow").trim(),
-      border: styles.getPropertyValue("--color-border").trim(),
-      action: styles.getPropertyValue("--color-action").trim(),
-    });
-  }, []);
-
-  useEffect(() => {
     if (!inView || !pageVisible || state.autoplayStarted) return;
     dispatch({ type: "start", scenario: "request", autoplay: true, reducedMotion });
   }, [inView, pageVisible, reducedMotion, state.autoplayStarted]);
@@ -167,10 +133,6 @@ export default function RequestTrace() {
   }, [inView, pageVisible, reducedMotion, state.activeIndex, state.status]);
 
   const selectedNode = requestTraceExplanations[state.selectedNode];
-  const device = typeof navigator === "undefined" ? null : navigator as Navigator & { deviceMemory?: number };
-  const canRenderScene = !reducedMotion && inView && pageVisible && wideViewport && webglAvailable && scenePalette !== null &&
-    (device?.deviceMemory === undefined || device.deviceMemory >= 4) &&
-    (device?.hardwareConcurrency === undefined || device.hardwareConcurrency >= 4);
   const run = (scenario: RequestTraceScenario) => {
     dispatch({ type: "start", scenario, reducedMotion });
   };
@@ -203,16 +165,6 @@ export default function RequestTrace() {
       </div>
 
       <div ref={traceRef} className={styles.workspace}>
-        {canRenderScene && scenePalette && (
-          <div className={styles.scene} aria-hidden="true">
-            <SignalScene
-              activeIndex={state.activeIndex}
-              runId={state.runId}
-              running={state.status === "running"}
-              palette={scenePalette}
-            />
-          </div>
-        )}
         <ol className={styles.path} aria-label="Client request path simulation">
           {requestTraceNodes.map((node, index) => {
             const currentState = stateLabel(index, state.activeIndex, state.status, state.scenario);
