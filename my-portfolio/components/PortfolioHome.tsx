@@ -1,5 +1,6 @@
 import HeroSection from "@/components/home/HeroSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
+import RequestTrace from "@/components/RequestTrace";
 import ExperienceSection from "@/components/home/ExperienceSection";
 import EducationSection from "@/components/home/EducationSection";
 import ToolboxSection from "@/components/home/ToolboxSection";
@@ -24,6 +25,9 @@ export default function PortfolioHome({
     <div className={`${styles.portfolioPage} w-full`}>
       <HeroSection />
       <SelectedWorkSection items={getSelectedWork()} />
+      <section id="simulation" className={`page-container ${styles.section}`} aria-label="Backend request simulation">
+        <RequestTrace />
+      </section>
       <ExperienceSection />
       <EducationSection layout="experience" title="Education" />
       <ToolboxSection groups={toolboxGroups} integrations={toolboxIntegrations} />

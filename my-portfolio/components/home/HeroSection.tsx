@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowRightIcon, ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
-import RequestTrace from "@/components/RequestTrace";
 import { profile } from "@/src/content/profile";
 import { homeCopy } from "@/src/content/home";
 import SignalReveal from "./SignalReveal";
@@ -44,7 +43,6 @@ export default function HeroSection() {
           </a>
         </nav>
       </SignalReveal>
-      <RequestTrace />
     </section>
   );
 }

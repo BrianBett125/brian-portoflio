@@ -28,28 +28,51 @@ export default function PortfolioNav() {
     const initialSection = window.location.hash.slice(1);
     setActiveSection(sectionIds.some((id) => id === initialSection) ? initialSection : sectionIds[0]);
 
-    if (typeof IntersectionObserver === "undefined") return;
+    const isAtPageBottom = () => {
+      const { scrollHeight } = document.documentElement;
+      return scrollHeight > window.innerHeight && window.scrollY + window.innerHeight >= scrollHeight - 48;
+    };
 
-    const visibility = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) visibility.set(entry.target.id, entry.intersectionRatio);
-          else visibility.delete(entry.target.id);
-        });
+    const updateFromScroll = () => {
+      if (isAtPageBottom() && sectionIds.includes("contact")) {
+        setActiveSection("contact");
+      }
+    };
 
-        const mostVisible = [...visibility.entries()].sort((a, b) => b[1] - a[1])[0];
-        if (mostVisible) setActiveSection(mostVisible[0]);
-      },
-      { rootMargin: "-12% 0px -68% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] },
-    );
+    if (typeof IntersectionObserver !== "undefined") {
+      const visibility = new Map<string, number>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visibility.set(entry.target.id, entry.intersectionRatio);
+            else visibility.delete(entry.target.id);
+          });
 
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+          if (isAtPageBottom() && sectionIds.includes("contact")) {
+            setActiveSection("contact");
+            return;
+          }
 
-    return () => observer.disconnect();
+          const mostVisible = [...visibility.entries()].sort((a, b) => b[1] - a[1])[0];
+          if (mostVisible) setActiveSection(mostVisible[0]);
+        },
+        { rootMargin: "-12% 0px -68% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] },
+      );
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+
+      window.addEventListener("scroll", updateFromScroll, { passive: true });
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("scroll", updateFromScroll);
+      };
+    }
+
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateFromScroll);
   }, [pathname]);
 
   return (

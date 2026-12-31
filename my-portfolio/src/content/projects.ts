@@ -113,14 +113,12 @@ export const projects: Project[] = [
     ],
     category: "Football training",
     githubLink: "https://github.com/BrianBett125/skillup",
-    githubLinkLabel: "Related repository",
     liveDemoLink: "https://skillup-zeta.vercel.app",
     screenshots: {
       desktop: "/screenshots/skillup-live-deployment-desktop.webp",
       mobile: "/screenshots/skillup-live-deployment-mobile.webp",
       alt: "SkillUp football-training homepage with a levelled player dashboard, recommended workout, and training actions.",
     },
-    liveDemoNote: "Live product: football training. The linked GitHub repository currently contains a course-marketplace project and is not confirmed as this deployment's source.",
   },
   {
     slug: "nail-it",

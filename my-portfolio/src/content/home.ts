@@ -17,8 +17,12 @@ export const storyPrinciples = [
   { title: "Verify what ships.", detail: "Test behavior and check the edge cases that matter." },
   { title: "Own the outcome.", detail: "Observe releases and leave systems ready to support." },
 ] as const;
-export const featuredCertifications = profile.certifications.slice(0, 3);
-export const earlierCertifications = profile.certifications.slice(3);
+const educationCredentialUrls = new Set(profile.education.map((item) => item.url));
+const uniqueCertifications = profile.certifications.filter(
+  (item) => !item.url || !educationCredentialUrls.has(item.url),
+);
+export const featuredCertifications = uniqueCertifications.slice(0, 4);
+export const earlierCertifications = uniqueCertifications.slice(4);
 
 export type HomeWorkItem = { kind: "project"; project: Project };
 

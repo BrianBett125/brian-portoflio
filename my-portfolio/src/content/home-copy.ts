@@ -1,9 +1,6 @@
 export const homeNavigation = [
   { label: "Work", href: "/#work", sectionId: "work" },
   { label: "Experience", href: "/#experience", sectionId: "experience" },
-  { label: "Education", href: "/#education", sectionId: "education" },
-  { label: "Toolbox", href: "/#toolbox", sectionId: "toolbox" },
-  { label: "Integrations", href: "/#integrations", sectionId: "integrations" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Writing", href: "/#writing", sectionId: "writing" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
@@ -18,8 +15,8 @@ export const homeCopy = {
   workDescription: "Systems and products shaped around the work people need to get done.",
   experienceTitle: "Experience",
   experienceDescription: "Engineering work across product software, systems, and data quality.",
-  toolboxTitle: "Toolbox",
-  toolboxDescription: "Browse the technologies I can connect to documented project work and experience.",
+  toolboxTitle: "Skills",
+  toolboxDescription: "Technologies and integrations documented across project work and experience.",
   storyTitle: "About",
   storyDescription: "From operational detail to software that holds up.",
   storyParagraphs: [

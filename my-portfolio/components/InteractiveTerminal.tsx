@@ -97,9 +97,9 @@ export default function InteractiveTerminal() {
   };
 
   return (
-    <section id="terminal" className={`page-container ${styles.section}`} aria-labelledby="terminal-title">
+    <section id="terminal" className={styles.section} aria-labelledby="terminal-title">
       <header className={styles.heading}>
-        <p className="eyebrow">Interactive</p>
+        <p className={styles.sectionEyebrow}>Interactive</p>
         <h2 id="terminal-title" className="section-title">Quick terminal</h2>
         <p className={styles.intro}>Run a small set of local, read-only commands to inspect portfolio info.</p>
       </header>

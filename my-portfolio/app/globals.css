@@ -72,9 +72,21 @@
   --container-dashboard: 60rem;
   --container-reading: 68ch;
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-space: clamp(4rem, 8vw, 7rem);
+  --section-space: 6rem;
+  --section-gap: 6rem;
+  --heading-gap: 3rem;
+  --item-gap: 1.5rem;
 
   color-scheme: dark;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --section-space: 4rem;
+    --section-gap: 4rem;
+    --heading-gap: 2rem;
+    --item-gap: 1rem;
+  }
 }
 
 :root[data-theme="light"] {

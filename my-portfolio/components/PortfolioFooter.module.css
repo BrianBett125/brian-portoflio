@@ -6,9 +6,9 @@
 .summary p { max-width: 400px; margin: 0; color: var(--text-secondary); font-size: var(--font-size-xs); line-height: var(--line-height-body); }
 .summary > span, .summary > a:not(.brand) { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; }
 .summary svg, .column svg { width: 16px; height: 16px; }
-.column { display: flex; flex-wrap: wrap; align-content: start; align-items: center; justify-content: flex-end; gap: var(--space-2) var(--space-4); }
-.column h2 { width: 100%; margin: 0; color: var(--text-primary); font-size: var(--font-size-xs); font-weight: 650; text-align: right; }
-.column a { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; transition: color var(--motion-fast) ease; }
+.column { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--space-1); }
+.column h2 { width: 100%; margin: 0 0 var(--space-2); color: var(--text-primary); font-size: var(--font-size-xs); font-weight: 650; text-align: left; }
+.column a { display: inline-flex; min-height: 36px; align-items: center; gap: var(--space-1); color: var(--text-secondary); font-size: var(--font-size-xs); text-decoration: none; transition: color var(--motion-fast) ease; }
 .column a:hover, .summary > a:hover { color: var(--text-primary); }
 .brand:focus-visible, .summary a:focus-visible, .column a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--border-subtle); padding: var(--space-3) 0; color: var(--text-secondary); font-size: var(--font-size-xs); }
