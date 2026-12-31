@@ -17,12 +17,10 @@ describe("public project publication", () => {
     expect(published.flatMap((project) => [project.problem, project.solution, project.impact, ...project.techStack])).not.toContainEqual(expect.stringContaining("[TODO:"));
   });
 
-  test("keeps the billing simulation out of public project routes", () => {
+  test("keeps Ikonex billing work out of project records and routes", () => {
     expect(isPublishedProject(getProjectBySlug("simple-shell")!)).toBe(true);
     expect(isPublishedProject(getProjectBySlug("developer-portfolio")!)).toBe(true);
-    const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
-    expect(simulation).toBeDefined();
-    expect(isPublishedProject(simulation!)).toBe(false);
+    expect(projects.some((project) => project.slug.includes("billing"))).toBe(false);
     expect(getProjectBySlug("internet-billing-simulation")).toBeUndefined();
   });
 });

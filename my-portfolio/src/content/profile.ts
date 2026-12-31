@@ -66,7 +66,7 @@ export const profile = {
   name: "Brian Bett Kipkoech",
   headline: "Software Engineer · Backend & Full-Stack",
   valueStatement:
-    "I build dependable backend and full-stack applications with Java, Spring Boot, Python, Django, PostgreSQL, and Docker, from production billing systems to enterprise HR and payroll platforms.",
+    "I build dependable backend and full-stack applications with Java, Spring Boot, Python, Django, PostgreSQL, and Docker.",
   yearsExperience: "Over 3 years",
   availability: "Nairobi, Kenya · Open to opportunities",
   email: "brianbett756@gmail.com",
@@ -77,7 +77,7 @@ export const profile = {
   location: "Nairobi, Kenya",
   now: {
     updated: "2026",
-    currentFocus: "Internet Billing System services with Java, Spring Boot, PostgreSQL, FreeRADIUS, and M-Pesa.",
+    currentFocus: "Backend systems, secure integrations, and production operations.",
     learning: "Backend systems, secure integrations, and production operations.",
     note: "Building software for dependable day-to-day operations.",
   },
@@ -255,11 +255,10 @@ export const profile = {
     },
   ] as Certification[],
   connectedPlatforms: [
-    { name: "Safaricom M-Pesa", detail: "Billing payments", logo: "/logos/mpesa.svg" },
-    { name: "Africa's Talking", detail: "SMS alerts", logo: "/logos/africastalking.png" },
-    { name: "MikroTik", detail: "Hotspot billing", logo: "/logos/mikrotik.svg" },
-    { name: "WhatsApp", detail: "Device share sheet", logo: "/logos/whatsapp.svg" },
-    { name: "Google", detail: "OAuth sign-in", logo: "/logos/google.svg" },
+    { name: "Safaricom M-Pesa", detail: "Ikonex Systems · payment integration", logo: "/logos/mpesa.svg" },
+    { name: "Africa's Talking", detail: "Ikonex Systems · configurable SMS alerts", logo: "/logos/africastalking.png" },
+    { name: "MikroTik", detail: "Ikonex Systems · hotspot network access", logo: "/logos/mikrotik.svg" },
+    { name: "Google", detail: "Maarifa · OAuth sign-in", logo: "/logos/google.svg" },
   ] satisfies ConnectedPlatform[],
   testimonials: [] as Testimonial[],
 } as const;

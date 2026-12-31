@@ -20,21 +20,15 @@ export const storyPrinciples = [
 export const featuredCertifications = profile.certifications.slice(0, 3);
 export const earlierCertifications = profile.certifications.slice(3);
 
-export type HomeWorkItem =
-  | { kind: "simulation"; project: Project }
-  | { kind: "project"; project: Project };
+export type HomeWorkItem = { kind: "project"; project: Project };
 
 export function getSelectedWork(): HomeWorkItem[] {
-  const simulation = projects.find((project) => project.slug === "internet-billing-simulation");
   const publicProjects = selectedWorkSlugs.flatMap((slug) => {
     const project = getProjectBySlug(slug);
     return project ? [{ kind: "project" as const, project }] : [];
   });
 
-  return [
-    ...(simulation ? [{ kind: "simulation" as const, project: simulation }] : []),
-    ...publicProjects,
-  ];
+  return publicProjects;
 }
 
 export const toolboxGroups = skillGroups.map((group) => ({

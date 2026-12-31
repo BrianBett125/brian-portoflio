@@ -34,17 +34,17 @@
   margin: clamp(40px, 6vw, 64px) auto 0;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(24px, 3.5vw, 48px);
 }
 
-.hero > :first-child { grid-column: span 5; }
-.hero > :last-child { grid-column: span 7; }
+.hero > :first-child { grid-column: span 6; }
+.hero > :last-child { grid-column: span 6; }
 
 .hero h1 {
   max-width: 560px;
   margin: 0;
   color: var(--foreground);
-  font-size: clamp(42px, 4.7vw, 68px);
+  font-size: clamp(42px, 4.35vw, 64px);
   font-weight: 720;
   letter-spacing: -.065em;
   line-height: .98;
@@ -82,7 +82,7 @@
   font-weight: 650;
   text-decoration: none;
 }
-.buttonPrimary { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-bg); }
+.buttonPrimary { border-color: var(--color-action); background: var(--color-action); color: var(--color-bg); }
 .button:hover, .button:focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 2px; }
 
 .workList { display: grid; gap: 16px; }

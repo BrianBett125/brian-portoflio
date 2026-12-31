@@ -7,33 +7,37 @@
 .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .control { min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--surface-2); padding: 8px 12px; color: var(--foreground); font-size: 11px; font-weight: 650; cursor: pointer; }
 .control:hover { border-color: var(--color-border-hover); }
-.controlPrimary { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-bg); }
+.controlPrimary { border-color: var(--color-action); background: var(--color-action); color: var(--color-bg); }
 .workspace { position: relative; overflow-x: clip; margin-top: 20px; }
 .scene { position: absolute; z-index: 0; top: -18px; left: 0; width: 100%; height: 96px; overflow: hidden; pointer-events: none; opacity: .9; }
 .path { display: flex; margin: 0; padding: 0; list-style: none; }
 .pathItem { position: relative; flex: 1 1 0; min-width: 0; padding: 0 4px; }
 .node { position: relative; z-index: 1; display: flex; width: 100%; min-height: 76px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-small); background: var(--surface-2); padding: 8px; color: var(--foreground); text-align: left; cursor: pointer; }
-.node[data-state="running"], .node[data-state="success"], .node[data-state="duplicate"], .node[data-state="timeout"] { border-color: var(--color-primary); }
+.node[data-state="running"] { border-color: var(--color-action); background: var(--color-action); color: var(--color-bg); }
+.node[data-state="running"] .nodeIndex, .node[data-state="running"] .nodeState { color: var(--color-bg); }
+.node[data-state="skipped"] { color: var(--foreground-secondary); }
 .node[data-state="success"] { border-color: var(--status-success); }
 .node[data-state="duplicate"] { border-color: var(--status-warning); }
 .node[data-state="timeout"] { border-color: var(--status-error); }
 .node:focus-visible, .control:focus-visible { outline: 2px solid var(--color-primary-glow); outline-offset: 2px; }
 .nodeIndex { color: var(--foreground-secondary); font-size: 9px; }
-.nodeLabel { font-size: 10px; font-weight: 700; line-height: 1.25; }
+.nodeLabel { overflow-wrap: anywhere; font-size: 10px; font-weight: 700; line-height: 1.25; }
 .nodeState { color: var(--foreground-secondary); font-size: 9px; line-height: 1.2; }
 .connector { position: absolute; z-index: 0; top: 30px; left: 50%; width: 100%; height: 16px; pointer-events: none; }
 .connectorHorizontal { display: block; width: 100%; height: 16px; overflow: visible; }
 .connectorVertical { display: none; }
 .rail, .progress { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .rail { stroke: var(--color-border); }
-.progress { stroke: var(--color-primary-glow); }
-.packet { fill: var(--color-primary-glow); filter: drop-shadow(0 0 3px var(--color-primary-glow)); }
+.progress { stroke: var(--color-action); }
+.packet { fill: var(--color-action); filter: drop-shadow(0 0 4px var(--color-action)); }
 .footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 12px; }
 .explanation p { margin: 4px 0 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.45; }
-.outcome { align-self: center; max-width: 192px; margin: 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.4; }
+.outcome { display: flex; align-items: flex-start; gap: 6px; align-self: center; max-width: 192px; margin: 0; color: var(--foreground-secondary); font-size: 11px; line-height: 1.4; }
 .outcomeSuccess { color: var(--status-success); }
 .outcomeDuplicate { color: var(--status-warning); }
 .outcomeTimeout { color: var(--status-error); }
+.outcomeIcon { flex: 0 0 auto; font-weight: 800; }
+.warningIcon { width: 16px; height: 16px; flex: 0 0 auto; }
 .log { max-height: 88px; overflow: auto; margin: 12px 0 0; border-radius: var(--radius-small); background: var(--background); padding: 8px 12px 8px 28px; color: var(--foreground-secondary); font-family: var(--font-geist-mono), monospace; font-size: 10px; line-height: 1.5; }
 .log li::marker { color: var(--color-primary-glow); }
 @media (max-width: 760px) {
