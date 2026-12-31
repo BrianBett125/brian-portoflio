@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <main className={`page-container ${styles.page}`}>
+      <div className={`page-container ${styles.page}`}>
         <header className={styles.intro}>
           <div className={styles.introCopy}>
             <p className={styles.eyebrow}>About Brian</p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
       <EducationSection />
     </>
   );

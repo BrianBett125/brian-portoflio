@@ -9,8 +9,9 @@ jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }) }))
 
 describe("private analytics dashboard", () => {
   test("shows an honest empty state instead of fabricated metrics", () => {
-    render(<AnalyticsDashboard />);
+    const { container } = render(<AnalyticsDashboard />);
 
+    expect(container.querySelector("main")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Analytics dashboard" })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("No analytics data available");
     expect(screen.queryByText(/page views|top projects|blog post performance/i)).not.toBeInTheDocument();

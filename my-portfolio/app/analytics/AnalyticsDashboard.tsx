@@ -17,7 +17,7 @@ export default function AnalyticsDashboard() {
   if (!session) return null;
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <p className={styles.label}>Private area</p>
         <h1>Analytics dashboard</h1>
@@ -27,6 +27,6 @@ export default function AnalyticsDashboard() {
         <h2 id="analytics-empty-title">No analytics data available</h2>
         <p>This dashboard has no connected data source. No sample figures are shown.</p>
       </section>
-    </main>
+    </div>
   );
 }

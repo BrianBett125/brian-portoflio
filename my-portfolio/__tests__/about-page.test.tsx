@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import AboutPage from "../app/about/page";
 import { profile } from "../src/content/profile";
 
@@ -11,10 +11,11 @@ describe("about page", () => {
     expect(screen.getByText("95/100 (Excellent)")).toBeInTheDocument();
     expect(screen.getByText("Distinction, 88.41/100")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Credential details:/i })).toHaveLength(profile.certifications.length);
-    expect(within(container.querySelector("main") as HTMLElement).getByRole("img", { name: profile.name })).toBeInTheDocument();
+    expect(container.querySelector("main")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: profile.name })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Selected work" })).toHaveAttribute("href", "/#work");
     expect(screen.getByRole("link", { name: "Experience" })).toHaveAttribute("href", "/#experience");
-    expect(container.querySelector("main")).not.toHaveTextContent(/SQLite|Bootstrap|Python automation|Java fundamentals/i);
+    expect(container).not.toHaveTextContent(/SQLite|Bootstrap|Python automation|Java fundamentals/i);
   });
 
   test("links certificates to their recorded destinations and keeps older ones collapsed", () => {
