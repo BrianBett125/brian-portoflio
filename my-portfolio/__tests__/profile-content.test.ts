@@ -62,10 +62,22 @@ describe("recruiter profile content", () => {
       "Google",
     ]);
     expect(profile.connectedPlatforms.map((platform) => platform.detail)).toEqual([
-      "Ikonex Systems · payment integration",
-      "Ikonex Systems · configurable SMS alerts",
-      "Ikonex Systems · hotspot network access",
-      "Maarifa · OAuth sign-in",
+      "Payment integration",
+      "Configurable SMS alerts",
+      "Hotspot network access",
+      "OAuth sign-in",
+    ]);
+    expect(profile.connectedPlatforms.map((platform) => platform.context)).toEqual([
+      "Ikonex Systems · Software Engineer",
+      "Ikonex Systems · Software Engineer",
+      "Ikonex Systems · Software Engineer",
+      "Maarifa · project",
+    ]);
+    expect(profile.connectedPlatforms.map((platform) => platform.contextHref)).toEqual([
+      "/#experience-ikonex-systems",
+      "/#experience-ikonex-systems",
+      "/#experience-ikonex-systems",
+      "/projects/maarifa",
     ]);
     profile.connectedPlatforms.forEach((platform) => {
       const hasLogo = Boolean(platform.logo);

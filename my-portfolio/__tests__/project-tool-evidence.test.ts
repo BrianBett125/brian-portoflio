@@ -17,6 +17,7 @@ describe("shared portfolio content", () => {
     expect(getProjectSlugsUsingTool("Next.js")).toEqual(["skillup", "polling-app", "developer-portfolio"]);
     expect(getProjectSlugsUsingTool("PostgreSQL")).toEqual(["maarifa", "skillup"]);
     expect(getProjectSlugsUsingTool("M-Pesa")).toEqual([]);
+    expect(getProjectSlugsUsingTool("Google")).toEqual(["maarifa"]);
     expect(projectToolEvidence.some((evidence) => evidence.projectSlug === "internet-billing-simulation")).toBe(false);
   });
 

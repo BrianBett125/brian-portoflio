@@ -23,7 +23,7 @@ export default function ExperienceSection() {
           return (
             <SignalReveal className={styles.experienceEntry} key={`${role.company}-${role.role}`}>
               {index === 0 ? (
-                <article className={`${styles.experienceItem} ${styles.currentRole}`}>
+                <article id={role.anchorId} className={`${styles.experienceItem} ${styles.currentRole}`}>
                   <div className={styles.experienceSummary}>
                     <h3 className={styles.experienceRole}>{role.role}</h3>
                     {metadata}
@@ -39,7 +39,7 @@ export default function ExperienceSection() {
                   </div>
                 </article>
               ) : (
-                <details className={styles.experienceItem}>
+                <details id={role.anchorId} className={styles.experienceItem}>
                   <summary className={styles.experienceSummary}>
                     <h3 className={styles.experienceRole}>{role.role}</h3>
                     {metadata}

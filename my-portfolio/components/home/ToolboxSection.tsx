@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { homeCopy } from "@/src/content/home-copy";
 import type { toolboxGroups, toolboxIntegrations } from "@/src/content/home";
 import styles from "./HomeSections.module.css";
@@ -24,15 +25,18 @@ export default function ToolboxSection({
           <details className={styles.toolGroup} key={group.title} open={group.expandedByDefault}>
             <summary>{group.title}</summary>
             <div className={styles.toolList}>
-              {group.tools.map((tool) => tool.projectSlugs.length > 0 ? (
+              {group.tools.map((tool) => tool.projects.length > 0 || tool.roles.length > 0 ? (
                 <details className={styles.toolRelationship} key={tool.name}>
-                  <summary className={styles.toolButton} aria-label={`${tool.name}, projects using this tool`}>
+                  <summary className={styles.toolButton} aria-label={`${tool.name}, documented work using this tool`}>
                     {tool.name}
                   </summary>
-                  <div className={styles.toolRelatedProjects} aria-label={`Projects using ${tool.name}`}>
+                  <div className={styles.toolRelatedProjects} aria-label={`Documented work using ${tool.name}`}>
                     <span className={styles.toolRelationLabel}>Recorded in</span>
-                    {tool.projectSlugs.map((slug, index) => (
-                      <Link href={`/projects/${slug}`} key={slug}>{tool.projectTitles[index]}</Link>
+                    {tool.projects.map((project) => (
+                      <Link href={`/projects/${project.slug}`} key={project.slug}>{project.title}</Link>
+                    ))}
+                    {tool.roles.map((role) => (
+                      <Link href={role.href} key={`${role.company}-${role.role}`}>{role.role} · {role.company}</Link>
                     ))}
                   </div>
                 </details>
@@ -41,10 +45,36 @@ export default function ToolboxSection({
           </details>
         ))}
       </div>
-      <div className={styles.integrationBlock}>
-        <h3>Integrations listed in my experience</h3>
-        <p>{integrations.map((integration) => `${integration.name} · ${integration.detail}`).join("; ")}</p>
-      </div>
+      <section id="integrations" className={styles.integrationBlock} aria-labelledby="integrations-title">
+        <div className={styles.integrationHeading}>
+          <div>
+            <h2 id="integrations-title">Integrations</h2>
+            <p>Services connected in my current role and project work.</p>
+          </div>
+        </div>
+        <ul className={styles.integrationGrid} aria-label="Integrations used in documented work">
+          {integrations.map((integration) => (
+            <li className={styles.integrationCard} data-integration-name={integration.name} key={integration.name}>
+              {integration.logo ? (
+                <Image
+                  className={`${styles.integrationLogo}${integration.name === "Google" ? ` ${styles.googleIntegrationLogo}` : ""}`}
+                  src={integration.logo}
+                  alt=""
+                  width={160}
+                  height={56}
+                />
+              ) : (
+                <span className={styles.integrationWordmark}>{integration.name}</span>
+              )}
+              <span className={styles.integrationName}>{integration.name}</span>
+              <span className={styles.integrationDetail}>{integration.detail}</span>
+              {integration.contextHref && integration.context ? (
+                <Link className={styles.integrationContext} href={integration.contextHref}>{integration.context}</Link>
+              ) : integration.context ? <span className={styles.integrationContext}>{integration.context}</span> : null}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

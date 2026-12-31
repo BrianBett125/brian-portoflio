@@ -9,5 +9,6 @@ export const skillGroups = [
   { title: "Frontend", tools: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
   { title: "Databases", tools: ["PostgreSQL", "MySQL", "SQLite", "Supabase"] },
   { title: "Cloud & DevOps", tools: ["Docker", "CI/CD", "AWS", "Linux", "Shell", "Vercel", "WireGuard"] },
+  { title: "Integrations & networks", tools: ["FreeRADIUS", "M-Pesa", "Africa's Talking", "MikroTik", "Google"] },
   { title: "Tools & practices", tools: ["Git", "GitHub", "Postman", "Agile/Kanban", "SDLC", "UAT", "Documentation", "AI-assisted development"] },
 ] as const satisfies readonly SkillGroup[];

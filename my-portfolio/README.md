@@ -53,14 +53,14 @@ The site also publishes `sitemap.xml`, `robots.txt`, per-route Open Graph images
 ## Where content lives
 
 - **Profile, social links, availability, experience, education, certifications, testimonials, and `/now`:** [`src/content/profile.ts`](src/content/profile.ts). Testimonials are intentionally empty until real quotes are supplied.
-- **Project case studies and selected work:** [`src/content/projects.ts`](src/content/projects.ts). The home page and project routes read the same records. Keep private client details out of public records; the billing flow is a generic simulation.
+- **Project case studies and selected work:** [`src/content/projects.ts`](src/content/projects.ts). The home page and project routes read the same records. Keep private employer details in the matching experience entry and out of project records.
 - **Blog posts:** MDX files in [`content/blog`](content/blog). Frontmatter supports `title`, `description` or `summary`, `date`, `tags`, `draft`, `thumbnail`, and `canonicalUrl`. Production builds omit drafts.
 - **CV:** add `Brian-Bett-Kipkoech-CV.pdf` to [`public/cv`](public/cv). The download action stays hidden until the file exists.
 - **Brand palette and theme surfaces:** CSS variables in [`app/globals.css`](app/globals.css). Component styles live beside their components and use these tokens for surfaces, borders, accents, and status colors.
 
 ## Brand and themes
 
-The portfolio uses a dark-only palette: navy backgrounds, blue accents, cool blue-gray text, and semantic success, warning, and error colors. Geist Sans is used for interface text. Geist Mono is reserved for logs and code. The request trace is a typed reducer that shows confirmed payment, duplicate callback, and timeout outcomes without client data or live system details. It autoplays once, supports keyboard operation, and settles immediately for reduced-motion users.
+The portfolio uses a dark-only palette: navy backgrounds, blue accents, one warm action color for primary actions and the signal, and semantic success, warning, and error colors. Geist Sans is used for interface text. Geist Mono is reserved for logs and code. The request trace is a typed reducer that shows normal, duplicate, and timeout outcomes without client data or live system details. It autoplays once, supports keyboard operation, and settles immediately for reduced-motion users.
 
 Use the existing tokens instead of adding hues. Keep status text alongside color, preserve visible focus, and make interactive targets at least 44 pixels tall.
 
